@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 7.3: Klingel v4 mit Selbstabschaltung
+// 0 to Hero – Electronics – Mission 7.3: Klingel v4 mit Selbstabschaltung
 // Kein Tiefschlaf mehr: Ohne Klingeln ist die Klingel ganz aus. Ein Schaltmodul
 // (Pololu Mini Pushbutton Power Switch LV) trennt sie vom Akku.
 //   - Klingelknopf zwischen A des Moduls und GND: Ein Druck schaltet ein.

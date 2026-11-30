@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 5.5: Belastungstest am Akku
+// 0 to Hero – Electronics – Mission 5.5: Belastungstest am Akku
 // Läuft OHNE USB, nur am Akku. Deshalb gibt es keinen seriellen Monitor:
 // Das Ergebnis kommt als Nachricht in deinen Chat.
 //

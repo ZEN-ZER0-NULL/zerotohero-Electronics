@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 3.3: Verschlüsselt
+// 0 to Hero – Electronics – Mission 3.3: Verschlüsselt
 // Baut zwei HTTPS-Verbindungen auf und prüft dabei die Zertifikate.
 // Kommt ein HTTP-Statuscode zurück (egal welcher), hat die Verschlüsselung geklappt.
 // Eine negative Zahl heißt: Die Verbindung kam gar nicht zustande.
