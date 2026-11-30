@@ -9,13 +9,24 @@ import TeileListe from '../components/TeileListe.astro';
     <h2 id="k1">Kampagne 1: Die smarte Türklingel</h2>
     <p>
       Du musst nicht alles auf einmal kaufen. Die Teile sind nach Akten sortiert: Für Akt 0 und 1 reicht ein kleines
-      Einsteigerset, der Mikrocontroller kommt erst in Akt 2 dazu. Die Links führen zu <a href="https://www.roboter-bausatz.de" rel="nofollow noopener" target="_blank">Roboter-Bausatz.de</a>.
-      Gleichwertige Teile aus anderen Shops funktionieren genauso. Zwei Ausnahmen: Das Schaltmodul in Akt 7 gibt es dort nicht,
-      der Link führt zum Hersteller. Für Gehäuse, Lochraster und Außentaster in Akt 8 steht statt eines Links, worauf du achten musst.
+      Einsteigerset, der Mikrocontroller kommt erst in Akt 2 dazu. Bei jedem Teil stehen die Menge, die Mission, in der du es
+      zum ersten Mal brauchst, und übliche Suchbegriffe. Mit denen findest du das Teil auch in anderen Shops.
+      Die Links führen zu <a href="https://www.roboter-bausatz.de" rel="nofollow noopener" target="_blank">Roboter-Bausatz.de</a>.
+      Gleichwertige Teile aus anderen Shops funktionieren genauso.
+    </p>
+    <p>
+      Ohne Link bei Roboter-Bausatz.de sind: das Schaltmodul in Akt 7 (der Link führt zum Hersteller Pololu),
+      das Gehäuse mit IP65, Schaltdraht, Abstandshalter und Montagematerial in Akt 8, außerdem Dinge, die du
+      wahrscheinlich schon hast, wie Batterien, USB-Kabel, Netzteil und Werkzeug. Dort steht, worauf du achten musst.
     </p>
     <p class="leise klein">
       Stand der Links: November 2026. Verfügbarkeit und Preise ändern sich, bitte vor dem Kauf im Shop prüfen.
     </p>
+    <label class="suche">
+      <span>Teil suchen (in beiden Kampagnen)</span>
+      <input type="text" id="teilsuche" placeholder="z. B. TP4056, Taster, 10 kΩ" autocomplete="off" />
+    </label>
+    <p class="leise klein" id="teilsuche-leer" hidden>Kein Teil gefunden.</p>
     <TeileListe akte={[0, 1, 2, 4, 5, 6, 7, 8]} />
     <p class="leise">Akt 3 braucht keine neuen Teile: Dort kommen WLAN und Software, das ESP32 hast du schon. In Akt 6 nutzt du nur Teile, die du schon hast.</p>
 
@@ -29,6 +40,30 @@ import TeileListe from '../components/TeileListe.astro';
   </section>
 </Basis>
 
+<script>
+  const feld = document.getElementById('teilsuche') as HTMLInputElement | null;
+  const leer = document.getElementById('teilsuche-leer');
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ');
+  feld?.addEventListener('input', () => {
+    const q = norm(feld.value.trim());
+    let treffer = 0;
+    document.querySelectorAll<HTMLElement>('[data-teile-akt]').forEach((akt) => {
+      let sichtbar = 0;
+      akt.querySelectorAll<HTMLElement>('[data-teil]').forEach((zeile) => {
+        const passt = !q || norm(zeile.textContent ?? '').includes(q);
+        zeile.hidden = !passt;
+        if (passt) sichtbar++;
+      });
+      akt.hidden = sichtbar === 0;
+      treffer += sichtbar;
+    });
+    if (leer) leer.hidden = treffer > 0;
+  });
+</script>
+
 <style>
   .seite { padding-top: 2rem; max-width: 52rem; }
+  .suche { display: flex; flex-direction: column; gap: 0.3rem; margin: 1rem 0 0.5rem; }
+  .suche input { max-width: 24rem; }
+  .seite :global([hidden]) { display: none !important; }
 </style>

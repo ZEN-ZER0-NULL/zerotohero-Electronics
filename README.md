@@ -80,13 +80,17 @@ Neu dazu kommen ein 2WD-Fahrgestell mit zwei Getriebemotoren, ein DRV8833-Modul,
 
 | Ab Akt | Teile |
 | :---: | --- |
-| 0 und 1 | Steckbrett, Multimeter, Batteriehalter für 2 × AA, Widerstände, LEDs, Taster, aktiver Summer |
-| 2 | ESP32-DevKit und ein USB-Datenkabel |
+| 0 | Steckbrett MB102 (830 Kontakte), Steckbrücken, Digitalmultimeter mit Durchgangsprüfer und mA-Bereich |
+| 1 | Batteriehalter 2 × AA mit Schalter und 2 AA-Batterien, Widerstandssortiment (220 Ω, 1 kΩ, 2,2 kΩ, 10 kΩ), LEDs 5 mm, Taster 6 × 6 mm, aktiver Summer |
+| 2 | ESP32-DevKit (ESP-WROOM-32) und ein USB-Datenkabel |
 | 3 | nichts Neues, nur ein 2,4-GHz-WLAN und Discord oder Telegram |
-| 4 | ESP32-CAM und Programmierplatine ESP32-CAM-MB |
-| 5 | 18650-Akku, Lademodul mit Schutzschaltung, Buck-Boost-Wandler 3,3 V, Elko, Lötstation |
+| 4 | ESP32-CAM mit Kamera OV2640 und Programmierplatine ESP32-CAM-MB |
+| 5 | 18650-Akku mit Halter, Lademodul TP4056 mit Schutzschaltung DW01, Buck-Boost-Wandler 3,3 V (TPS63070), Elko 1000 µF, Lötstation, Schutzbrille, Seitenschneider, USB-Netzteil 5 V |
+| 6 | nichts Neues: zwei 10-kΩ-Widerstände und ein Taster aus Akt 1 |
+| 7 | Schaltmodul Pololu Mini Pushbutton Power Switch LV (Artikel 2808). Der MOSFET steckt im Modul, ein Einzelteil brauchst du nicht. Dazu ein 10-kΩ-Widerstand aus Akt 1 |
+| 8 | Übungsplatine zum Löten, Lochrasterplatine 2,54 mm, Buchsenleisten 2,54 mm, Schaltdraht, Gehäuse aus Kunststoff mit IP65, wasserdichter Drucktaster 16 mm (tastend), klare Scheibe mit Silikon, Abstandshalter oder Schaumklebeband, Montagematerial |
 
-Die komplette Liste mit Links zu Roboter-Bausatz.de steht im Kurs auf der Seite **Einkaufsliste**, sortiert nach Akten.
+Die komplette Liste steht im Kurs auf der Seite **Einkaufsliste**, sortiert nach Akten. Dort stehen zu jedem Teil Menge, die Mission, ab der du es brauchst, übliche Suchbegriffe und, wo vorhanden, ein Link zu Roboter-Bausatz.de. Eine Suche filtert die Liste nach Teilnamen.
 
 ## Mitmachen
 
