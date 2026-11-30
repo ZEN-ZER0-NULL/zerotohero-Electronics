@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 3.4: Geheimnisse
+// Electronics to Hero – Mission 3.4: Geheimnisse
 // WLAN-Name und Passwort stehen jetzt in secrets.h, nicht mehr im Programm.
 // Fehlt secrets.h, bricht das Übersetzen mit einer Meldung ab. Das ist Absicht.
 

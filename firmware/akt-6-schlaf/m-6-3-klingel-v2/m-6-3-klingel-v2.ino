@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 6.3: Klingel v2 mit Tiefschlaf
+// Electronics to Hero – Mission 6.3: Klingel v2 mit Tiefschlaf
 // Der Klingelknopf hängt zwischen GPIO 13 und GND. Im Tiefschlaf wartet der Chip,
 // bis GPIO 13 auf LOW geht. Dann wacht er auf, beginnt wieder bei setup(),
 // macht ein Foto, schickt es und schläft wieder ein.

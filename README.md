@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="0 to Hero – Dein Einstieg in ein digitales Zeitalter" width="100%">
+  <img src="docs/banner.svg" alt="Electronics to Hero – Dein Einstieg in ein digitales Zeitalter" width="100%">
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ---
 
-**0 to Hero** ist ein kostenloser, interaktiver Kurs für alle, die bei null anfangen. Du lernst nicht erst Theorie und baust dann irgendwann etwas. Du baust von Anfang an echte Geräte, und jedes Thema kommt genau dann, wenn du es brauchst.
+**Electronics to Hero** ist ein kostenloser, interaktiver Kurs für alle, die bei null anfangen. Du lernst nicht erst Theorie und baust dann irgendwann etwas. Du baust von Anfang an echte Geräte, und jedes Thema kommt genau dann, wenn du es brauchst.
 
 Willkommen und viel Spaß beim Lernen.
 
