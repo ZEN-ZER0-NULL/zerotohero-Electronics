@@ -1,4 +1,4 @@
-// Electronics to Hero – Wurzelzertifikate für HTTPS (automatisch erzeugt, nicht von Hand ändern)
+// 0 to Hero – Electronics – Wurzelzertifikate für HTTPS (automatisch erzeugt, nicht von Hand ändern)
 // Erzeugt am 2026-11-04 aus dem Mozilla-Zertifikatsspeicher (Paket ca-certificates).
 // Neu erzeugen: python3 firmware/werkzeuge/wurzeln_erzeugen.py
 //

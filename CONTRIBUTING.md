@@ -1,4 +1,4 @@
-# Mitmachen bei Electronics to Hero
+# Mitmachen bei 0 to Hero – Electronics
 
 Danke, dass du helfen willst. Hier steht, wie das Projekt aufgebaut ist und wie du eine Mission schreibst.
 
