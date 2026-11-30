@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 4.5: Der Blitz
+// 0 to Hero – Electronics – Mission 4.5: Der Blitz
 // Die helle Blitz-LED hängt über einen Transistor an GPIO 4.
 // Erst ganz an und aus, dann gedimmt mit PWM.
 // Achtung: Die LED ist sehr hell. Nicht direkt hineinschauen.

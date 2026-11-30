@@ -1,6 +1,6 @@
 // Zentrale Einstellungen. Hier Name und Texte der Seite ändern.
 export const SEITE = {
-  name: '0 to Hero',
+  name: '0 to Hero – Electronics',
   untertitel: 'Dein Einstieg in ein digitales Zeitalter',
   mission: 'Diese Website wurde gebaut, um jedem Menschen die Möglichkeit zu geben, zu verstehen, was um ihn herum passiert: von der blinkenden LED bis zum selbst lernenden Roboterarm.',
   repo: 'https://github.com/r-winter-mute-dev/ZeroToHero-Electronics', // Link zum GitHub-Repository

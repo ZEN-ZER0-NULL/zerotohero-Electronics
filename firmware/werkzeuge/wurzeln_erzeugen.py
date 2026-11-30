@@ -31,7 +31,7 @@ def main():
     hier = os.path.dirname(os.path.abspath(__file__))
     ziele = sorted(glob.glob(os.path.join(hier, '..', 'akt-*', '*', 'wurzeln.h')))
     ziele.append(os.path.join(hier, '..', '..', 'public', 'firmware', 'wurzeln.h'))  # Download auf der Seite
-    kopf = ['// 0 to Hero – Wurzelzertifikate für HTTPS (automatisch erzeugt, nicht von Hand ändern)',
+    kopf = ['// 0 to Hero – Electronics – Wurzelzertifikate für HTTPS (automatisch erzeugt, nicht von Hand ändern)',
             '// Erzeugt am %s aus dem Mozilla-Zertifikatsspeicher (Paket ca-certificates).' % datetime.date.today().isoformat(),
             '// Neu erzeugen: python3 firmware/werkzeuge/wurzeln_erzeugen.py',
             '//',

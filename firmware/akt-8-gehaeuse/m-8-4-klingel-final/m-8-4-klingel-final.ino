@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 8.4: Die fertige Klingel (Klingel 1.0)
+// 0 to Hero – Electronics – Mission 8.4: Die fertige Klingel (Klingel 1.0)
 // Wie Klingel v4 aus Mission 7.3, dazu schreibt sie die WLAN-Signalstärke (RSSI) unter das Foto.
 // So prüfst du am Montageort, ob das WLAN bis zur Tür reicht.
 // Kein Tiefschlaf mehr: Ohne Klingeln ist die Klingel ganz aus. Ein Schaltmodul

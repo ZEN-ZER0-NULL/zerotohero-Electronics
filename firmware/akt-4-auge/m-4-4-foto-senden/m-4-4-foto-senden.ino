@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 4.4: Foto verschicken
+// 0 to Hero – Electronics – Mission 4.4: Foto verschicken
 // Macht nach dem Start ein Foto und schickt es nach Discord oder Telegram.
 // In diesem Ordner brauchst du: secrets.h (aus secrets.example.h) und wurzeln.h.
 // Board: "AI Thinker ESP32-CAM".

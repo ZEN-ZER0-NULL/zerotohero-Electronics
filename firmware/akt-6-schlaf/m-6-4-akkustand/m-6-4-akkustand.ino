@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 6.4: Klingel v3 mit Akkustand
+// 0 to Hero – Electronics – Mission 6.4: Klingel v3 mit Akkustand
 // Wie Klingel v2 (Tiefschlaf, Aufwachen über GPIO 13), dazu misst sie bei jedem
 // Klingeln die Akkuspannung und schreibt sie unter das Foto.
 //

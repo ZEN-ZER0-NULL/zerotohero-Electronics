@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 3.1: Ins WLAN
+// 0 to Hero – Electronics – Mission 3.1: Ins WLAN
 // Verbindet den ESP32 mit deinem WLAN und zeigt IP-Adresse und Signalstärke.
 // Der ESP32 kennt nur 2,4-GHz-Netze. Ein reines 5-GHz-Netz findet er nicht.
 //
