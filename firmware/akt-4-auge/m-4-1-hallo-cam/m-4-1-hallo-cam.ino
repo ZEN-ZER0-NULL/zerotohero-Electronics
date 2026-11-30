@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 4.1: Wechsel auf ESP32-CAM
+// Electronics to Hero – Mission 4.1: Wechsel auf ESP32-CAM
 // Board in der Arduino IDE: "AI Thinker ESP32-CAM".
 // Lässt die kleine rote LED auf der Rückseite blinken und prüft, ob das PSRAM erkannt wird.
 

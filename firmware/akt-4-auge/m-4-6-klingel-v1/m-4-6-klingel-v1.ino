@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 4.6: Klingel v1
+// Electronics to Hero – Mission 4.6: Klingel v1
 // Jeder Druck auf den Reset-Taster der ESP32-CAM startet das Programm neu,
 // und das Programm läuft einmal durch: WLAN, Uhrzeit, Foto, senden.
 // So arbeitet später auch der Tiefschlaf (Akt 6): Aufwachen heißt neu starten.

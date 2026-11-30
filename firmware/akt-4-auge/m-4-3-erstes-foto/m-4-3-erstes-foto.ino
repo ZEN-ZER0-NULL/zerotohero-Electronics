@@ -1,4 +1,4 @@
-// 0 to Hero – Mission 4.3: Erstes Foto
+// Electronics to Hero – Mission 4.3: Erstes Foto
 // Nimmt ein Foto in VGA (640 × 480) auf und gibt aus, wie groß es ist.
 // Board: "AI Thinker ESP32-CAM".
 
