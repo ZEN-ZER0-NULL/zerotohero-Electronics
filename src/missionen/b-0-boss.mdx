@@ -1,0 +1,45 @@
+---
+id: b-0-boss
+abzeichen: Fehlerjäger
+checks:
+  - id: boss
+spick:
+  - t: "Schritt 1"
+    v: "Gerät prüfen: Spitzen aneinander, Piepser piept?"
+  - t: "Schritt 2"
+    v: "Einstellung prüfen: V⎓, Rot in VΩmA, Schwarz in COM"
+  - t: "Schritt 3"
+    v: "Quelle prüfen: Board-LED an? Direkt am Pin messen"
+  - t: "Schritt 4"
+    v: "Weg prüfen: Schiene, Brücke, Steckbrett"
+---
+import Logdiagnose from '../components/Logdiagnose.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+
+Dein erster Bosskampf. Die Lage: Jemand hat den Bauplatz aufgebaut, hält die Spitzen an die Schienen, und das Multimeter zeigt **0,00**. Irgendetwas stimmt nicht. Aber was? Raten bringt nichts. Du gehst wie ein Detektiv vor: von vorn nach hinten, eine Ursache nach der anderen.
+
+## Die Methode
+
+<Karte nr={1} titel="Vom Werkzeug zur Schaltung">
+Prüfe immer zuerst das **Werkzeug**, dann die **Einstellung**, dann die **Quelle** und zuletzt den **Weg** dazwischen. Erst wenn das Multimeter sicher richtig misst, kannst du seinen Werten trauen. Und erst wenn du direkt an der Quelle die richtige Spannung siehst, lohnt es sich, die Kabel dahinter zu verfolgen.
+</Karte>
+
+<Merke>Werkzeug, Einstellung, Quelle, Weg. In dieser Reihenfolge.</Merke>
+
+## Der Kampf
+
+In jedem Fall siehst du, was die Person beobachtet hat. Finde die wahrscheinlichste Ursache.
+
+<Logdiagnose id="boss" titel="Bosskampf: Das Multimeter zeigt nichts" anzahl={4} faelle={[
+  { symptom: 'Das Multimeter zeigt 0,00 an der roten Schiene.', log: 'Drehschalter: V⎓\nSchwarze Leitung: COM\nRote Leitung: Buchse „10A“\nBoard-LED: leuchtet', richtig: 'Die rote Leitung steckt in der falschen Buchse', falsch: ['Das Board liefert keine Spannung', 'Die Schiene ist unterbrochen'], erklaerung: 'In der 10A-Buchse misst das Gerät nur Strom. Für Spannung gehört Rot in VΩmA.' },
+  { symptom: 'Das Multimeter zeigt 0,00 an der roten Schiene.', log: 'Drehschalter: V⎓, Leitungen richtig\nBoard-LED: aus\nUSB-Kabel: steckt am Board, anderes Ende liegt auf dem Tisch', richtig: 'Das Board bekommt keinen Strom, das USB-Kabel ist nicht eingesteckt', falsch: ['Das Multimeter ist kaputt', 'Die schwarze Leitung steckt falsch'], erklaerung: 'Die Board-LED verrät es: Ohne Strom vom USB gibt es auch keine 3,3 V.' },
+  { symptom: 'Das Multimeter zeigt 0,00 an der roten Schiene.', log: 'Einstellung richtig, Board-LED leuchtet\nMessung direkt am 3V3-Pin gegen GND-Pin: 3,29 V\nMessung linke Hälfte der roten Schiene: 3,29 V\nMessung rechte Hälfte der roten Schiene: 0,00 V', richtig: 'Die Versorgungsschiene ist in der Mitte unterbrochen', falsch: ['Der Spannungsregler ist kaputt', 'Die Messspitze ist kaputt'], erklaerung: 'Am Pin und links stimmt alles. Also fehlt die Verbindung zur rechten Hälfte. Eine kurze Brücke über die Lücke löst das.' },
+  { symptom: 'Das Multimeter zeigt 0,00 an der roten Schiene.', log: 'Drehschalter: Ω\nLeitungen: COM und VΩmA\nBoard-LED: leuchtet', richtig: 'Der Drehschalter steht auf Widerstand statt auf Spannung', falsch: ['Das Board ist kaputt', 'Die Schiene ist unterbrochen'], erklaerung: 'Spannung misst nur die Stellung V⎓. An eine Spannung im Ω-Modus solltest du das Gerät ohnehin nicht halten.' },
+  { symptom: 'Das Multimeter zeigt 0,00 an der roten Schiene.', log: 'Einstellung richtig, Board-LED leuchtet\nMessung direkt am 3V3-Pin gegen GND-Pin: 3,30 V\nRote Brücke steckt im Loch neben dem Pin „D2“', richtig: 'Die rote Brücke steckt am falschen Pin', falsch: ['Das Multimeter zeigt falsch', 'Die blaue Schiene ist unterbrochen'], erklaerung: 'D2 ist ein Ein- und Ausgang, kein Versorgungspin. Die Brücke gehört neben 3V3. Ein Blick auf das Foto der Beschriftung hilft.' },
+  { symptom: 'Das Multimeter zeigt 0,00, egal wo gemessen wird, auch an einer frischen 9-V-Batterie.', log: 'Drehschalter: V⎓, Leitungen richtig\nSpitzen aneinander im Piepser-Modus: kein Piep\nDisplay: schwach', richtig: 'Das Multimeter selbst hat ein Problem, zum Beispiel eine leere Batterie oder eine gebrochene Messleitung', falsch: ['Alle Batterien sind leer', 'Das Steckbrett ist kaputt'], erklaerung: 'Wenn nicht einmal die Spitzen aneinander piepen, liegt es am Werkzeug. Darum prüft man das zuerst.' },
+]} />
+
+## Was du mitnimmst
+
+Fast alle Fehler waren keine kaputten Bauteile, sondern eine falsche Einstellung, ein loses Kabel oder ein falsches Loch. Das bleibt so, auch bei großen Projekten. Wer systematisch misst, findet solche Fehler in Minuten.

@@ -1,0 +1,98 @@
+---
+id: b-0-start
+checks:
+  - id: kurs
+  - id: spur
+  - id: verstanden
+spick:
+  - t: "Experiment"
+    v: "Vorhersage → Aufbau → Messung → Erklärung"
+  - t: "Baustein"
+    v: "Buddy bekommt ein neues Teil"
+  - t: "Boss"
+    v: "Fehlersuche: Etwas geht nicht, du findest heraus, warum"
+  - t: "Ohne Hardware?"
+    v: "Haken „ohne Hardware“ setzen, im Simulator weiter"
+  - t: "Spur ändern"
+    v: "Oben unter „Anzeige“"
+---
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import SpurWahl from '../components/SpurWahl.astro';
+import TeileListe from '../components/TeileListe.astro';
+import { url as seitenUrl } from '../config';
+
+Das ist Buddy. Noch ist er nur eine gestrichelte Zeichnung. Am Ende dieses Kurses steht er auf deinem Schreibtisch: Er schaut dich mit LED-Augen an, dreht den Kopf zu dir, merkt, wenn du ihn streichelst, läuft am Akku, schickt dir Nachrichten aufs Handy und erkennt mit einer kleinen KI, ob er gestreichelt, geschüttelt oder hochgehoben wird. Diese KI läuft auf Buddy selbst, ohne Internet.
+
+Du brauchst dafür **kein Vorwissen**. Wir fangen bei der Frage an, was Strom eigentlich ist.
+
+<Merke>Ziel des Kurses: Buddy, ein Roboter, den du selbst baust und verstehst. Du fängst bei null an.</Merke>
+
+## Woraus Buddy besteht
+
+Jeder Part baut ein Teil von Buddy. Auf der Kampagnenseite füllt sich die Zeichnung Teil für Teil.
+
+| Part | Teil | Was Buddy danach kann |
+| :---: | --- | --- |
+| 0 | Bauplatz | Noch nichts. Du lernst Werkzeug und Sicherheit |
+| 1 | Herz | Sein Herz leuchtet, wenn du auf seine Brust drückst |
+| 2 | Nervensystem | Reflexe: Seine Augen gehen im Dunkeln von selbst an |
+| 3 | Gehirn | Er wird programmiert und zählt, wie oft du ihn drückst |
+| 4 | Gesicht | Augen auf einer LED-Anzeige, Blinzeln, Stimmungslicht |
+| 5 | Sinne | Er merkt Nähe, Bewegung, Licht und Berührung |
+| 6 | Kopf | Er dreht den Kopf zu dir und macht Töne |
+| 7 | Akku und Schlaf | Er läuft ohne Kabel und schläft, wenn niemand da ist |
+| 8 | Funk | Er redet mit deinem Handy und führt Tagebuch |
+| 9 | KI | Er erkennt Gesten, ganz ohne Internet |
+| 10 | Gehäuse | Er zieht in sein Gehäuse und bekommt deine eigene Idee dazu |
+
+## So funktioniert ein Part
+
+<Karte nr={1} titel="Erst Experimente">
+Jeder Part beginnt mit kurzen **Experimenten**. Jedes zeigt genau eine neue Sache und läuft immer gleich ab: Du sagst zuerst **vorher**, was passieren wird. Dann **baust** du auf, **misst** nach und liest die **Erklärung**. Ob deine Vorhersage stimmt, ist egal. Wichtig ist, dass du vorher nachdenkst, denn so merkt man sich Neues besser.
+</Karte>
+
+<Karte nr={2} titel="Dann ein Baustein">
+Danach kommt der **Baustein**: Du setzt das Gelernte zusammen, und Buddy bekommt ein neues Teil. Im Baustein kommt nichts Neues dazu, nur das, was du in den Experimenten schon geübt hast.
+</Karte>
+
+<Karte nr={3} titel="Zum Schluss ein Boss">
+Am Ende jedes Parts wartet ein **Boss**: Etwas funktioniert nicht, und du findest heraus, warum. Dort lernst du, systematisch zu messen statt zu raten. Das ist die wichtigste Fähigkeit in der Elektronik.
+</Karte>
+
+<Merke>Experimente zeigen je eine Sache. Der Baustein baut sie an Buddy. Der Boss übt Fehlersuche.</Merke>
+
+<Hinweis titel="Ohne Hardware geht es trotzdem">
+Jede Prüfung mit echtem Aufbau hat einen Knopf „Ohne Hardware weitermachen“. Dann zählt die Mission als „im Simulator geschafft“, und Buddys Teil wird grau statt farbig. Die echte Messung kannst du später nachholen. Dein Fortschritt bleibt nur in diesem Browser. Auf der Seite <a href={seitenUrl('fortschritt')}>Fortschritt</a> kannst du ihn als Code sichern.
+</Hinweis>
+
+<Quiz id="kurs" titel="Kurzcheck: So läuft der Kurs" fragen={[
+  { frage: 'Womit beginnt jedes Experiment?', richtig: 'Mit einer Vorhersage: Was wird wohl passieren?', falsch: ['Mit einer langen Theorie-Seite', 'Mit dem fertigen Ergebnis'], erklaerung: 'Erst vorhersagen, dann aufbauen und messen.' },
+  { frage: 'Dein Multimeter ist noch nicht da. Was tust du?', richtig: 'Bei der Prüfung „Ohne Hardware weitermachen“ wählen und später nachholen', falsch: ['Warten, bis das Paket da ist', 'Mit dem Kurs aufhören'], erklaerung: 'Ohne Hardware geht es weiter, das Teil wird dann grau.' },
+]} />
+
+## Zwei Spuren: Entdecker und Konstrukteur
+
+Buddy ist für alle Generationen gedacht. Deshalb gibt es zwei Spuren. Beide bauen genau denselben Buddy, nur die Tiefe ist anders.
+
+- **Entdecker** schätzen und probieren. Statt zu rechnen, vergleichen sie: Wird es heller oder dunkler, mehr oder weniger? Später bekommen sie fertigen Code und ändern nur markierte Stellen. Löten und Akku nur mit einer erwachsenen Begleitperson.
+- **Konstrukteure** rechnen vorher aus, was passieren wird, und schreiben den Code selbst.
+
+In den Missionen sind Abschnitte für eine Spur farbig markiert. Lernt ihr zu zweit, zum Beispiel Kind und Erwachsener, wählt „Beide zeigen“. Dann sagt eine Person vorher, was passiert, und die andere misst nach.
+
+<SpurWahl id="spur" />
+
+## Was du für Part 0 und 1 brauchst
+
+Alle Teile mit Suchbegriffen findest du auch auf der Seite <a href={seitenUrl('einkaufsliste')}>Einkaufsliste</a>. Vieles steckt in üblichen Einsteiger-Sortimenten.
+
+<TeileListe kampagne="buddy" akte={[0, 1]} />
+
+<Hinweis titel="Warum das ESP32 schon jetzt dabei ist">
+Das ESP32 wird später Buddys Gehirn. In Part 0 bis 2 dient es nur als kleines Netzteil: Am USB-Kabel liefert es an seinem Pin „3V3“ genau 3,3 Volt. Programmiert wird es erst ab Part 3. So brauchst du am Anfang keine Batterien und lernst das Board gleich kennen.
+</Hinweis>
+
+<Bestaetigung id="verstanden" titel="Bereit?" art="Start" hardware={false} text="Ich weiß, wie der Kurs funktioniert, und habe meine Spur gewählt." knopf="Los geht’s" />

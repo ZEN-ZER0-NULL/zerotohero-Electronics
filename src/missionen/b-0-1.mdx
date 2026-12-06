@@ -1,0 +1,125 @@
+---
+id: b-0-1
+abzeichen: Sicher unterwegs
+checks:
+  - id: netz
+  - id: kurzschluss
+  - id: umbauen
+  - id: statik
+  - id: messen
+  - id: spaeter
+spick:
+  - t: Regel 1
+    v: Nur Kleinspannung bis 9 V aus USB oder Batterie
+  - t: Regel 2
+    v: Plus nie direkt mit Minus verbinden, auch nicht 3V3 mit GND
+  - t: Regel 3
+    v: Erst aufbauen, dann Strom an
+  - t: Regel 4
+    v: Vor dem Anfassen von Modulen kurz Metall berühren
+  - t: Regel 5
+    v: Strom nur in Reihe messen
+  - t: Regel 6 (ab Part 7)
+    v: Li-Ion-Akku nur mit Schutzschaltung
+  - t: Regel 7 (ab Part 7)
+    v: Lötkolben immer in den Ständer
+  - t: Wird etwas heiß?
+    v: Sofort Strom trennen
+---
+import Quiz from '../components/Quiz.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Merke from '../components/Merke.astro';
+import Spur from '../components/Spur.astro';
+
+Elektronik mit USB und Batterien ist ungefährlich, wenn du sieben Regeln kennst. Du lernst sie hier einzeln: erst kurz lesen, dann eine kleine Frage. Rechts (auf dem Handy unten) steht ein Spickzettel mit allen Regeln. Du musst dir also nichts merken.
+
+<Spur fuer="entdecker">
+Lies die Regeln zusammen mit deiner Begleitperson. Wenn du eine Regel nicht verstehst, frag nach, bevor du weitermachst.
+</Spur>
+
+## Regel 1: Nur Kleinspannung
+
+Alles in diesem Kurs läuft mit dem USB-Anschluss deines Computers, einer 9-V-Batterie oder später einem kleinen Akku. Das sind **Kleinspannungen** bis 9 Volt. Beim Berühren mit trockener Haut spürst du davon nichts.
+
+Die Steckdose hat **230 Volt**, also etwa fünfundzwanzigmal so viel wie eine 9-V-Batterie. Dort kann Strom durch deinen Körper fließen und das Herz aus dem Takt bringen. Deshalb fasst du nie Steckdosen, offene Netzteile oder Lampenkabel an. Kein Projekt in diesem Kurs braucht das.
+
+<Merke>Dieser Kurs nutzt nur Kleinspannung bis 9 V. An 230 V arbeitest du nie.</Merke>
+
+<Quiz id="netz" titel="Kurzcheck: Netzspannung" fragen={[
+  { frage: 'Welche Spannungen nutzt dieser Kurs?', richtig: 'Nur Kleinspannung aus USB, Batterie oder Akku (bis 9 V)', falsch: ['Auch 230 V, wenn man vorsichtig ist', 'Jede Spannung, solange man Handschuhe trägt'], erklaerung: 'Netzspannung ist tabu.' },
+]} />
+
+## Regel 2: Nie kurzschließen
+
+Ungefährlich heißt nicht harmlos. Die Gefahr bei Kleinspannung heißt **Kurzschluss**: eine Verbindung von Plus nach Minus ohne ein Bauteil dazwischen, zum Beispiel ein einzelner Draht. Dann bremst nichts den Strom. Es fließt sehr viel davon, und Draht, Batterie oder Board werden heiß.
+
+Am ESP32 heißt das: Die Pins **3V3** (Plus) und **GND** (Minus) dürfen nie direkt verbunden werden. Ein Kurzschluss dort kann den kleinen Spannungsregler auf dem Board oder den USB-Anschluss deines Computers beschädigen.
+
+Woran du es merkst: Etwas wird warm, das nicht warm werden sollte, es riecht verschmort, oder der Computer meldet ein Problem mit dem USB-Anschluss.
+
+<Merke>Wird etwas heiß: sofort den Strom trennen (USB-Kabel ziehen). Erst danach suchst du den Fehler.</Merke>
+
+<Quiz id="kurzschluss" titel="Kurzcheck: Kurzschluss" fragen={[
+  { frage: 'Ein Draht auf deinem Steckbrett wird plötzlich heiß. Was tust du?', richtig: 'Sofort das USB-Kabel ziehen', falsch: ['Weiterbauen, das ist normal', 'Den Draht festhalten und schauen, woher es kommt'], erklaerung: 'Hitze bedeutet meist Kurzschluss. Erst trennen, dann suchen.' },
+  { frage: 'Darfst du den Pin 3V3 mit einem Draht direkt an GND anschließen?', richtig: 'Nein, das ist ein Kurzschluss', falsch: ['Ja, so testet man das Board', 'Ja, wenn der Draht kurz ist'], erklaerung: 'Zwischen Plus und Minus muss immer ein Bauteil sitzen, das den Strom begrenzt.' },
+]} />
+
+## Regel 3: Erst aufbauen, dann Strom an
+
+Beim Umstecken rutscht leicht ein Bein in die falsche Reihe. Ist der Strom dabei an, entsteht vielleicht kurz ein Kurzschluss. Deshalb gilt eine feste Reihenfolge:
+
+1. Strom trennen: USB-Kabel ziehen oder Batterie abklemmen.
+2. Umbauen.
+3. Prüfen, ob alles richtig steckt.
+4. Strom wieder an.
+
+<Merke>Umbauen immer ohne Strom.</Merke>
+
+<Quiz id="umbauen" titel="Kurzcheck: Umbauen" fragen={[
+  { frage: 'Du willst eine LED in eine andere Reihe stecken. Was zuerst?', richtig: 'Das USB-Kabel ziehen', falsch: ['Nichts, das geht auch so', 'Das Multimeter anschließen'], erklaerung: 'Erst aufbauen, dann Strom an.' },
+]} />
+
+## Regel 4: Vorsicht, statische Aufladung
+
+Wenn du über einen Teppich läufst und dann eine Türklinke anfasst, knistert es manchmal. Das ist **statische Aufladung**. Für dich ist der Funke harmlos, aber für empfindliche Chips wie das ESP32 kann er zu viel sein. Den Schaden sieht man nicht, das Bauteil spinnt danach nur manchmal oder gar nicht mehr.
+
+Deshalb:
+
+- Bevor du ein Board oder Modul anfasst, berühre kurz etwas Geerdetes aus Metall, zum Beispiel einen Heizkörper. Dann ist die Ladung weg.
+- Fass Boards am Rand an, nicht an den Pins oder Chips.
+- Bewahre Module in ihrer silbrigen oder rosa Schutzhülle auf, bis du sie brauchst.
+
+<Merke>Vor dem Anfassen von Boards kurz Metall berühren. Boards am Rand anfassen.</Merke>
+
+<Quiz id="statik" titel="Kurzcheck: Statische Aufladung" fragen={[
+  { frage: 'Du kommst vom Teppich und willst das ESP32 auspacken. Was tust du vorher?', richtig: 'Kurz einen Heizkörper oder anderes geerdetes Metall berühren', falsch: ['Die Hände waschen', 'Nichts, Chips sind unempfindlich'], erklaerung: 'So entlädst du dich, bevor du den Chip berührst.' },
+]} />
+
+## Regel 5: Strom nur in Reihe messen
+
+Das Multimeter lernst du in Experiment 0.5 kennen. Eine Sache vorab: Stellst du es auf **Strom** (A oder mA), ist es innen fast nur ein Stück Draht. Hältst du es dann an Plus und Minus, ist das ein Kurzschluss (Regel 2), und die kleine Sicherung im Gerät brennt durch.
+
+Zum Strommessen baust du das Multimeter deshalb **in den Stromkreis ein**, sodass der Strom durch das Gerät hindurchfließt. Das heißt „in Reihe“. Wie das geht, übst du in Experiment 1.2 Schritt für Schritt.
+
+<Merke>Steht das Multimeter auf Strom, hältst du es nie an Plus und Minus.</Merke>
+
+<Quiz id="messen" titel="Kurzcheck: Strom messen" fragen={[
+  { frage: 'Was passiert, wenn du das Multimeter im Strombereich an Plus und Minus einer Batterie hältst?', richtig: 'Es fließt ein riesiger Strom, die Sicherung im Gerät brennt durch', falsch: ['Es zeigt die Spannung an', 'Nichts, das Gerät schaltet automatisch um'], erklaerung: 'Im Strombereich ist das Multimeter fast ein Draht. Strom misst man nur in Reihe.' },
+]} />
+
+## Regeln 6 und 7: Für später
+
+Diese Regeln brauchst du erst ab Part 7. Du sollst sie aber schon einmal gesehen haben.
+
+**Regel 6, Akku:** Ein Li-Ion-Akku (Typ 18650) speichert viel Energie. Ist er beschädigt oder wird er kurzgeschlossen, kann er brennen. Benutze ihn nur mit Schutzschaltung, lade ihn nicht unbeaufsichtigt, und einen aufgeblähten oder verbeulten Akku benutzt du nie wieder. Er kommt zur Sammelstelle für Batterien.
+
+**Regel 7, Löten:** Die Spitze des Lötkolbens ist mehrere hundert Grad heiß. Leg ihn immer in den Ständer, sorg für frische Luft, trag eine Schutzbrille und wasch dir danach die Hände.
+
+<Hinweis art="sicherheit" titel="Für Kinder">
+Akku und Löten nur zusammen mit einer erwachsenen Begleitperson. Das gilt für die ganze Entdecker-Spur.
+</Hinweis>
+
+<Quiz id="spaeter" titel="Kurzcheck: Akku und Löten" fragen={[
+  { frage: 'Dein Li-Ion-Akku ist aufgebläht. Was machst du?', richtig: 'Nicht mehr benutzen und zur Sammelstelle bringen', falsch: ['Vorsichtig weiter laden', 'Mit Klebeband fixieren'], erklaerung: 'Beschädigte Akkus können brennen (Regel 6).' },
+  { frage: 'Wohin gehört der heiße Lötkolben, wenn du ihn gerade nicht brauchst?', richtig: 'In den Lötkolbenständer', falsch: ['Auf den Tisch', 'Auf das Steckbrett'], erklaerung: 'Regel 7.' },
+]} />

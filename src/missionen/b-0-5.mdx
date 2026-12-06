@@ -1,0 +1,144 @@
+---
+id: b-0-5
+abzeichen: Messprofi
+checks:
+  - id: k1
+  - id: k2
+  - id: k3
+  - id: k4
+  - id: trainer
+  - id: batterie
+    hardware: true
+  - id: widerstand
+    hardware: true
+  - id: durchgang
+    hardware: true
+spick:
+  - t: "Schwarze Leitung"
+    v: "Immer in COM"
+  - t: "Rote Leitung"
+    v: "In VΩmA (nicht in 10A)"
+  - t: "V⎓"
+    v: "Gleichspannung: Spitzen an zwei Punkte halten"
+  - t: "Ω und Durchgang"
+    v: "Nur ohne Strom messen"
+  - t: "9-V-Block neu"
+    v: "etwa 9 V, oft etwas mehr"
+  - t: "Anzeige „1“ oder „OL“"
+    v: "Messbereich zu klein oder keine Verbindung"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Multimeter from '../components/Multimeter.astro';
+import Zahl from '../components/Zahl.astro';
+import Protokoll from '../components/Protokoll.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Strom kannst du nicht sehen, nicht hören und zum Glück auch nicht spüren. Das Multimeter ist deshalb dein wichtigstes Werkzeug: Fast jede Prüfung in diesem Kurs beruht auf einem Messwert, und jede Fehlersuche beginnt mit einer Messung. Heute misst du dreimal: eine Spannung, einen Widerstand und eine Verbindung.
+
+**Du brauchst:** Multimeter mit zwei Messleitungen, 9-V-Batterie, den 220-Ω-Widerstand aus Experiment 0.2, Steckbrett, zwei Steckbrücken.
+
+## Vorhersage
+
+Auf der 9-V-Batterie steht „9 V“. Glaubst du, das Multimeter zeigt genau 9,00 an, etwas mehr oder etwas weniger?
+
+## Das Gerät
+
+<Karte nr={1} titel="Der Drehschalter">
+Mit dem Drehschalter wählst du, **was** du misst: **V⎓** (Gleichspannung, für Batterien und USB), **V~** (Wechselspannung, brauchst du in diesem Kurs nie), **A⎓ oder mA** (Strom), **Ω** (Widerstand) und das Lautsprecher-Symbol **•)))** für den **Durchgangspiepser**, der piept, wenn zwei Punkte verbunden sind. Viele Geräte wählen den Messbereich automatisch. Bei anderen stellst du den nächstgrößeren Bereich ein: für eine 9-V-Batterie also 20 V.
+</Karte>
+
+<Merke>Erst einstellen, was du misst: V⎓ für Batterien, Ω für Widerstand, •))) für Verbindungen.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Drehschalter" fragen={[
+  { frage: 'Du willst die Spannung einer Batterie messen. Welche Stellung?', richtig: 'V⎓ (Gleichspannung)', falsch: ['V~ (Wechselspannung)', 'Ω (Widerstand)'], erklaerung: 'Batterien liefern Gleichspannung.' },
+  { frage: 'Dein Gerät hat keinen automatischen Bereich. Welchen Bereich wählst du für eine 9-V-Batterie?', richtig: '20 V', falsch: ['2 V', '200 mV'], erklaerung: 'Den nächstgrößeren Bereich über dem erwarteten Wert.' },
+]} />
+
+<Karte nr={2} titel="Die Buchsen">
+Die **schwarze** Leitung steckt immer in **COM**. Die **rote** steckt für Spannung, Widerstand und kleine Ströme in der Buchse mit **V**, **Ω** und **mA** (oft „VΩmA“ beschriftet). Die Buchse **10A** ist nur für große Ströme. Die brauchst du in diesem Kurs praktisch nie, und steckt die rote Leitung versehentlich dort, misst du keine Spannung.
+</Karte>
+
+<Merke>Schwarz immer in COM, Rot fast immer in VΩmA.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Buchsen" fragen={[
+  { frage: 'In welche Buchse gehört die schwarze Leitung?', richtig: 'COM', falsch: ['VΩmA', '10A'], erklaerung: 'Schwarz steckt immer in COM.' },
+]} />
+
+<Karte nr={3} titel="Die Messspitzen halten">
+Halte die Messspitzen wie zwei Stifte, die Finger **hinter dem Griffschutz** (dem kleinen Kragen). Die Metallspitzen berührst du nicht, vor allem nicht beim Widerstandmessen: Dein Körper hat selbst einen Widerstand und verfälscht dann den Wert. Für längere Messungen gibt es Klemmen zum Aufstecken, dann hast du die Hände frei.
+</Karte>
+
+<Merke>Finger hinter den Griffschutz. Metallspitzen nicht berühren.</Merke>
+
+<Quiz id="k3" titel="Kurzcheck: Messspitzen" fragen={[
+  { frage: 'Du misst einen Widerstand und hältst dabei beide Drahtenden mit den Fingern an die Spitzen. Was passiert?', richtig: 'Der Messwert wird verfälscht, weil dein Körper mitgemessen wird', falsch: ['Nichts, der Körper leitet nicht', 'Du bekommst einen Schlag'], erklaerung: 'Bei großen Widerständen merkt man den Fehler deutlich. Gefährlich ist es nicht.' },
+]} />
+
+<Karte nr={4} titel="Spannung an zwei Punkten, Widerstand ohne Strom">
+**Spannung** misst du, indem du die Spitzen an zwei Punkte hältst, zum Beispiel an Plus und Minus der Batterie. Steht ein Minus vor der Zahl, sind die Spitzen vertauscht. Das schadet nicht. **Widerstand** und **Durchgang** misst du nur, wenn **kein Strom** fließt: Das Multimeter schickt dafür selbst einen kleinen Strom durch das Bauteil. **Strom** messen kommt erst in Experiment 1.2.
+</Karte>
+
+<Merke>Spannung: an zwei Punkte halten. Widerstand und Durchgang: nur ohne Strom.</Merke>
+
+<Quiz id="k4" titel="Kurzcheck: Wann was" fragen={[
+  { frage: 'Du willst den Widerstand eines Bauteils messen, das gerade in einer Schaltung mit Strom steckt. Was tust du?', richtig: 'Erst den Strom trennen, am besten das Bauteil herausnehmen', falsch: ['Einfach messen', 'Auf V⎓ stellen und messen'], erklaerung: 'Fremder Strom verfälscht die Widerstandsmessung oder kann das Gerät stören.' },
+]} />
+
+<Multimeter id="trainer" />
+
+## Messung 1: Spannung der 9-V-Batterie
+
+<Checkliste id="spannung" punkte={[
+  'Rote Leitung in <strong>VΩmA</strong>, schwarze in <strong>COM</strong>.',
+  'Drehschalter auf <strong>V⎓</strong> (ohne Automatik: 20 V).',
+  'Rote Spitze an den kleineren, runden Pol der Batterie (Plus), schwarze Spitze an den größeren, eckigen Pol (Minus).',
+  'Wert ablesen. Steht ein Minus davor, sind die Spitzen vertauscht.',
+]} />
+
+<Zahl id="batterie" titel="Messwert: 9-V-Batterie" frage="Welche Spannung zeigt dein Multimeter?" einheit="V" min={6.5} max={10} hilfe={[
+  { unter: 0, text: 'Ein Minuszeichen heißt: Die Spitzen sind vertauscht. Trag den Wert ohne Minus ein.' },
+  { unter: 1, text: 'Fast 0 V? Steckt die rote Leitung in der 10A-Buchse, oder steht der Schalter auf V~ statt V⎓?' },
+  { unter: 6.5, text: 'Unter 6,5 V ist die Batterie ziemlich leer. Für die Messübung reicht sie, trag den Wert trotzdem ein, wenn du sicher bist. Sonst nimm eine frische.' },
+  { ueber: 10, text: 'Mehr als 10 V ist für einen 9-V-Block ungewöhnlich. Steht der Bereich richtig? Hast du vielleicht 200 statt 20 V eingestellt und das Komma falsch gelesen?' },
+]} />
+
+## Messung 2: Widerstand
+
+<Checkliste id="ohm" punkte={[
+  'Drehschalter auf <strong>Ω</strong> (ohne Automatik: 2 k oder 2000).',
+  'Den 220-Ω-Widerstand auf den Tisch legen, nicht mit den Fingern an beiden Enden festhalten.',
+  'Die beiden Spitzen an die beiden Drahtenden halten.',
+  'Wert ablesen. Zeigt das Gerät „1“ oder „OL“, ist der Bereich zu klein oder eine Spitze hat keinen Kontakt.',
+]} />
+
+<Spur fuer="entdecker">
+Schreib zuerst auf, was die Farbringe sagen (220). Dann misst du. Wie nah sind die beiden Zahlen beieinander?
+</Spur>
+
+<Protokoll id="widerstand" titel="Messprotokoll: Farbringe gegen Multimeter" typ="farbring" />
+
+## Messung 3: Verbindung mit dem Piepser
+
+Jetzt prüfst du, was du in Experiment 0.4 gelernt hast.
+
+<Checkliste id="piepser" punkte={[
+  'Drehschalter auf <strong>•)))</strong>. Halte die Spitzen kurz aneinander: Es piept. So klingt „verbunden“.',
+  'Steck zwei Steckbrücken in das Steckbrett, beide in dieselbe Fünfergruppe, zum Beispiel a5 und d5. Halte die Spitzen an die freien Enden: Es piept.',
+  'Steck eine Brücke nach f5, also über die Mittelrinne. Kein Piep.',
+  'Prüfe eine Versorgungsschiene: eine Brücke ganz links, eine ganz rechts in dieselbe Schiene. Piept es, ist die Schiene durchgehend. Piept es nicht, ist sie in der Mitte unterbrochen. Merk dir das für später.',
+]} />
+
+<Bestaetigung id="durchgang" titel="Verbindungen geprüft" text="Der Piepser hat bestätigt: a5–d5 verbunden, a5–f5 nicht verbunden, und ich weiß, ob meine Schienen durchgehen." />
+
+## Erklärung
+
+Eine neue 9-V-Batterie zeigt meist **etwas mehr als 9 V**, oft um 9,5 V. Die Aufschrift ist ein Nennwert. Je leerer die Batterie, desto weiter sinkt die Spannung. Auch der Widerstand zeigt selten genau 220,0 Ω: Der goldene Ring erlaubt 5 % Abweichung, also 209 bis 231 Ω. Beides ist normal. **Kein Bauteil ist genau so, wie es draufsteht.** Darum misst man.
+
+<Hinweis titel="Gerät schonen">
+Stell das Multimeter nach dem Messen auf **OFF**. Bleibt es im Ω- oder Piepser-Modus an, ist die Batterie im Gerät bald leer.
+</Hinweis>
