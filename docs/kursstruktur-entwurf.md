@@ -9,7 +9,7 @@ Stand: 6. Dezember 2026 · Status: **Entwurf zur Abstimmung**. Es wird noch kein
 - **Plattform (bestätigt):** Der ESP32 ist von Anfang an die einzige Basis. Schon in Akt 1 und 2 liefert das ESP32-DevKit am USB-Kabel die Spannung (3V3-Pin), dann braucht es keinen Batteriehalter. Programmiert wird ab Akt 3. Die ESP32-CAM kommt erst im Abschlussprojekt.
 - **Bauteile:** Die Experimente nutzen bevorzugt gängige Einsteiger-Bauteile (Sensoren, Anzeigen, Motoren, wie sie in typischen Starter-Sortimenten stecken). Teile, die nicht direkt mit 3,3 V funktionieren, sind gekennzeichnet (Abschnitt 6).
 - Die Türklingel mit Kamera wird zum **Abschlussprojekt** (Empfehlung, Entscheidung offen).
-- Bilanz: Alle **58 bestehenden Missionen** von Kampagne 1 bleiben erhalten (28 behalten, 12 umetikettieren, 14 verschieben, 4 teilen). Dazu **42 neue Einträge**, davon 4 aus Teilungen, also **38 neu zu schreiben**. Neu: **100 Missionen** statt 58.
+- Bilanz: Alle **58 bestehenden Missionen** von Kampagne 1 bleiben erhalten (27 behalten, 13 umetikettieren, 14 verschieben, 4 teilen). Dazu **42 neue Einträge**, davon 4 aus Teilungen, also **38 neu zu schreiben**. Neu: **100 Missionen** statt 58.
 - Kampagne 2 (Fahrroboter) ist schon fast durchgehend experimentell aufgebaut. Sie bekommt nur Kennzeichnung und neue Querverweise.
 
 ## 1. Begründung
@@ -54,6 +54,8 @@ IDs ändern sich nie (der gespeicherte Fortschritt hängt daran). Bei Teilungen 
 ### Akt 1: Der Stromkreis
 
 Spannungsquelle: das ESP32-DevKit am USB-Kabel, Abgriff am 3V3-Pin (noch ohne Programm).
+
+Aufbau-Hinweis ab Akt 1: Viele DevKits (vor allem die 38-Pin-Varianten) sind so breit, dass auf einem Steckbrett neben einer Pinreihe kein Loch frei bleibt. Lösung: zwei Steckbretter nebeneinander, die mittlere Versorgungsschiene abziehen, das Board über die Fuge stecken. Dann hat jede Pinreihe ihre eigene Steckbretthälfte mit freien Löchern. Gehört in E 1.1 und in die Hardwareliste (zwei Steckbretter statt einem).
 
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
@@ -172,8 +174,8 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | E 10.1 | `m-5-1` | Energie gegen Leistung | behalten | – |
 | E 10.2 | `m-5-2` | Die 18650-Zelle | behalten | 18650-Zelle, Halter |
 | E 10.3 | `m-5-loeten` | Lötstellen an Lademodul und Wandler | umetikettieren (jetzt zweite Lötarbeit, Übungsteil kürzen und auf E 7.1 verweisen) | Lademodul, Wandler |
-| E 10.4 | `m-5-3` | Laden | behalten | Lademodul |
-| E 10.5 | `m-5-4` | Spannung wandeln | umetikettieren | Buck-Boost-Wandler |
+| E 10.4 | `m-5-3` | Laden | umetikettieren (zusätzlich: wohin der Hauptschalter gehört) | Lademodul, Kippschalter |
+| E 10.5 | `m-5-4` | Spannung wandeln | umetikettieren (zusätzlich Vergleich: Powerbank-Modul mit 5-V-Ausgang am USB-Anschluss gegen 3,3-V-Buck-Boost direkt; Wirkungsgrad und Selbstabschaltung bei kleiner Last) | Buck-Boost-Wandler, optional Powerbank-Modul (Laden + 5-V-Boost) |
 | E 10.6 | `m-5-5` | Puffern | umetikettieren (WLAN-Sendespitzen statt Kamera als Last; Größenvergleich 22 pF, 100 nF, 10 µF, 100 µF, 1000 µF) | Elkos 10 µF, 100 µF, 1000 µF, Keramikkondensatoren |
 | Projekt 10 | `m-p-akku` | Pflanzenwächter kabellos | **NEU** | wie Projekt 7 und Akku-Teile |
 | Boss 10 | `m-5-boss` | Läuft nur mit vollem Akku | behalten | – |
@@ -246,8 +248,8 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | | Anzahl |
 | --- | ---: |
 | Bestehende Missionen Kampagne 1 | 58 |
-| davon behalten | 28 |
-| davon umetikettieren (am selben Platz) | 12 |
+| davon behalten | 27 |
+| davon umetikettieren (am selben Platz) | 13 |
 | davon vorziehen oder verschieben (3 davon zusätzlich umetikettiert) | 14 |
 | davon teilen | 4 |
 | Neue Einträge | 42 |
@@ -287,6 +289,12 @@ Der ESP32 arbeitet mit 3,3 V. Seine Eingänge vertragen laut Datenblatt höchste
 Zusätzlich gebraucht, weil in typischen Starter-Sortimenten oft nicht enthalten: ESP32-DevKit, Logic-Level-MOSFET, Elko 1000 µF (Sortimente haben meist nur bis 100 µF), Pegelwandler (für MAX7219), kapazitiver Bodenfeuchtesensor, Reedkontakt, Lötwerkzeug, Akku-Teile, Schaltmodul, ESP32-CAM.
 
 Die 3,3-V-Angaben stammen aus den üblichen Datenblättern der Chips (HD44780, MAX7219, L293D, DS1307, 74HC595, MFRC522). Sie gelten für die Chips; Module verschiedener Hersteller können abweichen. [Trainingswissen, vor dem Schreiben der Missionen an den Datenblättern prüfen]
+
+### Akku-Hinweise für Akt 10 bis 12
+
+- **Hauptschalter nicht in B+ zwischen Zelle und Lademodul.** Ist er offen, kann das Modul die Zelle nicht laden, und der Schutz des Moduls sieht die Zelle nicht. Der Schalter gehört hinter das Modul (OUT+ bzw. 5-V-Ausgang) zur Last. [Trainingswissen, Schaltungslogik]
+- **Ungeschützte Zelle:** Die im Kurs vorgesehene 18650-Zelle hat keine eigene Schutzschaltung. Tiefentlade-, Überlade- und Kurzschlussschutz muss vom Modul kommen (z. B. DW01 auf dem Lademodul).
+- **Powerbank-Module** schalten ihren 5-V-Ausgang oft ab, wenn die Last unter einige zehn mA fällt. Ein ESP32 im Tiefschlaf zieht weit weniger und wacht dann nicht mehr auf. Für Akt 11 und 12 deshalb Buck-Boost auf 3,3 V statt Powerbank-Modul. [Trainingswissen, Schwelle je nach Chip, vorher messen]
 
 ## 7. Kampagne 2: Der Fahrroboter
 
