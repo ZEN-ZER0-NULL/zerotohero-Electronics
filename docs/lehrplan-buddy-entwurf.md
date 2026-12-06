@@ -88,8 +88,8 @@ Legende Hardware: Steckbrett, Steckbrücken, USB-Kabel, Multimeter und ESP32 sin
 | E 0.1 | Sicherheit an der Werkbank | Kleinspannung, Kurzschluss, Hitze, Umbauen ohne Strom, Strom nur in Reihe messen, statische Aufladung, später Akku und Löten. Quiz |
 | E 0.2 | Was liegt in der Kiste? | Widerstand, LED, Taster, Kondensator, Steckbrücken (Stecker und Buchse) erkennen. Farbringe eines Widerstands lesen |
 | E 0.3 | Einheiten und Vorsilben | Volt, Ampere, Ohm, Farad. Milli, Mikro, Kilo, Mega umrechnen. Komma und Punkt bei Kommazahlen |
-| E 0.4 | Das Steckbrett von innen | Welche Löcher sind verbunden? Vorhersage im Trainer, dann mit dem Durchgangspiepser nachprüfen |
-| E 0.5 | Das Multimeter | Drehschalter, Buchsen, Messspitzen halten. Batterie auf Spannung messen, Widerstand messen und mit den Farbringen vergleichen |
+| E 0.4 | Das Steckbrett von innen | Welche Löcher sind verbunden? Vorhersage im Trainer, dann mit LED und Brücken nachprüfen (Durchgangspiepser folgt in E 0.5) |
+| E 0.5 | Das Multimeter | Drehschalter, Buchsen, Messspitzen halten. Batterie auf Spannung messen, Widerstand messen und mit den Farbringen vergleichen, Durchgangspiepser am Steckbrett |
 | E 0.6 | Schaltzeichen und Schaltpläne lesen | Zeichen für Quelle, Widerstand, LED, Taster, Kondensator, Masse. Schaltplan einem Aufbau zuordnen |
 
 **Baustein B 0: Buddys Bauplatz.** Das ESP32 sitzt auf dem Steckbrett, das USB-Kabel ist angeschlossen, die Versorgungsschienen für 3,3 V und GND sind beschriftet und gemessen. Pinbeschriftung des Boards lesen (3V3, GND, 5V bzw. VIN). Hinweis: Das 38-Pin-DevKit ist so breit, dass auf einem einzelnen Steckbrett neben einer Pinreihe kein Loch frei bleibt. Lösung: zwei Steckbretter nebeneinander mit dem Board über der Fuge, oder ein Erweiterungsboard. [Trainingswissen, beim Aufbau prüfen]

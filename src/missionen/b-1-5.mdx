@@ -1,0 +1,98 @@
+---
+id: b-1-5
+checks:
+  - id: k1
+  - id: k2
+  - id: rechnen
+    spur: konstrukteur
+  - id: protokoll
+    hardware: true
+  - id: warm
+spick:
+  - t: "Spannungsteiler"
+    v: "U2 = U × R2 / (R1 + R2)"
+  - t: "Gleiche Widerstände"
+    v: "Halbe Spannung"
+  - t: "Leistung"
+    v: "P = U × I, in Watt (W)"
+  - t: "Normaler Widerstand"
+    v: "verträgt 0,25 W = 250 mW"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Quiz from '../components/Quiz.astro';
+import Protokoll from '../components/Protokoll.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+In Experiment 1.3 hast du gesehen, dass sich die Spannung in einer Reihenschaltung aufteilt. Das kann man gezielt nutzen: Mit zwei Widerständen machst du aus 3,3 V jede kleinere Spannung, die du willst. Das heißt **Spannungsteiler**, und Buddy braucht ihn ständig: Seine Licht- und Wärmesensoren in Part 2 funktionieren genau so. Außerdem prüfst du, ob ein Widerstand dabei zu heiß werden kann.
+
+**Du brauchst:** Bauplatz, zwei Widerstände mit 10 kΩ (braun-schwarz-orange), je einen mit 1 kΩ und 2 kΩ (oder 2,2 kΩ), Multimeter.
+
+## Vorhersage
+
+Zwei gleiche Widerstände mit je 10 kΩ hängen in Reihe an 3,3 V. Welche Spannung misst du in der Mitte gegen GND?
+
+## Theorie
+
+<Karte nr={1} titel="Der Spannungsteiler">
+Zwei Widerstände in Reihe: oben **R1** (an Plus), unten **R2** (an GND). Der Punkt dazwischen ist der **Abgriff**. Dort liegt die Spannung an R2. Weil der größere Widerstand den größeren Teil bekommt (Experiment 1.3), bestimmt das **Verhältnis** der beiden Widerstände, wie viel das ist. Sind beide gleich groß, liegt in der Mitte genau die Hälfte.
+</Karte>
+
+<Merke>Spannungsteiler: Das Verhältnis R1 zu R2 bestimmt die Spannung in der Mitte. Gleich groß heißt halbe Spannung.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Spannungsteiler" fragen={[
+  { frage: 'R1 = 10 kΩ, R2 = 10 kΩ an 3,3 V. Welche Spannung liegt in der Mitte gegen GND?', richtig: '1,65 V', falsch: ['3,3 V', '0 V'], erklaerung: 'Gleich große Widerstände teilen die Spannung in zwei gleiche Hälften.' },
+  { frage: 'Du machst R2 größer als R1. Was passiert mit der Spannung in der Mitte?', richtig: 'Sie steigt über die Hälfte', falsch: ['Sie sinkt unter die Hälfte', 'Sie bleibt gleich'], erklaerung: 'R2 bekommt als größerer Widerstand den größeren Teil.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Die Formel">
+U2 = U × R2 / (R1 + R2). Für 1 kΩ oben und 2 kΩ unten: 3,3 V × 2000 / 3000 = 2,2 V. Mit 2,2 kΩ unten: 3,3 V × 2200 / 3200 ≈ 2,27 V.
+</Spur>
+
+<Karte nr={2} titel="Leistung und Wärme">
+Wo Strom durch einen Widerstand fließt, entsteht **Wärme**. Wie viel, sagt die **Leistung**: **P = U × I**, gemessen in **Watt (W)**. Ein normaler kleiner Widerstand verträgt laut üblichen Datenblättern **0,25 W**, also 250 mW. Darüber wird er zu heiß. In Experiment 1.2 hingen 220 Ω direkt an 3,3 V: P = 3,3 V × 0,015 A ≈ 0,05 W. Das ist ein Fünftel dessen, was er verträgt, er bleibt kühl.
+</Karte>
+
+<Merke>Leistung P = U × I. Ein normaler Widerstand verträgt 0,25 W.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Leistung" fragen={[
+  { frage: 'An einem Widerstand liegen 5 V, es fließen 100 mA. Verträgt ein normaler 0,25-W-Widerstand das?', richtig: 'Nein, das sind 0,5 W, doppelt so viel', falsch: ['Ja, locker', 'Ja, Widerstände vertragen jede Leistung'], erklaerung: 'P = 5 V × 0,1 A = 0,5 W. Er würde sehr heiß.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Diese Aufgaben gehören zur Konstrukteur-Spur. Als Entdecker kannst du sie überspringen oder einfach ausprobieren.
+
+<Rechnen id="rechnen" typ="teiler,leistung,teiler" anzahl={3} />
+
+</Spur>
+
+## Aufbau und Messung
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. R1 (10 kΩ) von der roten Schiene in Spalte 50, R2 (10 kΩ) von Spalte 50 in die blaue Schiene.',
+  'USB einstecken, Multimeter auf V⎓. Schwarz an GND, Rot in Spalte 50. Stimmt deine Vorhersage?',
+  'USB ziehen. Jetzt R1 durch 1 kΩ und R2 durch 2 kΩ (oder 2,2 kΩ) ersetzen.',
+  'Die Spannung der Quelle (rote Schiene gegen GND) und die Spannung in Spalte 50 gegen GND messen. Beide Widerstände ausgebaut auf Ω nachmessen.',
+]} />
+
+<Protokoll id="protokoll" titel="Messprotokoll: Spannungsteiler 1 kΩ und 2 kΩ" typ="teiler3" />
+
+<Spur fuer="entdecker" titel="Fühl mal">
+Fass die Widerstände nach ein paar Minuten vorsichtig an. Werden sie warm? Das passt zur Rechnung: Hier fließt viel zu wenig Strom, um etwas spürbar zu erwärmen.
+</Spur>
+
+<Quiz id="warm" titel="Prüfung: Wie warm wird es?" fragen={[
+  { frage: 'Durch den Teiler mit 1 kΩ und 2 kΩ fließen an 3,3 V etwa 1,1 mA. Wie groß ist die Leistung am 2-kΩ-Widerstand ungefähr?', richtig: 'Etwa 2,4 mW, viel weniger als die 250 mW, die er verträgt', falsch: ['Etwa 2,4 W, er wird heiß', 'Genau 250 mW'], erklaerung: 'P = 2,2 V × 0,0011 A ≈ 0,0024 W = 2,4 mW.' },
+]} />
+
+## Erklärung
+
+Mit zwei gleichen Widerständen liegt in der Mitte genau die Hälfte, etwa 1,65 V. Mit 1 kΩ oben und 2 kΩ unten sind es etwa 2,2 V, zwei Drittel. Auf den Wert der Widerstände kommt es nicht an, nur auf ihr **Verhältnis**: 10 kΩ und 20 kΩ würden dasselbe liefern, nur mit weniger Strom.
+
+<Hinweis titel="Wofür Buddy das braucht">
+In Part 2 ersetzt du R2 durch einen Fotowiderstand, dessen Wert sich mit dem Licht ändert. Dann ändert sich die Spannung in der Mitte mit dem Licht, und Buddy kann „sehen“, ob es hell oder dunkel ist. In Part 5 passt du mit einem Teiler das 5-V-Signal eines Ultraschallsensors an den ESP32 an.
+</Hinweis>

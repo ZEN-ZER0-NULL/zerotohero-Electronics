@@ -18,7 +18,7 @@ const dateien = import.meta.glob('../../missionen/*.mdx', { eager: true }) as Re
 const datei = dateien[`../../missionen/${id}.mdx`];
 const Inhalt = datei?.default;
 const fm = datei?.frontmatter ?? {};
-const checks: { id: string; hardware?: boolean }[] = fm.checks ?? [];
+const checks: { id: string; hardware?: boolean; spur?: string }[] = fm.checks ?? [];
 const hatHardware = checks.some((c) => c.hardware);
 const meta = { id, xp: mission.xp, checks, abzeichen: fm.abzeichen };
 // Spickzettel: Formeln und Werte, die man in dieser Mission braucht. Steht im Frontmatter unter "spick".
@@ -156,7 +156,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
 
   // ---------- Schritt für Schritt ----------
   import { einstellungen, letzterSchritt, schrittMerken, wenigBewegung } from '../../scripts/einstellungen';
-  import { checkBestanden, checkUeberspringen } from '../../scripts/engine';
+  import { checkBestanden, checkUeberspringen, checkZaehlt, neuAuswerten } from '../../scripts/engine';
 
   const inhalt = document.querySelector<HTMLElement>('[data-kw-inhalt]')!;
   const leiste = document.querySelector<HTMLElement>('[data-kw-schrittleiste]')!;
@@ -307,7 +307,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
   offenHw.addEventListener('click', () => { setOhneHardware(true); if (hw) hw.checked = true; });
   function offeneChecks() {
     const z = laden();
-    return (meta.checks as { id: string; hardware?: boolean }[]).filter((c) => !checkBestanden(meta.id, c.id) && !(c.hardware && z.ohneHardware));
+    return (meta.checks as { id: string; hardware?: boolean; spur?: 'entdecker' | 'konstrukteur' }[]).filter((c) => checkZaehlt(c) && !checkBestanden(meta.id, c.id) && !(c.hardware && z.ohneHardware));
   }
   function offenAktualisieren() {
     const liste = offeneChecks();
@@ -346,7 +346,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
   weiterK.addEventListener('click', () => zeige(jetzt + 1, true));
   zurueckK.addEventListener('click', () => zeige(jetzt - 1, true));
   document.querySelector('[data-kw-von-vorne]')!.addEventListener('click', () => zeige(0, true));
-  window.addEventListener('kw:einstellungen', modus);
+  window.addEventListener('kw:einstellungen', () => { modus(); neuAuswerten(); });
   beiAenderung(() => { if (!leiste.hidden) aktualisieren(); });
   modus();
 

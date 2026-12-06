@@ -1,0 +1,127 @@
+---
+id: b-1-6
+checks:
+  - id: k1
+  - id: beine
+    hardware: true
+  - id: k2
+  - id: k3
+  - id: rechnen
+    spur: konstrukteur
+  - id: nachgluehen
+    hardware: true
+spick:
+  - t: "Taster"
+    v: "Je zwei Beine sind immer verbunden, beim Drücken alle vier"
+  - t: "Taster stecken"
+    v: "Über die Mittelrinne"
+  - t: "Elko"
+    v: "Streifen = Minus, langes Bein = Plus"
+  - t: "Elko-Spannung"
+    v: "Aufdruck muss größer sein als die Schaltung"
+  - t: "Zeitkonstante"
+    v: "τ = R × C, in Sekunden"
+  - t: "Mehr C oder mehr R"
+    v: "Längeres Nachglühen"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Quiz from '../components/Quiz.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Buddys Herz soll aufleuchten, wenn du auf seine Brust drückst, und danach langsam ausglimmen. Dafür brauchst du zwei neue Bauteile: einen **Taster** als Brust und einen **Kondensator**, der sich kurz an den Druck „erinnert“. Beide lernst du heute einzeln kennen.
+
+**Du brauchst:** Bauplatz, einen Taster, einen Elko mit 10 µF und zwei mit 100 µF, die rote LED, einen Widerstand mit 1 kΩ, zwei Steckbrücken, Multimeter, eine Stoppuhr oder die Videofunktion deines Handys.
+
+## Vorhersage
+
+Ein Kondensator speichert Energie, wie ein winziger Akku. Wenn du ihn mit dem Taster auflädst und dann loslässt, glüht die LED nach. Glüht sie mit dem großen Kondensator (100 µF) länger oder kürzer als mit dem kleinen (10 µF)? Und was passiert, wenn du zwei große nebeneinander steckst?
+
+## Der Taster
+
+<Karte nr={1} titel="Vier Beine, zwei Paare">
+Ein Taster hat vier Beine, schaltet aber nur **eine** Verbindung. Innen sind immer **zwei Beine fest miteinander verbunden**, und die anderen zwei ebenso. Drückst du, verbindet der Knopf beide Paare. Welche Beine zusammengehören, sieht man von außen kaum. Darum misst du es gleich selbst nach. Auf dem Steckbrett setzt du den Taster **über die Mittelrinne**, so wie später Chips.
+</Karte>
+
+<Merke>Je zwei Beine sind immer verbunden. Drücken verbindet beide Paare. Taster über die Mittelrinne.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Taster" fragen={[
+  { frage: 'Du steckst den Taster um 90° verdreht ein. Was kann passieren?', richtig: 'Die LED leuchtet dauernd, weil der Strom über ein fest verbundenes Beinpaar fließt', falsch: ['Nichts, ein Taster hat keine Richtung', 'Der Taster geht kaputt'], erklaerung: 'Verdreht verbindest du ein Paar, das immer verbunden ist. Der Taster ist dann wirkungslos.' },
+]} />
+
+<Checkliste id="beine" punkte={[
+  'Den Taster über die Mittelrinne stecken, zwei Beine oben (Zeile e), zwei unten (Zeile f). <strong>Kein USB nötig.</strong>',
+  'Multimeter auf <strong>•)))</strong>. Die Spitzen an zwei Beine halten, ohne zu drücken. Piept es? Probier alle Paare durch.',
+  'Jetzt dasselbe, während du den Knopf drückst.',
+  'Merk dir: Welche Beine sind immer verbunden, welche nur beim Drücken?',
+]} />
+
+<Bestaetigung id="beine" titel="Taster vermessen" text="Ich weiß jetzt, welche Beine meines Tasters immer verbunden sind und welche nur beim Drücken." />
+
+## Der Kondensator
+
+<Karte nr={2} titel="Elkos haben eine Richtung">
+Ein Elko hat ein **Plus**- und ein **Minus**-Bein. Der helle Streifen mit Minuszeichen zeigt Minus, das andere Bein ist meist länger. Auf dem Becher stehen zwei Werte: die **Kapazität** (zum Beispiel 100 µF) und die **höchste Spannung** (zum Beispiel 16 V oder 50 V). Die Spannung in deiner Schaltung muss darunter bleiben, mit 3,3 V ist das immer so. Falsch herum eingebaut kann ein Elko warm werden, sich aufblähen und im schlimmsten Fall aufplatzen. Deshalb: Vor dem Einstecken den Streifen suchen.
+</Karte>
+
+<Merke>Elko: Streifen an Minus (GND). Seine Spannungsangabe muss größer sein als die Schaltung.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Elko" fragen={[
+  { frage: 'Auf welche Seite kommt das Bein mit dem hellen Streifen?', richtig: 'An Minus, also GND', falsch: ['An Plus, also 3V3', 'Egal'], erklaerung: 'Der Streifen markiert das Minus-Bein.' },
+  { frage: 'Auf dem Elko steht „6,3 V“. Darf er in eine 9-V-Schaltung?', richtig: 'Nein, die Spannung ist zu hoch für ihn', falsch: ['Ja, das ist nur ein Richtwert', 'Ja, wenn er richtig herum steckt'], erklaerung: 'Die aufgedruckte Spannung ist die Grenze. Darüber kann er kaputtgehen.' },
+]} />
+
+<Karte nr={3} titel="Laden und Entladen">
+Liegt Spannung am Kondensator, lädt er sich in kürzester Zeit auf. Nimmst du die Spannung weg, gibt er die gespeicherte Energie wieder ab, aber nur so schnell, wie der Widerstand dahinter es erlaubt. Wie lange das dauert, sagt die **Zeitkonstante τ = R × C** (τ ist der griechische Buchstabe „tau“). Mit 1 kΩ und 100 µF: τ = 1000 Ω × 0,0001 F = 0,1 s. Größerer Kondensator oder größerer Widerstand heißt: länger. Zwei Kondensatoren **parallel** wirken wie einer mit der **doppelten** Kapazität.
+</Karte>
+
+<Merke>Mehr Kapazität oder mehr Widerstand: Es dauert länger. Parallel addieren sich Kondensatoren.</Merke>
+
+<Quiz id="k3" titel="Kurzcheck: Laden und Entladen" fragen={[
+  { frage: 'Du ersetzt 10 µF durch 100 µF. Was passiert mit dem Nachglühen?', richtig: 'Es dauert etwa zehnmal so lange', falsch: ['Es wird kürzer', 'Es ändert sich nicht'], erklaerung: 'τ = R × C. Zehnfache Kapazität, zehnfache Zeit.' },
+  { frage: 'Zwei 100-µF-Elkos parallel. Wie wirken sie zusammen?', richtig: 'Wie einer mit 200 µF', falsch: ['Wie einer mit 50 µF', 'Wie einer mit 100 µF'], erklaerung: 'Parallel addieren sich Kapazitäten, umgekehrt wie bei Widerständen.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Rechne die Zeitkonstante aus. Achtung Einheiten: 100 µF = 0,0001 F.
+
+<Rechnen id="rechnen" titel="Rechenaufgaben: Zeitkonstante" typ="rc" anzahl={2} />
+
+</Spur>
+
+## Aufbau: Das Nachglühen
+
+**Schaltplan:** 3V3 → Taster → Knoten K. Von K: Elko (+) nach GND (−). Ebenfalls von K: 1 kΩ → LED (langes Bein) → LED (kurzes Bein) → GND.
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. Den Taster über die Mittelrinne stecken. Ein Bein (eins, das nur beim Drücken verbunden ist) mit einer Steckbrücke an die rote Schiene (3,3 V).',
+  'Das gegenüberliegende Bein ist dein Knoten K. Von dieser Spalte: 1 kΩ in eine freie Spalte, dort das lange Bein der LED, das kurze Bein in eine weitere Spalte, von dort eine Brücke nach GND.',
+  '<strong>Erst ohne Elko:</strong> USB einstecken, drücken, loslassen. Die LED geht sofort aus.',
+  'USB ziehen. Den 10-µF-Elko einstecken: Plus-Bein in die Spalte K, Minus-Bein (Streifen) in die blaue Schiene. USB einstecken, drücken, loslassen. Was siehst du?',
+  'USB ziehen, 10 µF gegen 100 µF tauschen (wieder Streifen an GND). Testen.',
+  'Den zweiten 100-µF-Elko daneben stecken, ebenfalls von K nach GND. Testen.',
+  'Am besten filmst du jeden Versuch mit dem Handy. In der Zeitlupe siehst du das Ausglimmen viel besser.',
+]} />
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Eine Person drückt und lässt los, die andere zählt laut, wie lange die LED noch glimmt. Bei welchem Elko war es am längsten?
+</Spur>
+
+<Bestaetigung id="nachgluehen" titel="Nachglühen beobachtet" text="Ich habe alle vier Varianten getestet (ohne Elko, 10 µF, 100 µF, zwei 100-µF-Elkos) und verglichen, wie lange die LED nachglimmt." />
+
+## Erklärung
+
+Mehr Kapazität heißt **längeres Nachglühen**. Mit 100 µF und 1 kΩ ist τ = 0,1 s, die LED glimmt also nur einen Augenblick nach. Mit zwei Elkos parallel (200 µF) dauert es doppelt so lange. Dass es insgesamt so kurz ist, hat einen zweiten Grund: Die LED geht schon aus, wenn die Spannung am Kondensator unter ihre Durchlassspannung von etwa 1,8 V fällt. Von den 3,3 V ist also nur ein Teil „nutzbar“.
+
+<Hinweis titel="Buddys Herz wird später länger nachglühen">
+In Part 6 bekommst du einen Elko mit 1000 µF. Damit glimmt das Herz mehrere Sekunden. Und in Part 3 übernimmt das ESP32 das Leuchten per Programm, dann kann das Herz sogar „atmen“.
+</Hinweis>
+
+<Hinweis art="sicherheit" titel="Elko-Ladung">
+Ein großer Elko kann nach dem Abziehen des USB-Kabels noch kurz geladen sein. Bei 3,3 V ist das harmlos. Bei größeren Spannungen, etwa in Netzteilen, nicht. Deshalb gilt bei fremden Geräten: Nie hineingreifen.
+</Hinweis>
