@@ -12,7 +12,7 @@ Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Proj
 - **Plattform:** ausschließlich ESP32-DevKit, 38 Pin, WROOM-32. Kein Uno.
 - **Zwei Spuren für alle Generationen:** *Entdecker* (Kinder mit Begleitperson, fertiger Code mit Stellschrauben) und *Konstrukteur* (Jugendliche und Erwachsene, Code und Rechnungen selbst).
 - **KI:** Pflicht ist nur die KI auf dem Gerät (Gestenerkennung über den Lagesensor, offline). Ein Sprachmodell aus der Cloud ist optional und nur mit Elternschlüssel nutzbar.
-- **Umfang:** 57 Experimente, 10 Bausteine, 10 Bosse. Fast alles läuft mit dem vorhandenen Bestand. Bestellt werden müssen nur wenige Teile, die meisten erst ab Part 3 (Liste in Abschnitt 8).
+- **Umfang:** 57 Experimente, 10 Bausteine, 10 Bosse. Fast alles läuft mit dem vorhandenen Bestand. Zu kaufen sind sieben Pflichtteile, das erste (zweites Steckbrett oder Erweiterungsboard) schon für Part 0, der MOSFET für Part 2 (Liste in Abschnitt 8).
 
 ## 1. Didaktische Begründung
 
