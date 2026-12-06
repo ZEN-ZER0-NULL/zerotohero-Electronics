@@ -1,11 +1,12 @@
-# Entwurf: Lehrplan „Buddy“, von null Wissen zum eigenen IoT-Projekt
+# Entwurf: Road to Buddy, von null Wissen zum eigenen IoT-Projekt
 
 Stand: 6. Dezember 2026 · Status: **Entwurf zur Freigabe**. Missionen werden erst ausgeschrieben, wenn dieser Entwurf freigegeben ist.
 
-Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Projekt“ für die Türklingel. Was mit den bestehenden Kampagnen (Türklingel, Fahrroboter) passiert, steht unter [Offene Entscheidungen](#11-offene-entscheidungen).
+Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Projekt“ für die Türklingel. **Road to Buddy ist ab jetzt die eine Hauptkampagne.** Türklingel und Fahrroboter bleiben spielbar, wandern aber in einen Bereich „Alte Kurse“ (entschieden von Zen, 6. Dezember 2026). Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (Abschnitt 10).
 
 ## Kurzfassung
 
+- **Eine Hauptkampagne, Road to Buddy:** Türklingel und Fahrroboter wandern unter „Alte Kurse“. Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (fahren, mehr Sinne, Sprache, Kamera, Smart Home).
 - **Ein bleibendes Endprojekt:** Buddy, ein KI-Begleiter-Roboter für den Schreibtisch. Er hat Augen aus einer LED-Matrix, einen Kopf auf einem Servo, Sinne, einen Akku, eine Verbindung zum Handy und eine kleine KI, die offline auf dem Gerät läuft.
 - **Zehn Parts (0 bis 9).** Jeder Part baut ein Körperteil oder ein Modul von Buddy. Nach Part 3 kann Buddy schon blinzeln, nach Part 5 schaut er dich an, nach Part 8 erkennt er Gesten.
 - **Gleiche Form in jedem Part:** 4 bis 6 angeleitete **Experimente** (je ein Konzept, Schema Vorhersage → Aufbau → Messung → Erklärung), danach ein **Baustein**, der genau diese Konzepte zu einem Teil von Buddy verbindet, danach ein **Boss** (Fehlersuche).
@@ -389,20 +390,36 @@ Hinweis BSS138-Pegelwandler: Die Flanken sind langsamer, den SPI-Takt der Matrix
 
 Insgesamt 77 Missionen. Viele bestehende Missionen der Türklingel-Kampagne (Stromkreis, Ohm, Datenblatt, Entprellen, PWM, Li-Ion, Tiefschlaf, MOSFET, Löten) lassen sich als Experimente übernehmen und auf Buddy umetikettieren. Eine genaue Zuordnung folgt nach Freigabe.
 
-## 10. Technische Folgen (nach Freigabe)
+## 10. Erweiterungs-Parts nach dem Finale
 
-- Neue Kampagne „Buddy“ auf der Website mit eigener Fortschrittsgrafik: Buddy füllt sich Part für Part, wie bisher die Klingel.
+Road to Buddy endet nicht mit Part 9. Buddy ist so gebaut, dass er weiter wachsen kann: Steckverbinder statt fest gelöteter Sensoren (E 9.2), freie Pins und Platz im Strombudget (E 9.1). Jeder Erweiterungs-Part hat dieselbe Form wie die Haupt-Parts (Experimente, Baustein, Boss) und setzt nur das Finale voraus. Die Reihenfolge ist frei wählbar.
+
+| Erweiterung | Buddy kann danach | Neue Themen | Wiederverwendbar aus | Zusätzliche Hardware (Suchbegriff) |
+| --- | --- | --- | --- | --- |
+| **X1: Buddy fährt** | rollt über den Schreibtisch, folgt dir, hält an der Tischkante | H-Brücke, Getriebemotoren, Anlaufstrom, Regelkreis (P, PID), Encoder, Odometrie | Kampagne Fahrroboter (Motor, Fahrwerk, Regler, Tacho) | „2WD Chassis Getriebemotor“, „DRV8833 Modul“, „TCRT5000“ (Kantenerkennung), „Gabellichtschranke Encoder“ |
+| **X2: Mehr Sinne** | spürt Luftqualität, Farben, Gesten in der Luft | neue I²C-Sensoren, Sensorfusion, Datenblätter selbstständig lesen | Part 4, Part 7 | z. B. „SGP30“ oder „SCD40“ (CO₂), „TCS34725“ (Farbe), „APDS-9960“ (Gesten) |
+| **X3: Buddy spricht** | hört ein Weckwort, antwortet mit Tönen oder Stimme | I²S, Audio abtasten, Schlüsselwort-Erkennung als TinyML | Part 8 (TinyML), Part 9 | „INMP441 I2S“, „MAX98357A I2S“, Lautsprecher 4 Ω |
+| **X4: Buddy sieht** | erkennt Gesichter oder Gegenstände | Kamera, Bilddaten, Bildklassifikation auf dem Gerät, Datenschutz bei Bildern | Türklingel-Kampagne (Auge) | „ESP32-S3 Kamera“ oder „ESP32-CAM“ |
+| **X5: Buddy und das Zuhause** | meldet Raumklima, schaltet über MQTT andere Geräte | Smart-Home-Anbindung, Automationen, Sicherheit im Heimnetz | Part 7 | keine Pflicht |
+
+Die Inhalte von X1 und X4 existieren zu großen Teilen schon in den alten Kursen. Sie werden dort nicht gelöscht, sondern für Buddy umetikettiert, wenn die Erweiterung geschrieben wird.
+
+Die Auswahl der Zusatzsensoren in X2 ist ein Vorschlag. Teile und 3,3-V-Tauglichkeit werden erst beim Schreiben geprüft. [Trainingswissen, nicht geprüft]
+
+## 11. Technische Folgen (nach Freigabe)
+
+- Road to Buddy wird die Hauptkampagne auf der Startseite, mit eigener Fortschrittsgrafik: Buddy füllt sich Part für Part, wie bisher die Klingel. Erweiterungs-Parts erscheinen nach dem Finale als zusätzliche Module an Buddy.
+- Türklingel und Fahrroboter wandern in einen Bereich „Alte Kurse“. Ihre Missionen, IDs und der gespeicherte Fortschritt bleiben erhalten.
 - Missions-IDs ändern sich nie (der gespeicherte Fortschritt hängt daran). Übernommene Missionen behalten ihre alte ID.
 - Schalter für die Spur (Entdecker / Konstrukteur) in den Einstellungen, Missionen bekommen Spur-Abschnitte.
 - Firmware je Part im Ordner `firmware/buddy-part-N`, Entdecker-Code mit markierten Stellschrauben.
 - Lernmaterial für Part 8 (Datensammler, Trainingsskript, Beispielmodell) im Ordner `firmware/buddy-part-8`.
 
-## 11. Offene Entscheidungen
+## 12. Offene Entscheidungen
 
-1. **Bestehende Kampagnen:** Türklingel und Fahrroboter als Zusatzkampagnen nach Buddy behalten (Empfehlung), oder archivieren?
-2. **Werkzeug für Part 8:** Training am PC mit Python und TensorFlow (frei, offen, aber Installationshürde) oder mit einem Webdienst (einfacher, aber Konto nötig und Daten verlassen den Rechner). Empfehlung: Python für Konstrukteure, Training auf dem Gerät (E 8.3) für Entdecker, damit Kinder kein Konto brauchen.
-3. **Cloud-KI im Kurs:** als optionalen Zusatz in Part 8 behalten (Empfehlung) oder ganz in die eigene Erweiterung in Part 9 schieben?
-4. **Gehäuse:** Vorlage für 3D-Druck bereitstellen, oder nur Karton und Holz anleiten?
+1. **Werkzeug für Part 8:** Training am PC mit Python und TensorFlow (frei, offen, aber Installationshürde) oder mit einem Webdienst (einfacher, aber Konto nötig und Daten verlassen den Rechner). Empfehlung: Python für Konstrukteure, Training auf dem Gerät (E 8.3) für Entdecker, damit Kinder kein Konto brauchen.
+2. **Cloud-KI im Kurs:** als optionalen Zusatz in Part 8 behalten (Empfehlung) oder ganz in die eigene Erweiterung in Part 9 schieben?
+3. **Gehäuse:** Vorlage für 3D-Druck bereitstellen, oder nur Karton und Holz anleiten?
 
 ## Quellen
 
