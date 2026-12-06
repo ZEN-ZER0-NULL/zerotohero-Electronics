@@ -8,6 +8,7 @@ Stand: 6. Dezember 2026 · Status: **Entwurf zur Abstimmung**. Es wird noch kein
 - Jeder Akt hat dieselbe Form: **3 bis 6 Experimente** (je ein Konzept), danach **ein Mini-Projekt** (1 bis 2 h), das nur diese Konzepte kombiniert, danach (wie bisher) ein **Boss** zur Fehlersuche.
 - Die Türklingel mit Kamera wird zum **Abschlussprojekt** am Ende. Ihre Kamera- und Integrationsmissionen wandern dorthin (Empfehlung, Entscheidung offen, siehe unten).
 - Bilanz: Alle **58 bestehenden Missionen** von Kampagne 1 bleiben erhalten. **30 behalten**, **10 umetikettieren**, **14 vorziehen oder verschieben**, **4 teilen**, dazu **36 neue Einträge** (davon 4 aus Teilungen mit vorhandenem Inhalt, also **32 neu zu schreiben**). Neu: **94 Missionen** statt 58.
+- **Plattform (bestätigt):** ESP32 als Basis-Mikrocontroller in allen Akten (ESP32-DevKit), ESP32-CAM erst im Abschlussprojekt.
 - Kampagne 2 (Fahrroboter) ist schon fast durchgehend experimentell aufgebaut. Sie bekommt nur Kennzeichnung und neue Querverweise.
 
 ## 1. Begründung
