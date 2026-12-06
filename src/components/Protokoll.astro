@@ -1,7 +1,7 @@
 ---
 // Messprotokoll: mehrere echte Messwerte werden gegeneinander geprüft.
 import Station from './Station.astro';
-interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich'; }
+interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich' | 'ohm' | 'reihe' | 'knoten' | 'teiler3' | 'led3' | 'farbring'; }
 const { id, titel, typ } = Astro.props;
 
 const FELDER = {
@@ -23,6 +23,38 @@ const FELDER = {
   vergleich: [
     ['alt', 'Ruhestrom aus Mission 6.5 (Tiefschlaf)', 'mA'],
     ['neu', 'Ruhestrom jetzt (Klingel ganz aus)', 'µA'],
+  ],
+  // Road to Buddy: Quelle ist der 3V3-Pin des ESP32
+  ohm: [
+    ['u', 'Spannung am 3V3-Pin gegen GND', 'V'],
+    ['r', 'Gemessener Wert deines Widerstands', 'Ω'],
+    ['i', 'Gemessener Strom', 'mA'],
+  ],
+  led3: [
+    ['ubat', 'Spannung am 3V3-Pin gegen GND', 'V'],
+    ['uled', 'Spannung an der LED', 'V'],
+    ['r', 'Wert deines Widerstands', 'Ω'],
+    ['i', 'Gemessener Strom', 'mA'],
+  ],
+  reihe: [
+    ['ubat', 'Spannung am 3V3-Pin gegen GND', 'V'],
+    ['u1', 'Spannung an R1', 'V'],
+    ['u2', 'Spannung an R2', 'V'],
+  ],
+  farbring: [
+    ['soll', 'Wert laut Farbringen', 'Ω'],
+    ['ist', 'Wert laut Multimeter', 'Ω'],
+  ],
+  knoten: [
+    ['i1', 'Strom im Zweig 1', 'mA'],
+    ['i2', 'Strom im Zweig 2', 'mA'],
+    ['iges', 'Gesamtstrom vor dem Knoten', 'mA'],
+  ],
+  teiler3: [
+    ['u', 'Spannung am 3V3-Pin gegen GND', 'V'],
+    ['r1', 'R1 (oberer Widerstand)', 'Ω'],
+    ['r2', 'R2 (unterer Widerstand)', 'Ω'],
+    ['u2', 'Gemessene Spannung an R2', 'V'],
   ],
   teiler: [
     ['u', 'Spannung der Batterie', 'V'],
@@ -55,8 +87,8 @@ const FELDER = {
         if (Number.isNaN(v[inp.name])) return s.melden('Bitte in jedes Feld eine Zahl eintragen.', 'warnung');
       }
       const typ = form.dataset.typ;
-      if (typ === 'led-strom') {
-        if (v.uled >= v.ubat) return s.fehl('Die LED-Spannung muss kleiner sein als die Batteriespannung. Prüfe, ob du an den richtigen Punkten gemessen hast.');
+      if (typ === 'led-strom' || typ === 'led3') {
+        if (v.uled >= v.ubat) return s.fehl('Die LED-Spannung muss kleiner sein als die Spannung der Quelle. Prüfe, ob du an den richtigen Punkten gemessen hast.');
         const erwartet = ((v.ubat - v.uled) / v.r) * 1000;
         const abw = Math.abs(v.i - erwartet) / erwartet;
         if (abw <= 0.1) return s.bestehen(`Rechnung: (${fmt(v.ubat)} V − ${fmt(v.uled)} V) / ${fmt(v.r)} Ω = ${fmt(erwartet)} mA. Gemessen: ${fmt(v.i)} mA. Abweichung ${fmt(abw * 100, 1)} %. Das Ohmsche Gesetz stimmt.`);
@@ -85,7 +117,36 @@ const FELDER = {
         if (abw <= 0.05) return s.bestehen(`${fmt(v.ur)} V + ${fmt(v.uled)} V = ${fmt(summe)} V, fast genau die Batteriespannung von ${fmt(v.ubat)} V. Die Spannungen im Kreis teilen sich auf.`);
         return s.fehl(`${fmt(v.ur)} V + ${fmt(v.uled)} V = ${fmt(summe)} V, die Batterie hat aber ${fmt(v.ubat)} V (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 5 %). Miss jede Spannung direkt an den Beinen des Bauteils.`);
       }
-      if (typ === 'teiler') {
+      if (typ === 'ohm') {
+        if (v.r <= 0) return s.fehl('Der Widerstand muss größer als 0 Ω sein.');
+        const erwartet = (v.u / v.r) * 1000;
+        const abw = Math.abs(v.i - erwartet) / erwartet;
+        if (abw <= 0.1) return s.bestehen(`Rechnung: ${fmt(v.u)} V / ${fmt(v.r)} Ω = ${fmt(erwartet, 2)} mA. Gemessen: ${fmt(v.i, 2)} mA. Abweichung ${fmt(abw * 100, 1)} %. Das Ohmsche Gesetz stimmt.`);
+        const hinweis = Math.abs(v.i * 1000 - erwartet) / erwartet < 0.1 ? ' Du hast den Strom wohl in A eingetragen. Multipliziere mit 1000.' : Math.abs(v.i / 1000 - erwartet) / erwartet < 0.1 ? ' Du hast den Strom wohl in µA eingetragen. Teile durch 1000.' : ' Steckt das Multimeter in Reihe, und steht die rote Leitung in der mA-Buchse?';
+        return s.fehl(`Rechnung ergibt ${fmt(erwartet, 2)} mA, gemessen hast du ${fmt(v.i, 2)} mA (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 10 %).${hinweis}`);
+      }
+      if (typ === 'reihe') {
+        const summe = v.u1 + v.u2;
+        const abw = Math.abs(summe - v.ubat) / v.ubat;
+        if (abw <= 0.05) return s.bestehen(`${fmt(v.u1)} V + ${fmt(v.u2)} V = ${fmt(summe)} V, fast genau die ${fmt(v.ubat)} V vom 3V3-Pin. Maschenregel bestätigt.`);
+        return s.fehl(`${fmt(v.u1)} V + ${fmt(v.u2)} V = ${fmt(summe)} V, die Quelle hat aber ${fmt(v.ubat)} V (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 5 %). Miss jede Spannung direkt an den beiden Beinen des Widerstands.`);
+      }
+      if (typ === 'farbring') {
+        if (v.soll <= 0 || v.ist <= 0) return s.fehl('Beide Werte müssen größer als 0 Ω sein. Steht das Multimeter auf Ω? Zeigt es „1“ oder „OL“, ist der Messbereich zu klein.');
+        const abw = Math.abs(v.ist - v.soll) / v.soll;
+        if (abw <= 0.06) return s.bestehen(`Farbringe: ${fmt(v.soll)} Ω, gemessen: ${fmt(v.ist)} Ω. Abweichung ${fmt(abw * 100, 1)} %. Das liegt in der Toleranz.`);
+        const k = v.ist / v.soll;
+        const tipp = k > 900 && k < 1100 ? ' Das Multimeter zeigt vielleicht kΩ an. Dann mal 1000 rechnen, bevor du einträgst.' : k > 0.0009 && k < 0.0011 ? ' Hast du kΩ eingetragen? Rechne in Ω um.' : k > 8 && k < 12 || k > 0.08 && k < 0.12 ? ' Faktor 10 daneben: Schau dir den dritten Ring (Multiplikator) noch einmal an.' : ' Fasst du beide Drahtenden mit den Fingern an? Dein Körper misst dann mit. Oder lies die Ringe noch einmal von der anderen Seite.';
+        return s.fehl(`Farbringe: ${fmt(v.soll)} Ω, gemessen: ${fmt(v.ist)} Ω. Das sind ${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 6 %.${tipp}`);
+      }
+      if (typ === 'knoten') {
+        const summe = v.i1 + v.i2;
+        if (v.iges <= 0) return s.fehl('Der Gesamtstrom muss größer als 0 sein. Steckt das Multimeter wirklich in der Leitung vor dem Knoten?');
+        const abw = Math.abs(summe - v.iges) / v.iges;
+        if (abw <= 0.08) return s.bestehen(`${fmt(v.i1, 2)} mA + ${fmt(v.i2, 2)} mA = ${fmt(summe, 2)} mA, fast genau der Gesamtstrom von ${fmt(v.iges, 2)} mA. Knotenregel bestätigt: Was in einen Knoten hineinfließt, fließt auch wieder hinaus.`);
+        return s.fehl(`${fmt(v.i1, 2)} mA + ${fmt(v.i2, 2)} mA = ${fmt(summe, 2)} mA, gemessen hast du aber ${fmt(v.iges, 2)} mA gesamt (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 8 %). Hast du jeden Strom wirklich in Reihe gemessen, mit dem Multimeter im selben mA-Bereich?`);
+      }
+      if (typ === 'teiler' || typ === 'teiler3') {
         const erwartet = (v.u * v.r2) / (v.r1 + v.r2);
         const abw = Math.abs(v.u2 - erwartet) / erwartet;
         if (abw <= 0.05) return s.bestehen(`Rechnung: ${fmt(erwartet, 3)} V, gemessen: ${fmt(v.u2, 3)} V. Abweichung ${fmt(abw * 100, 1)} %.`);

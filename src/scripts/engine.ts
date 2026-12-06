@@ -1,12 +1,20 @@
 // Spiel-Engine: Fortschritt, Erfahrungspunkte, Freischaltung, Export/Import.
 // Alles bleibt im Browser (localStorage). Kein Server, keine Cookies.
 import { KAMPAGNEN, LEVEL, missionenVon, vorherige, type TeilKey } from '../data/kampagne';
+import { einstellungen } from './einstellungen';
 
 const KEY = 'klingelwerk:v1';
 
 export type Status = 'real' | 'simuliert';
 
-export interface CheckInfo { id: string; hardware?: boolean; }
+// spur: Prüfung gehört nur zu einer Spur (Road to Buddy). Wer die andere Spur gewählt hat, braucht sie nicht.
+export interface CheckInfo { id: string; hardware?: boolean; spur?: 'entdecker' | 'konstrukteur'; }
+
+/** Zählt diese Prüfung für die gewählte Spur? Bei „beide“ zählen alle. */
+export function checkZaehlt(c: CheckInfo): boolean {
+  const s = einstellungen().spur;
+  return !c.spur || s === 'beide' || s === c.spur;
+}
 
 export interface Zustand {
   v: 1;
@@ -92,6 +100,11 @@ export function checkBestehen(mid: string, cid: string) {
   auswerten(mid);
 }
 
+/** Nach einem Spurwechsel neu prüfen, ob registrierte Missionen jetzt fertig sind. */
+export function neuAuswerten() {
+  for (const id of registry.keys()) auswerten(id);
+}
+
 export function setOhneHardware(an: boolean) {
   const z = laden();
   z.ohneHardware = an;
@@ -105,16 +118,17 @@ function auswerten(mid: string) {
   if (!meta) return;
   const z = laden();
   const ok = (c: CheckInfo) => !!z.checks[mid]?.[c.id];
-  const alle = meta.checks.every(ok);
-  const ohneHw = meta.checks.filter((c) => !c.hardware).every(ok) && z.ohneHardware;
+  const checks = meta.checks.filter(checkZaehlt);
+  const alle = checks.every(ok);
+  const ohneHw = checks.filter((c) => !c.hardware).every(ok) && z.ohneHardware;
   if (!alle && !ohneHw) return;
 
-  const geschummelt = meta.checks.some((c) => z.checks[mid]?.[c.id]?.uebersprungen);
+  const geschummelt = checks.some((c) => z.checks[mid]?.[c.id]?.uebersprungen);
   const status: Status = alle && !geschummelt ? 'real' : 'simuliert';
   const vorher = z.missionen[mid];
   if (vorher && (vorher.status === 'real' || status === 'simuliert')) return;
 
-  const ersterVersuch = meta.checks.filter(ok).every((c) => z.checks[mid][c.id].ersterVersuch);
+  const ersterVersuch = checks.filter(ok).every((c) => z.checks[mid][c.id].ersterVersuch);
   const xp = meta.xp + (ersterVersuch ? 10 : 0);
   z.missionen[mid] = { status, xp: Math.max(xp, vorher?.xp || 0), am: new Date().toISOString() };
   if (meta.abzeichen && !z.abzeichen.includes(meta.abzeichen)) z.abzeichen.push(meta.abzeichen);
@@ -149,8 +163,8 @@ export function teilZustand(teil: TeilKey, z = laden()): { zustand: TeilZustand;
   return { zustand: fertig > 0 || offen ? 'aktiv' : 'gesperrt', fertig, gesamt };
 }
 
-// Erste offene Mission einer Kampagne (Standard: Kampagne 1).
-export function aktuelleMission(kampagneId = 'klingel') {
+// Erste offene Mission einer Kampagne (Standard: Road to Buddy).
+export function aktuelleMission(kampagneId = 'buddy') {
   const liste = missionenVon(KAMPAGNEN.find((k) => k.id === kampagneId) ?? KAMPAGNEN[0]);
   return liste.find((x) => !istFertig(x.id)) ?? liste[liste.length - 1];
 }

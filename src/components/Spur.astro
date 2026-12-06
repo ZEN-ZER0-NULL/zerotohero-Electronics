@@ -1,0 +1,19 @@
+---
+// Abschnitt nur für eine Spur. Welche Spur angezeigt wird, steht in den Anzeige-Einstellungen
+// (oder wird in der Startmission gewählt). Bei „beide“ sind beide Abschnitte sichtbar und beschriftet.
+interface Props { fuer: 'entdecker' | 'konstrukteur'; titel?: string; }
+const { fuer, titel } = Astro.props;
+const name = fuer === 'entdecker' ? 'Entdecker' : 'Konstrukteur';
+---
+<div class:list={['spur', `spur-${fuer}`]}>
+  <p class="spur-name">{name}{titel && `: ${titel}`}</p>
+  <slot />
+</div>
+
+<style>
+  .spur { border-left: 4px solid var(--akzent); padding: 0.2rem 0 0.2rem 1rem; margin: 1.2rem 0; }
+  .spur-entdecker { border-left-color: var(--gut); }
+  .spur-name { font-weight: 700; font-size: 0.9rem; margin: 0 0 0.3rem; color: var(--akzent-hell); }
+  .spur-entdecker .spur-name { color: var(--gut); }
+  :global(html[data-spur='entdecker']) .spur-konstrukteur, :global(html[data-spur='konstrukteur']) .spur-entdecker { display: none; }
+</style>

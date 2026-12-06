@@ -1,6 +1,6 @@
 ---
 import Basis from '../../layouts/Basis.astro';
-import { ALLE_MISSIONEN, aktVon, kampagneVon, naechste, vorherige } from '../../data/kampagne';
+import { ALLE_MISSIONEN, aktVon, kampagneVon, kampagnenName, naechste, vorherige } from '../../data/kampagne';
 import { url } from '../../config';
 
 export function getStaticPaths() {
@@ -18,7 +18,7 @@ const dateien = import.meta.glob('../../missionen/*.mdx', { eager: true }) as Re
 const datei = dateien[`../../missionen/${id}.mdx`];
 const Inhalt = datei?.default;
 const fm = datei?.frontmatter ?? {};
-const checks: { id: string; hardware?: boolean }[] = fm.checks ?? [];
+const checks: { id: string; hardware?: boolean; spur?: string }[] = fm.checks ?? [];
 const hatHardware = checks.some((c) => c.hardware);
 const meta = { id, xp: mission.xp, checks, abzeichen: fm.abzeichen };
 // Spickzettel: Formeln und Werte, die man in dieser Mission braucht. Steht im Frontmatter unter "spick".
@@ -27,10 +27,10 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
 <Basis titel={`${mission.nr} ${mission.titel}`} beschreibung={mission.kurz}>
   <article class="huelle mission" data-mission={id} data-meta={JSON.stringify(meta)}>
     <nav class="pfad leise klein" aria-label="Brotkrumen">
-      <a href={url(`kampagne/${kamp.id}`)}>Kampagne {kamp.nr}: {kamp.titel}</a> / Akt {akt.nr}: {akt.titel}
+      <a href={url(`kampagne/${kamp.id}`)}>{kampagnenName(kamp)}</a> / {kamp.id === 'buddy' ? 'Part' : 'Akt'} {akt.nr}: {akt.titel}
     </nav>
     <header class="mkopf">
-      <p class="mnr">{mission.boss ? (mission.nr.startsWith("Boss") ? `Bosskampf ${akt.nr}` : mission.nr) : `Mission ${mission.nr}`}</p>
+      <p class="mnr">{mission.boss ? (mission.nr.startsWith("Boss") ? `Bosskampf ${akt.nr}` : mission.nr) : mission.baustein ? `Baustein ${akt.nr}` : mission.nr === 'Start' ? 'Start' : mission.nr.startsWith('E ') ? `Experiment ${mission.nr.slice(2)}` : `Mission ${mission.nr}`}</p>
       <h1>{mission.titel}</h1>
       <p class="mkurz">{mission.kurz}</p>
       <p class="leise klein"><span data-kw-dauer></span>{mission.xp} XP{checks.length ? `, +10 XP wenn alles im ersten Versuch klappt` : ''}{fm.abzeichen ? `. Abzeichen: ${fm.abzeichen}` : ''}</p>
@@ -156,7 +156,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
 
   // ---------- Schritt für Schritt ----------
   import { einstellungen, letzterSchritt, schrittMerken, wenigBewegung } from '../../scripts/einstellungen';
-  import { checkBestanden, checkUeberspringen } from '../../scripts/engine';
+  import { checkBestanden, checkUeberspringen, checkZaehlt, neuAuswerten } from '../../scripts/engine';
 
   const inhalt = document.querySelector<HTMLElement>('[data-kw-inhalt]')!;
   const leiste = document.querySelector<HTMLElement>('[data-kw-schrittleiste]')!;
@@ -307,7 +307,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
   offenHw.addEventListener('click', () => { setOhneHardware(true); if (hw) hw.checked = true; });
   function offeneChecks() {
     const z = laden();
-    return (meta.checks as { id: string; hardware?: boolean }[]).filter((c) => !checkBestanden(meta.id, c.id) && !(c.hardware && z.ohneHardware));
+    return (meta.checks as { id: string; hardware?: boolean; spur?: 'entdecker' | 'konstrukteur' }[]).filter((c) => checkZaehlt(c) && !checkBestanden(meta.id, c.id) && !(c.hardware && z.ohneHardware));
   }
   function offenAktualisieren() {
     const liste = offeneChecks();
@@ -346,7 +346,7 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
   weiterK.addEventListener('click', () => zeige(jetzt + 1, true));
   zurueckK.addEventListener('click', () => zeige(jetzt - 1, true));
   document.querySelector('[data-kw-von-vorne]')!.addEventListener('click', () => zeige(0, true));
-  window.addEventListener('kw:einstellungen', modus);
+  window.addEventListener('kw:einstellungen', () => { modus(); neuAuswerten(); });
   beiAenderung(() => { if (!leiste.hidden) aktualisieren(); });
   modus();
 

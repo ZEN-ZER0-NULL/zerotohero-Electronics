@@ -1,12 +1,14 @@
 ---
 // Mini-Simulator für Mission 1.1: Kreis schließen, LED drehen, Widerstand entfernen.
 import Station from './Station.astro';
-interface Props { id: string; titel?: string; }
-const { id, titel = 'Simulator: Dein erster Stromkreis' } = Astro.props;
+interface Props { id: string; titel?: string; umax?: number; quelle?: string; }
+// umax: Spannung der Quelle (3 V = zwei AA-Zellen, 3,3 V = 3V3-Pin des ESP32). quelle: Beschriftung im Bild.
+const { id, titel = 'Simulator: Dein erster Stromkreis', umax = 3, quelle = 'Batterie' } = Astro.props;
+const uText = `${umax.toFixed(1).replace('.', ',')} V`;
 ---
 <Station id={id} titel={titel} art="Simulator">
-  <div class="kreissim" data-kw-kreissim>
-    <svg viewBox="0 0 520 280" role="img" aria-label="Stromkreis aus Batterie, Kabel, Widerstand und LED">
+  <div class="kreissim" data-kw-kreissim data-umax={umax}>
+    <svg viewBox="0 0 520 280" role="img" aria-label={`Stromkreis aus ${quelle}, Kabel, Widerstand und LED`}>
       <path class="leitung" d="M80 110V50H210M310 50H440V110M440 170V230H300M220 230H80V170" />
       <path class="fluss" data-ks-fluss d="M80 110V50H210M310 50H440V110M440 170V230H300M220 230H80V170" />
       <g class="bat">
@@ -14,7 +16,7 @@ const { id, titel = 'Simulator: Dein erster Stromkreis' } = Astro.props;
         <line x1="50" y1="156" x2="110" y2="156" /><line x1="65" y1="170" x2="95" y2="170" />
         <line x1="80" y1="124" x2="80" y2="156" stroke-dasharray="3 5" />
         <text x="30" y="108">+</text><text x="30" y="182">−</text>
-        <text x="120" y="146" data-ks-spannung>3,0 V</text>
+        <text x="120" y="146" data-ks-spannung>{uText}</text>
       </g>
       <g data-ks-widerstand>
         <rect x="210" y="36" width="100" height="28" rx="3" />
@@ -38,7 +40,7 @@ const { id, titel = 'Simulator: Dein erster Stromkreis' } = Astro.props;
       <button type="button" class="knopf zweit" data-ks-aktion="kabel" aria-pressed="false">Kabel stecken</button>
       <button type="button" class="knopf zweit" data-ks-aktion="led" aria-pressed="false">LED umdrehen</button>
       <button type="button" class="knopf zweit" data-ks-aktion="widerstand" aria-pressed="false">Widerstand entfernen</button>
-      <label class="regler">Spannung <input type="range" min="0" max="3" step="0.1" value="3" data-ks-regler /></label>
+      <label class="regler">Spannung <input type="range" min="0" max={umax} step="0.1" value={umax} data-ks-regler /></label>
     </div>
     <ol class="ziele">
       <li data-ks-ziel="leuchtet">Bring die LED zum Leuchten.</li>
@@ -53,7 +55,7 @@ const { id, titel = 'Simulator: Dein erster Stromkreis' } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-kw-kreissim]').forEach((box) => {
     const s = station(box.closest('[data-kw-check]') as HTMLElement);
     const $ = <T extends Element = HTMLElement>(sel: string) => box.querySelector<T>(sel)!;
-    const z = { kabel: false, verdreht: false, ohneR: false, u: 3 };
+    const z = { kabel: false, verdreht: false, ohneR: false, u: Number(box.dataset.umax ?? 3) };
     const erreicht = new Set<string>();
 
     function zeichnen() {

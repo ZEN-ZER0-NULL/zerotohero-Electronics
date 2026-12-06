@@ -1,0 +1,129 @@
+---
+id: b-0-2
+checks:
+  - id: bauteile
+  - id: kabel
+  - id: farben
+  - id: farbcode
+  - id: sortiert
+    hardware: true
+spick:
+  - t: "Widerstand"
+    v: "Kleine Rolle mit Farbringen, keine Richtung"
+  - t: "LED"
+    v: "Langes Bein = Plus, flache Kante = Minus"
+  - t: "Elko"
+    v: "Dose mit Streifen, der Streifen zeigt Minus"
+  - t: "Taster"
+    v: "Kleines Quadrat mit Knopf und 4 Beinen"
+  - t: "Farbcode"
+    v: "0 schwarz · 1 braun · 2 rot · 3 orange · 4 gelb · 5 grün · 6 blau · 7 violett · 8 grau · 9 weiß"
+  - t: "Ringe lesen"
+    v: "Ziffer, Ziffer, Anzahl Nullen, Toleranz (gold = 5 %)"
+---
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Vor dir liegt eine Kiste voller kleiner Teile. Manche sehen sich ähnlich, und auf den wenigsten steht, was sie sind. In diesem Experiment lernst du die fünf Teile kennen, aus denen Buddys Herz in Part 1 entsteht.
+
+**Du brauchst:** deine Bauteilkiste, eine helle Unterlage, eventuell eine Lupe oder die Lupenfunktion deines Handys.
+
+## Vorhersage
+
+Bevor du weiterliest: Nimm dir eine Handvoll Teile aus der Kiste und sortiere sie nach Aussehen in Häufchen. Wie viele verschiedene Sorten findest du? Merk dir die Zahl.
+
+## Die fünf wichtigsten Teile
+
+<Karte nr={1} titel="Der Widerstand">
+Eine kleine Rolle mit zwei Drähten und bunten Ringen. Ein Widerstand **bremst den Strom**. Wie stark, steht in den Farbringen. Er hat keine Richtung: Du kannst ihn beliebig herum einstecken. Die Einheit ist **Ohm**, geschrieben **Ω**.
+</Karte>
+
+<Karte nr={2} titel="Die LED">
+Ein kleines farbiges Glaskügelchen mit zwei Beinen. LED heißt Leuchtdiode. Sie leuchtet, wenn Strom in der richtigen Richtung durch sie fließt. Das **lange Bein ist Plus** (Anode). Das kurze Bein ist Minus (Kathode), dort ist auch der Rand des Gehäuses abgeflacht. Eine LED braucht **immer** einen Widerstand davor, sonst geht sie kaputt.
+</Karte>
+
+<Karte nr={3} titel="Der Taster">
+Ein kleines Quadrat mit einem Knopf und vier Beinen. Solange du drückst, verbindet er zwei Kontakte. Lässt du los, ist die Verbindung wieder offen. Welche der vier Beine wie verbunden sind, findest du in Experiment 1.6 selbst heraus.
+</Karte>
+
+<Karte nr={4} titel="Der Kondensator">
+Es gibt zwei Sorten. **Elkos** (Elektrolytkondensatoren) sehen aus wie kleine Dosen. Sie haben eine Richtung: Ein heller **Streifen mit Minuszeichen** markiert das Minus-Bein, das andere Bein ist meist länger. **Keramikkondensatoren** sind kleine flache Scheiben ohne Richtung. Ein Kondensator **speichert kurz elektrische Energie**, ähnlich wie ein sehr kleiner, sehr schneller Akku. Die Einheit ist **Farad**, geschrieben **F**.
+</Karte>
+
+<Karte nr={5} titel="Die Steckbrücken">
+Bunte Kabel mit Steckern an den Enden. Es gibt drei Arten: **Stecker–Stecker** (beide Enden mit Stift, für das Steckbrett), **Stecker–Buchse** (ein Ende mit Stift, eins mit Loch, für Module mit Stiften) und **Buchse–Buchse**. Die Farbe ändert nichts am Strom. Trotzdem hilft eine feste Regel: **Rot für Plus, Schwarz oder Blau für Minus.**
+</Karte>
+
+<Merke>Widerstand bremst, LED leuchtet (langes Bein Plus), Taster verbindet beim Drücken, Kondensator speichert kurz, Steckbrücken verbinden.</Merke>
+
+<Quiz id="bauteile" titel="Kurzcheck: Was ist das?" fragen={[
+  { frage: 'Eine kleine Rolle mit vier bunten Ringen. Was ist das?', richtig: 'Ein Widerstand', falsch: ['Eine LED', 'Ein Elko'], erklaerung: 'Farbringe tragen nur Widerstände.' },
+  { frage: 'Eine kleine Dose mit einem hellen Streifen und Minuszeichen. Was ist das?', richtig: 'Ein Elko, der Streifen zeigt das Minus-Bein', falsch: ['Ein Taster', 'Ein Widerstand mit großer Leistung'], erklaerung: 'Elkos haben eine Richtung. Der Streifen markiert Minus.' },
+  { frage: 'Welches Bein einer LED ist Plus?', richtig: 'Das lange Bein', falsch: ['Das kurze Bein', 'Egal, beide sind gleich'], erklaerung: 'Langes Bein = Anode = Plus.' },
+  { frage: 'Welches dieser Bauteile hat keine Richtung, kann also beliebig herum eingesteckt werden?', richtig: 'Der Widerstand', falsch: ['Die LED', 'Der Elko'], erklaerung: 'LED und Elko haben Plus und Minus. Der Widerstand nicht.' },
+]} />
+
+<Quiz id="kabel" titel="Kurzcheck: Steckbrücken" fragen={[
+  { frage: 'Du willst zwei Löcher auf dem Steckbrett verbinden. Welche Steckbrücke?', richtig: 'Stecker–Stecker', falsch: ['Buchse–Buchse', 'Stecker–Buchse'], erklaerung: 'Ins Steckbrett passen nur Stifte, also Stecker an beiden Enden.' },
+  { frage: 'Ändert die Farbe einer Steckbrücke etwas am Strom?', richtig: 'Nein, aber Rot für Plus und Schwarz für Minus hilft, Fehler zu vermeiden', falsch: ['Ja, rote Kabel leiten besser', 'Ja, schwarze Kabel sind nur für Minus geeignet'], erklaerung: 'Innen ist immer derselbe Draht. Die Farbe ist eine Ordnungshilfe.' },
+]} />
+
+## Farbringe lesen
+
+Auf Widerstände passt keine Zahl, deshalb trägt jeder **Farbringe**. Jede Farbe steht für eine Ziffer:
+
+| Farbe | Ziffer | Farbe | Ziffer |
+| --- | :---: | --- | :---: |
+| schwarz | 0 | grün | 5 |
+| braun | 1 | blau | 6 |
+| rot | 2 | violett | 7 |
+| orange | 3 | grau | 8 |
+| gelb | 4 | weiß | 9 |
+
+Bei vier Ringen liest du so:
+
+1. Leg den Widerstand so hin, dass der **goldene oder silberne Ring rechts** ist. Er sagt nur, wie genau der Wert ist (Gold = 5 %), und gehört ans Ende.
+2. **Erster Ring** = erste Ziffer, **zweiter Ring** = zweite Ziffer.
+3. **Dritter Ring** = so viele **Nullen** hängst du an.
+
+**Beispiel:** rot – rot – braun – gold. Rot = 2, rot = 2, braun = 1 Null. Ergebnis: 220 Ω. Den brauchst du gleich in Part 1 für Buddys Herz.
+
+<Hinweis titel="Fünf Ringe?">
+Genauere Widerstände (Metallschicht, oft mit blauem Körper) haben fünf Ringe: drei Ziffern, dann die Nullen, dann die Toleranz (braun = 1 %). Beispiel: rot – rot – schwarz – schwarz – braun = 2 2 0 und keine Null = 220 Ω. Im Zweifel misst du den Wert in Experiment 0.5 einfach mit dem Multimeter nach.
+</Hinweis>
+
+<Merke>Ziffer, Ziffer, Anzahl Nullen. Der goldene Ring kommt nach rechts.</Merke>
+
+<Quiz id="farben" titel="Kurzcheck: Farbringe" fragen={[
+  { frage: 'braun – schwarz – rot – gold. Welcher Wert?', richtig: '1000 Ω = 1 kΩ', falsch: ['102 Ω', '10 Ω'], erklaerung: 'braun 1, schwarz 0, rot = 2 Nullen: 1000 Ω.' },
+  { frage: 'Auf welcher Seite liegt der goldene Ring, wenn du richtig liest?', richtig: 'Rechts, er wird zuletzt gelesen', falsch: ['Links, er ist die erste Ziffer', 'Egal'], erklaerung: 'Gold gibt nur die Toleranz an und steht am Ende.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Übung mit zufälligen Ringen">
+Jetzt drei Widerstände mit zufälligen Ringen. Trag den Wert in Ohm ein. Für 4,7 kΩ schreibst du 4700.
+</Spur>
+
+<Spur fuer="entdecker" titel="Übung">
+Nimm die Farbtabelle oben zu Hilfe. Für 1 kΩ schreibst du 1000. Du kannst dir den Lösungsweg zeigen lassen, dann kommt eine neue Aufgabe derselben Art.
+</Spur>
+
+<Rechnen id="farbcode" titel="Übung: Farbringe lesen" typ="farbcode" anzahl={3} />
+
+## Messung: Deine Kiste
+
+Nimm jetzt deine Kiste und sortiere sie richtig: Widerstände, LEDs, Taster, Kondensatoren, Steckbrücken und „Rest“ (das sind Module und Chips für spätere Parts). Such außerdem einen Widerstand mit **rot – rot – braun** (oder rot – rot – schwarz – schwarz bei fünf Ringen) und leg ihn beiseite.
+
+<Bestaetigung id="sortiert" titel="Kiste sortiert" text="Ich habe meine Teile sortiert und einen 220-Ω-Widerstand gefunden." />
+
+## Erklärung
+
+Hattest du vorher mehr oder weniger Häufchen? Viele Einsteiger halten Elkos und kleine Keramikkondensatoren für verschiedene Bauteile, und fünfringige Widerstände für etwas ganz anderes. Beides ist ein Kondensator bzw. ein Widerstand, nur in anderer Bauform. In der Elektronik erkennt man ein Teil deshalb nicht nur am Aussehen, sondern am Aufdruck und am Messen.
+
+<Hinweis titel="Die Teile im „Rest“">
+Module mit vielen Beinen, schwarze Chips und Sensoren brauchst du erst ab Part 2. Lass sie in ihren Tüten, so bleiben sie vor statischer Aufladung geschützt (Regel 4).
+</Hinweis>

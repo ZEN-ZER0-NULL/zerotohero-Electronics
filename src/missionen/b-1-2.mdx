@@ -1,0 +1,145 @@
+---
+id: b-1-2
+abzeichen: Ohms Lehrling
+checks:
+  - id: k1
+  - id: k2
+  - id: k3
+  - id: k4
+  - id: rechnen
+    spur: konstrukteur
+  - id: protokoll
+    hardware: true
+  - id: led
+    hardware: true
+spick:
+  - t: "Ohmsches Gesetz"
+    v: "U = R × I"
+  - t: "Umgestellt"
+    v: "I = U / R &nbsp;·&nbsp; R = U / I"
+  - t: "Vorwiderstand"
+    v: "R = (U<sub>Quelle</sub> − U<sub>LED</sub>) / I"
+  - t: "Einheiten"
+    v: "Rechnen in V, A, Ω. 5 mA = 0,005 A"
+  - t: "Strom messen"
+    v: "Kreis auftrennen, Multimeter in die Lücke, mA⎓"
+  - t: "Danach"
+    v: "Sofort zurück auf V⎓"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Quiz from '../components/Quiz.astro';
+import Protokoll from '../components/Protokoll.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+In Experiment 1.1 war der Widerstand vorgegeben: 220 Ω. Aber warum gerade dieser Wert? Heute findest du heraus, wie Spannung, Strom und Widerstand zusammenhängen. Dafür lernst du die letzte Messart des Multimeters: **Strom messen**.
+
+**Du brauchst:** deinen Bauplatz, je einen Widerstand mit 220 Ω, 1 kΩ und 10 kΩ, die rote LED, eine Steckbrücke, Multimeter.
+
+## Vorhersage
+
+Du hängst nacheinander drei Widerstände zwischen 3V3 und GND: 220 Ω, 1 kΩ und 10 kΩ. Bei welchem fließt der meiste Strom? Und wie viel mehr ist es ungefähr: doppelt so viel, zehnmal so viel?
+
+## Theorie
+
+<Karte nr={1} titel="Was ein Widerstand tut">
+Ein Widerstand **bremst den Strom**. Je größer sein Wert in Ohm, desto weniger Strom lässt er bei gleicher Spannung durch. Und je größer die Spannung, desto mehr Strom drückt sie durch denselben Widerstand. Genau das beschreibt eine einzige, kurze Formel.
+</Karte>
+
+<Karte nr={2} titel="Das Ohmsche Gesetz">
+**U = R × I**: Spannung ist Widerstand mal Strom. Daraus folgen zwei andere Formen: **I = U / R** (Strom ist Spannung geteilt durch Widerstand) und **R = U / I**. Rechne immer in Grundeinheiten, also in Volt, Ampere und Ohm (Experiment 0.3). Beispiel: 3,3 V an 1000 Ω ergibt I = 3,3 / 1000 = 0,0033 A = 3,3 mA.
+</Karte>
+
+<Merke>U = R × I. Doppelter Widerstand, halber Strom. Rechne immer in Volt, Ampere und Ohm.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Ohmsches Gesetz" fragen={[
+  { frage: 'Du ersetzt einen Widerstand durch einen mit dem doppelten Wert. Die Spannung bleibt gleich. Was passiert mit dem Strom?', richtig: 'Er halbiert sich', falsch: ['Er verdoppelt sich', 'Er bleibt gleich'], erklaerung: 'I = U / R. Wird R doppelt so groß, wird I halb so groß.' },
+  { frage: 'An 100 Ω liegen 2 V. Wie groß ist der Strom?', richtig: '0,02 A, also 20 mA', falsch: ['200 A', '0,2 A'], erklaerung: 'I = U / R = 2 V / 100 Ω = 0,02 A.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Formeln umstellen">
+Du musst dir nur **U = R × I** merken. Die anderen Formen bekommst du durch Umstellen: Teilst du beide Seiten durch R, steht da U / R = I. Teilst du durch I, steht da U / I = R. Merkhilfe: Halte den gesuchten Buchstaben zu. Bei U bleiben R und I nebeneinander stehen, also malnehmen. Bei R oder I bleibt U über dem anderen, also teilen.
+</Spur>
+
+<Spur fuer="entdecker" titel="Ohne Formel">
+Du musst nicht rechnen. Merk dir: **Größerer Widerstand, weniger Strom.** Zehnmal so großer Widerstand, ein Zehntel des Stroms. Das prüfst du gleich mit dem Multimeter.
+</Spur>
+
+<Karte nr={3} titel="Der Vorwiderstand einer LED">
+Eine LED braucht eine bestimmte Spannung, bevor sie leitet, die **Durchlassspannung**: bei Rot etwa 1,8 bis 2 V, bei Blau oder Weiß etwa 3 V [typische Datenblattwerte]. Das hast du in Experiment 1.1 gemessen. Den Rest muss der Widerstand aufnehmen. Also: **R = (U<sub>Quelle</sub> − U<sub>LED</sub>) / I**. Für Buddys Herz: (3,3 V − 1,9 V) / 220 Ω ≈ 0,0064 A = 6,4 mA. Viele 5-mm-LEDs vertragen laut Datenblatt dauerhaft 20 mA, das ist also sicher.
+</Karte>
+
+<Merke>Vorwiderstand: Die Spannung, die die LED nicht braucht, geteilt durch den gewünschten Strom.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Vorwiderstand" fragen={[
+  { frage: 'Warum liegen an einer leuchtenden roten LED am 3V3-Pin nur etwa 2 V?', richtig: 'Der Rest fällt am Vorwiderstand ab', falsch: ['Die LED verbraucht den Rest', 'Das ESP32 liefert zu wenig'], erklaerung: 'Die 3,3 V teilen sich zwischen LED und Widerstand auf.' },
+  { frage: 'Warum leuchtet eine weiße LED am 3V3-Pin mit Vorwiderstand nur schwach?', richtig: 'Sie braucht selbst schon etwa 3 V, für den Widerstand bleibt fast nichts übrig', falsch: ['Weiße LEDs sind immer schwach', 'Weil 3,3 V zu viel ist'], erklaerung: '3,3 V − 3 V = 0,3 V am Widerstand. Damit fließt nur sehr wenig Strom.' },
+]} />
+
+## Strom messen lernen
+
+<Karte nr={4} titel="Strom misst man in Reihe">
+Spannung misst du an zwei Punkten, außen am Bauteil. Strom ist anders: Er muss **durch** das Multimeter fließen. Du trennst den Kreis also an einer Stelle auf und setzt das Multimeter in die Lücke, wie ein Stück Kabel. Dafür stellst du den Drehschalter auf **mA⎓** und steckst die rote Leitung in die **mA-Buchse** (bei vielen Geräten dieselbe wie für Volt, bei manchen eine eigene). Im Strombereich ist das Multimeter innen fast ein Draht. Deshalb nie an Plus und Minus halten (Regel 5).
+</Karte>
+
+<Merke>Strom: Kreis auftrennen, Multimeter in die Lücke, mA⎓. Danach sofort zurück auf V⎓.</Merke>
+
+<Quiz id="k3" titel="Kurzcheck: Strom messen" fragen={[
+  { frage: 'Wie misst du den Strom durch einen Widerstand?', richtig: 'Den Kreis auftrennen und das Multimeter in die Lücke setzen', falsch: ['Die Spitzen an beide Enden des Widerstands halten', 'Das Multimeter an 3V3 und GND halten'], erklaerung: 'Der Strom muss durch das Gerät hindurchfließen.' },
+  { frage: 'Du hast gerade Strom gemessen. Was tust du sofort danach?', richtig: 'Drehschalter auf V⎓ und rote Leitung zurück in die Spannungsbuchse', falsch: ['Nichts, die nächste Messung kann so bleiben', 'Das Multimeter ausschalten und weglegen'], erklaerung: 'Wer später im Strombereich eine Spannung misst, schließt die Quelle kurz.' },
+]} />
+
+<Karte nr={5} titel="Warum die Messung nie genau stimmt">
+Rechnung und Messung liegen fast immer ein paar Prozent auseinander. Das ist kein Fehler von dir. Der Widerstand darf laut Goldring 5 % vom Aufdruck abweichen, der 3V3-Pin liefert vielleicht 3,28 statt 3,30 V, und das Multimeter hat selbst einen kleinen Widerstand im Strombereich. Darum rechnest du mit den **gemessenen** Werten und erlaubst eine kleine Abweichung. In den Prüfungen hier sind es 10 %.
+</Karte>
+
+<Merke>Abweichungen von ein paar Prozent sind normal. Gerechnet wird mit Messwerten, nicht mit Aufdrucken.</Merke>
+
+<Quiz id="k4" titel="Kurzcheck: Abweichung" fragen={[
+  { frage: 'Rechnung: 3,3 mA. Messung: 3,2 mA. Was schließt du daraus?', richtig: 'Passt, die Abweichung liegt im normalen Bereich', falsch: ['Das Ohmsche Gesetz stimmt nicht', 'Das Multimeter ist kaputt'], erklaerung: 'Rund 3 % Abweichung kommen von Toleranzen der Bauteile und des Messgeräts.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Diese Aufgaben gehören zur Konstrukteur-Spur. Als Entdecker kannst du sie überspringen oder einfach ausprobieren.
+
+<Rechnen id="rechnen" typ="umstellen,led33,umstellen" anzahl={3} />
+
+</Spur>
+
+## Aufbau und Messung
+
+<Checkliste id="strom" punkte={[
+  'USB-Kabel ziehen. Den Aufbau aus Experiment 1.1 erst einmal herausnehmen.',
+  'Den 1-kΩ-Widerstand (braun-schwarz-rot) mit einem Bein in die rote Schiene (3,3 V), mit dem anderen in eine freie Spalte stecken, zum Beispiel a30.',
+  'Multimeter auf <strong>mA⎓</strong> (ohne Automatik: 20 mA), rote Leitung in die mA-Buchse, schwarze in COM.',
+  'Rote Spitze in die Spalte 30 halten (oder mit Klemme an eine Steckbrücke dort), schwarze Spitze an die blaue Schiene (GND). Jetzt fließt der Strom durch den Widerstand und das Multimeter zurück nach GND.',
+  'USB-Kabel einstecken und den Strom ablesen.',
+  'USB ziehen, Multimeter auf V⎓ und rote Leitung zurück in die Spannungsbuchse. Dann die Spannung am 3V3-Pin gegen GND und den Widerstand selbst (ausgebaut, auf Ω) messen.',
+  'Wiederhole die Strommessung mit 220 Ω und 10 kΩ. Stimmt deine Vorhersage?',
+]} />
+
+<Protokoll id="protokoll" titel="Messprotokoll: Stimmt das Ohmsche Gesetz? (1 kΩ)" typ="ohm" />
+
+## Messung mit LED
+
+Jetzt baust du den Kreis aus Experiment 1.1 wieder auf und misst den Strom durch die LED. Setz das Multimeter dafür zwischen das kurze LED-Bein und GND: Die Steckbrücke vom kurzen Bein nach GND fällt weg, Rot kommt an das kurze Bein, Schwarz an GND.
+
+<Protokoll id="led" titel="Messprotokoll: Strom durch Buddys Herz-LED" typ="led3" />
+
+## Erklärung
+
+Bei 220 Ω fließt am meisten Strom, etwa 15 mA. Bei 1 kΩ sind es etwa 3,3 mA, bei 10 kΩ nur noch etwa 0,33 mA. Zehnmal so viel Widerstand bedeutet ein Zehntel des Stroms. Und mit LED fließt weniger als ohne, weil die LED selbst etwa 2 V „verbraucht“ und für den Widerstand nur der Rest bleibt.
+
+<details>
+<summary><strong>Vertiefung: Warum misst das Multimeter manchmal etwas zu wenig?</strong></summary>
+
+Im Strombereich steckt im Multimeter ein kleiner Messwiderstand, je nach Gerät und Bereich etwa 1 bis 10 Ω oder mehr. Er liegt in Reihe mit deinem Widerstand und bremst den Strom ein wenig mit. Bei 220 Ω kann das einige Prozent ausmachen, bei 10 kΩ fast nichts. Fachleute nennen den Spannungsabfall daran **Bürdenspannung**. Sie wird wichtig, wenn du in Part 7 sehr kleine Ströme misst. [Trainingswissen, Werte je nach Gerät]
+</details>
+
+<Hinweis art="sicherheit" titel="Zurückstellen nicht vergessen">
+Steht das Multimeter noch auf mA? Dann jetzt auf V⎓ und die rote Leitung zurück. In Experiment 1.3 misst du wieder Spannungen.
+</Hinweis>
