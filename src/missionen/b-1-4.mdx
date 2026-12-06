@@ -1,0 +1,101 @@
+---
+id: b-1-4
+checks:
+  - id: k1
+  - id: k2
+  - id: rechnen
+    spur: konstrukteur
+  - id: protokoll
+    hardware: true
+spick:
+  - t: "Parallel: Spannung"
+    v: "An jedem Zweig gleich groß"
+  - t: "Knotenregel"
+    v: "Ströme hinein = Ströme hinaus"
+  - t: "Parallel: Widerstand"
+    v: "R = (R1 × R2) / (R1 + R2), kleiner als der kleinste"
+  - t: "Strom messen"
+    v: "Kreis auftrennen, Multimeter in die Lücke, mA⎓"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Quiz from '../components/Quiz.astro';
+import Protokoll from '../components/Protokoll.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Später hängen an Buddys 3,3-V-Schiene viele Dinge gleichzeitig: Herz, Augen, Sensoren. Jedes bekommt seinen eigenen Weg von Plus nach Minus. Das nennt man **parallel**. Heute findest du heraus, wie sich der Strom auf mehrere Wege verteilt, und übst dabei noch einmal das Strommessen.
+
+**Du brauchst:** Bauplatz, je einen Widerstand mit 1 kΩ und 2 kΩ (oder 2,2 kΩ), eine Steckbrücke, Multimeter, am besten Messleitungen mit Klemmen.
+
+## Vorhersage
+
+1 kΩ und 2 kΩ hängen **nebeneinander** zwischen 3V3 und GND. Fließt insgesamt mehr Strom als mit 1 kΩ allein, weniger oder gleich viel?
+
+## Theorie
+
+<Karte nr={1} titel="Mehrere Wege, gleiche Spannung">
+Bei einer Parallelschaltung hat jedes Bauteil **seinen eigenen Weg** zwischen denselben zwei Punkten. Deshalb liegt an jedem Zweig **dieselbe Spannung**, hier 3,3 V. Jeder Zweig nimmt sich so viel Strom, wie sein Widerstand durchlässt: I = U / R. Der kleinere Widerstand bekommt mehr Strom.
+</Karte>
+
+<Merke>Parallel: an jedem Zweig dieselbe Spannung. Der kleinere Widerstand bekommt mehr Strom.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Parallel" fragen={[
+  { frage: 'Zwei Widerstände hängen parallel am 3V3-Pin. Welche Spannung liegt am zweiten?', richtig: 'Auch 3,3 V', falsch: ['Die Hälfte, also 1,65 V', 'Das hängt vom ersten ab'], erklaerung: 'Beide hängen direkt zwischen denselben zwei Punkten.' },
+]} />
+
+<Karte nr={2} titel="Die Knotenregel">
+Ein **Knoten** ist ein Punkt, an dem sich Leitungen verzweigen. Im Schaltplan ist das der dicke Punkt (Experiment 0.6). Strom geht dort nicht verloren und entsteht nicht neu. Was hineinfließt, fließt auch wieder hinaus: **Gesamtstrom = Strom in Zweig 1 + Strom in Zweig 2**. Das heißt **Knotenregel**. Jeder neue Zweig braucht zusätzlichen Strom, deshalb sinkt der Gesamtwiderstand mit jedem parallelen Widerstand.
+</Karte>
+
+<Merke>Knotenregel: Was in einen Knoten hineinfließt, fließt auch wieder hinaus.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Knotenregel" fragen={[
+  { frage: 'In einen Knoten fließen 5 mA hinein. Ein Zweig nimmt 3,3 mA. Wie viel fließt im anderen?', richtig: '1,7 mA', falsch: ['5 mA', '8,3 mA'], erklaerung: '5 mA − 3,3 mA = 1,7 mA. Zusammen muss es wieder 5 mA ergeben.' },
+  { frage: 'Du hängst zu einem Widerstand einen zweiten parallel. Was passiert mit dem Gesamtstrom?', richtig: 'Er wird größer', falsch: ['Er wird kleiner', 'Er bleibt gleich'], erklaerung: 'Der neue Zweig braucht zusätzlichen Strom. Der erste Zweig bekommt so viel wie vorher.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Rechnen">
+I1 = 3,3 V / 1000 Ω = 3,3 mA. I2 = 3,3 V / 2000 Ω = 1,65 mA. Gesamt: 4,95 mA. Der Gesamtwiderstand ist dann R = 3,3 V / 0,00495 A ≈ 667 Ω, kleiner als der kleinste Einzelwiderstand. Dasselbe liefert die Formel R = (R1 × R2) / (R1 + R2).
+</Spur>
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Diese Aufgaben gehören zur Konstrukteur-Spur. Als Entdecker kannst du sie überspringen oder einfach ausprobieren.
+
+<Rechnen id="rechnen" typ="parallel,umstellen,parallel" anzahl={3} />
+
+</Spur>
+
+## Aufbau und Messung
+
+Du misst dreimal Strom. Jedes Mal setzt du das Multimeter an eine andere Stelle in den Kreis. Die Spalte 40 ist dein Knoten.
+
+<Checkliste id="gesamt" punkte={[
+  'USB ziehen. R1 (1 kΩ) von Spalte 40 in die blaue Schiene (GND). R2 (2 kΩ) ebenfalls von Spalte 40 in die blaue Schiene. Jetzt hängen beide parallel am Knoten.',
+  '<strong>Gesamtstrom:</strong> Multimeter auf mA⎓, rote Leitung in die mA-Buchse. Rote Spitze an die rote Schiene (3,3 V), schwarze Spitze in Spalte 40. Das Multimeter ist jetzt der einzige Weg zum Knoten.',
+  'USB einstecken, Wert ablesen, USB ziehen.',
+]} />
+
+<Checkliste id="zweige" punkte={[
+  '<strong>Zweig 1:</strong> Eine Steckbrücke von der roten Schiene in Spalte 40. R1 aus der blauen Schiene ziehen und das Bein in Spalte 45 stecken. Rote Spitze in Spalte 45, schwarze an GND.',
+  'USB einstecken, Wert ablesen, USB ziehen. R1 wieder in die blaue Schiene.',
+  '<strong>Zweig 2:</strong> Dasselbe mit R2: Bein aus der blauen Schiene in Spalte 45, Multimeter zwischen Spalte 45 und GND.',
+  'USB einstecken, Wert ablesen, USB ziehen. Danach Multimeter zurück auf V⎓.',
+]} />
+
+<Spur fuer="entdecker">
+Das Umstecken ist knifflig. Mach nach jedem Schritt eine kurze Pause und vergleiche mit der Liste. Hilfreich sind Messleitungen mit Klemmen, dann musst du die Spitzen nicht festhalten.
+</Spur>
+
+<Protokoll id="protokoll" titel="Messprotokoll: Knotenregel" typ="knoten" />
+
+## Erklärung
+
+Mit beiden Widerständen fließt **mehr** Strom als mit 1 kΩ allein: etwa 3,3 mA durch R1 plus 1,65 mA durch R2, zusammen rund 5 mA. Jeder Zweig verhält sich, als wäre der andere nicht da. Für Buddy heißt das: Jedes Teil, das du später an die 3,3-V-Schiene hängst, braucht zusätzlichen Strom. Irgendwann ist der Spannungsregler auf dem Board am Limit. Wie man das plant, lernst du in Part 7.
+
+<Hinweis titel="Reihe oder parallel?">
+Reihe: ein Weg, derselbe Strom, die Spannung teilt sich. Parallel: viele Wege, dieselbe Spannung, der Strom teilt sich. Fast jede Schaltung ist eine Mischung aus beidem.
+</Hinweis>
