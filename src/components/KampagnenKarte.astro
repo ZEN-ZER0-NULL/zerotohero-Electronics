@@ -3,7 +3,7 @@
 import { KAMPAGNEN } from '../data/kampagne';
 import { url } from '../config';
 interface Props { kampagne?: string; }
-const kid = Astro.props.kampagne ?? 'klingel';
+const kid = Astro.props.kampagne ?? 'buddy';
 const k = KAMPAGNEN.find((x) => x.id === kid)!;
 ---
 <ol class="bahn" data-kw-karte={kid}>
@@ -12,14 +12,14 @@ const k = KAMPAGNEN.find((x) => x.id === kid)!;
       <span class="pad" aria-hidden="true"></span>
       <details data-akt-details>
         <summary>
-          <span class="akt-titel">Akt {a.nr}: {a.titel}</span>
+          <span class="akt-titel">{kid === 'buddy' ? 'Part' : 'Akt'} {a.nr}: {a.titel}</span>
           <span class="akt-teil">baut: {a.teilName}</span>
           <span class="akt-stand" data-akt-stand></span>
         </summary>
         <p class="akt-ziel">{a.ziel}</p>
         <ul class="missionen">
           {a.missionen.map((m) => (
-            <li data-mission-eintrag={m.id} class:list={[{ boss: m.boss, entwurf: !m.bereit }]}>
+            <li data-mission-eintrag={m.id} class:list={[{ boss: m.boss, baustein: m.baustein, entwurf: !m.bereit }]}>
               <a href={url(`mission/${m.id}`)}>
                 <span class="mpad" aria-hidden="true"></span>
                 <span class="mnr">{m.nr}</span>
@@ -93,6 +93,8 @@ const k = KAMPAGNEN.find((x) => x.id === kid)!;
   .simuliert .mpad { border: 3px solid var(--leise); background: var(--leise); }
   .real .mpad { border: 3px solid var(--akzent); background: var(--akzent); }
   .boss .mpad { border-radius: 3px; transform: rotate(45deg); }
+  .baustein .mpad { border-radius: 3px; }
+  .baustein .mtitel { font-weight: 700; }
   .mnr { color: var(--leise); font-variant-numeric: tabular-nums; }
   .entwurf .mtitel { color: var(--leise); }
   .mstatus { font-size: 0.88rem; color: var(--leise); }
