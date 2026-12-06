@@ -1,7 +1,7 @@
 ---
 // Messprotokoll: mehrere echte Messwerte werden gegeneinander geprüft.
 import Station from './Station.astro';
-interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich' | 'ohm' | 'reihe' | 'knoten' | 'teiler3' | 'led3'; }
+interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich' | 'ohm' | 'reihe' | 'knoten' | 'teiler3' | 'led3' | 'farbring'; }
 const { id, titel, typ } = Astro.props;
 
 const FELDER = {
@@ -40,6 +40,10 @@ const FELDER = {
     ['ubat', 'Spannung am 3V3-Pin gegen GND', 'V'],
     ['u1', 'Spannung an R1', 'V'],
     ['u2', 'Spannung an R2', 'V'],
+  ],
+  farbring: [
+    ['soll', 'Wert laut Farbringen', 'Ω'],
+    ['ist', 'Wert laut Multimeter', 'Ω'],
   ],
   knoten: [
     ['i1', 'Strom im Zweig 1', 'mA'],
@@ -126,6 +130,14 @@ const FELDER = {
         const abw = Math.abs(summe - v.ubat) / v.ubat;
         if (abw <= 0.05) return s.bestehen(`${fmt(v.u1)} V + ${fmt(v.u2)} V = ${fmt(summe)} V, fast genau die ${fmt(v.ubat)} V vom 3V3-Pin. Maschenregel bestätigt.`);
         return s.fehl(`${fmt(v.u1)} V + ${fmt(v.u2)} V = ${fmt(summe)} V, die Quelle hat aber ${fmt(v.ubat)} V (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 5 %). Miss jede Spannung direkt an den beiden Beinen des Widerstands.`);
+      }
+      if (typ === 'farbring') {
+        if (v.soll <= 0 || v.ist <= 0) return s.fehl('Beide Werte müssen größer als 0 Ω sein. Steht das Multimeter auf Ω? Zeigt es „1“ oder „OL“, ist der Messbereich zu klein.');
+        const abw = Math.abs(v.ist - v.soll) / v.soll;
+        if (abw <= 0.06) return s.bestehen(`Farbringe: ${fmt(v.soll)} Ω, gemessen: ${fmt(v.ist)} Ω. Abweichung ${fmt(abw * 100, 1)} %. Das liegt in der Toleranz.`);
+        const k = v.ist / v.soll;
+        const tipp = k > 900 && k < 1100 ? ' Das Multimeter zeigt vielleicht kΩ an. Dann mal 1000 rechnen, bevor du einträgst.' : k > 0.0009 && k < 0.0011 ? ' Hast du kΩ eingetragen? Rechne in Ω um.' : k > 8 && k < 12 || k > 0.08 && k < 0.12 ? ' Faktor 10 daneben: Schau dir den dritten Ring (Multiplikator) noch einmal an.' : ' Fasst du beide Drahtenden mit den Fingern an? Dein Körper misst dann mit. Oder lies die Ringe noch einmal von der anderen Seite.';
+        return s.fehl(`Farbringe: ${fmt(v.soll)} Ω, gemessen: ${fmt(v.ist)} Ω. Das sind ${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 6 %.${tipp}`);
       }
       if (typ === 'knoten') {
         const summe = v.i1 + v.i2;

@@ -44,6 +44,13 @@ const { id, titel = 'Rechenaufgaben', typ, anzahl = 3 } = Astro.props;
       ]);
       return f();
     },
+    farbcode() {
+      const FARBEN = ['schwarz', 'braun', 'rot', 'orange', 'gelb', 'grün', 'blau', 'violett', 'grau', 'weiß'];
+      const a = 1 + Math.floor(Math.random() * 9), b = Math.floor(Math.random() * 10), m = pick([0, 1, 2, 3, 4]);
+      const r = (a * 10 + b) * 10 ** m;
+      return { text: `Ein Widerstand hat die Ringe ${FARBEN[a]} – ${FARBEN[b]} – ${FARBEN[m]} – gold.`, frage: 'Widerstand R =', einheit: 'Ω', loesung: r,
+        weg: `Erster Ring ${FARBEN[a]} = ${a}, zweiter Ring ${FARBEN[b]} = ${b}, also ${a}${b}. Dritter Ring ${FARBEN[m]} = ${m} Nullen anhängen: ${fmt(r)} Ω${r >= 1000 ? ` = ${fmt(r / 1000, 2)} kΩ` : ''}. Gold = 5 % Toleranz.` };
+    },
     umstellen() {
       const art = pick(['R', 'U', 'I']);
       if (art === 'R') {
