@@ -90,7 +90,7 @@ Neu dazu kommen ein 2WD-Fahrgestell mit zwei Getriebemotoren, ein DRV8833-Modul,
 | 7 | Schaltmodul Pololu Mini Pushbutton Power Switch LV (Artikel 2808). Der MOSFET steckt im Modul, ein Einzelteil brauchst du nicht. Dazu ein 10-kΩ-Widerstand aus Akt 1 |
 | 8 | Übungsplatine zum Löten, Lochrasterplatine 2,54 mm, Buchsenleisten 2,54 mm, Schaltdraht, Gehäuse aus Kunststoff mit IP65, wasserdichter Drucktaster 16 mm (tastend), klare Scheibe mit Silikon, Abstandshalter oder Schaumklebeband, Montagematerial |
 
-Die komplette Liste steht im Kurs auf der Seite **Einkaufsliste**, sortiert nach Akten. Dort stehen zu jedem Teil Menge, die Mission, ab der du es brauchst, übliche Suchbegriffe und, wo vorhanden, ein Link zu Roboter-Bausatz.de. Eine Suche filtert die Liste nach Teilnamen.
+Die komplette Liste steht im Kurs auf der Seite **Einkaufsliste**, sortiert nach Akten. Dort stehen zu jedem Teil Menge, die Mission, ab der du es brauchst, worauf es bei der Spezifikation ankommt und übliche Suchbegriffe für jeden Elektronik-Shop. Kauflinks gibt es bewusst keine. Eine Suche filtert die Liste nach Teilnamen.
 
 ## Mitmachen
 
@@ -117,19 +117,9 @@ Die Idee, die Ziele und die Entscheidungen kommen von einem Menschen. Texte, Üb
 
 ## DISCLAIMER
 
-Die in diesem Projekt genannten Produkte und Hardware-Komponenten sowie die dazugehörigen Kauflinks dienen ausschließlich als Empfehlungen und Orientierungshilfe.
+Die Einkaufsliste nennt Bauteile, Spezifikationen und Suchbegriffe, aber keine Shops und keine Kauflinks. Wo ein konkretes Modell genannt ist (zum Beispiel TPS63070, BAK N18650CL-29 oder Pololu 2808), dient es als Referenz, weil Missionen mit dessen Werten rechnen. Gleichwertige Teile anderer Hersteller funktionieren genauso, sofern sie die angegebene Spezifikation erfüllen.
 
-**Es bestehen keinerlei Affiliate-Partnerschaften, Werbeverträge oder sonstige bezahlte Kooperationen.** Durch die Nutzung der verlinkten Angebote erhalte ich weder Provisionen noch sonstige finanzielle oder materielle Vorteile.
-
-Mir war es lediglich wichtig, einen zuverlässigen Anbieter zu empfehlen, bei dem ich selbst einkaufe und mit dem ich bisher gute Erfahrungen gemacht habe. Dabei stehen für mich faire Preise, Zuverlässigkeit und ein möglichst unkomplizierter Beschaffungsprozess im Vordergrund.
-
-Die Verlinkungen sollen euch außerdem die teilweise zeitaufwendige Suche nach geeigneten und kompatiblen Hardware-Komponenten ersparen.
-
-**Selbstverständlich steht es jedem frei, die aufgeführten Produkte bei einem anderen Händler zu erwerben.** Gleichwertige Produkte anderer Hersteller oder Anbieter können jederzeit verwendet werden, sofern sie die entsprechenden technischen Anforderungen erfüllen und kompatibel sind.
-
-Die genannten Produkte stellen somit keine zwingende Kaufvorgabe dar, sondern lediglich eine praktische Empfehlung.
-
-**Kurz gesagt:** Keine Werbung, keine Provisionen, keine Verpflichtungen – lediglich persönliche Empfehlungen, die euch Zeit bei der Auswahl und Beschaffung geeigneter Hardware ersparen sollen.
+**Kurz gesagt:** Keine Werbung, keine Provisionen, keine Verpflichtungen. Kauf, wo du willst, und vergleich vor dem Kauf die Angaben im Datenblatt mit der Liste.
 
 ## Für Entwickler
 

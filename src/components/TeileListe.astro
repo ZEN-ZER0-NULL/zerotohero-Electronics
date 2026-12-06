@@ -1,5 +1,5 @@
 ---
-// Zeigt die Einkaufsliste für einen oder mehrere Akte.
+// Zeigt die Hardwareliste (Teil, Menge, Spezifikation, Suchbegriffe) für einen oder mehrere Akte.
 import { TEILE, TEILE_ROBOTER } from '../data/teile';
 import { KAMPAGNEN } from '../data/kampagne';
 import { url } from '../config';
@@ -14,7 +14,7 @@ const missionNr = (id?: string) => MISSIONEN.find((m) => m.id === id)?.nr;
   <section class="teile" data-teile-akt>
     {titel && <h3>Akt {a}: {AKTE[a].titel}</h3>}
     <table>
-      <thead><tr><th>Teil</th><th>Wofür</th><th>Bei Roboter-Bausatz.de</th></tr></thead>
+      <thead><tr><th>Teil</th><th>Wofür</th><th>Spezifikation und Suchbegriffe</th></tr></thead>
       <tbody>
         {LISTE[a].map((t) => (
           <tr data-teil>
@@ -23,12 +23,10 @@ const missionNr = (id?: string) => MISSIONEN.find((m) => m.id === id)?.nr;
               {t.menge && <span class="meta klein">Menge: {t.menge}</span>}
               {t.ab && missionNr(t.ab) && <span class="meta klein">Ab Mission <a href={url(`mission/${t.ab}`)}>{missionNr(t.ab)}</a></span>}
             </td>
+            <td>{t.zweck}</td>
             <td>
-              {t.zweck}
+              {t.spez && (t.spez.startsWith('Kein') ? <span class="leise">{t.spez}</span> : <span>{t.spez}</span>)}
               {t.suche && <span class="meta klein">Suchbegriffe: {t.suche}</span>}
-            </td>
-            <td>
-              {t.url ? <a href={t.url} rel="nofollow noopener" target="_blank">{t.produkt ?? 'Zum Shop'}</a> : <span class="leise">{t.produkt ?? 'noch offen'}</span>}
               {t.hinweis && <p class="hinweis klein">{t.hinweis}</p>}
             </td>
           </tr>

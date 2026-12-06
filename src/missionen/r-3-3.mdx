@@ -55,7 +55,7 @@ Laut Unterlagen des Herstellers misst der HC-SR04P ab etwa 2 bis 3 cm und bei 3,
 
 ## Der richtige Sensor
 
-Der bekannte **HC-SR04** braucht laut Datenblatt im Shop 5 V Versorgung. Sein Echo-Signal hat dann ebenfalls etwa 5 V. Aus <a href={seitenUrl('mission/m-2-db')}>Kampagne 1, Mission 2.9</a> weißt du: Laut Datenblatt darf ein Eingang des ESP32 höchstens VDD + 0,3 V sehen, also 3,6 V. Deshalb nutzt der Roboter den **HC-SR04P** (oder den baugleichen RCWL-1601). Er arbeitet ab 3 V. Versorgt mit 3,3 V, liefert er Signale mit höchstens etwa 3,3 V.
+Der bekannte **HC-SR04** braucht laut Datenblatt 5 V Versorgung. Sein Echo-Signal hat dann ebenfalls etwa 5 V. Aus <a href={seitenUrl('mission/m-2-db')}>Kampagne 1, Mission 2.9</a> weißt du: Laut Datenblatt darf ein Eingang des ESP32 höchstens VDD + 0,3 V sehen, also 3,6 V. Deshalb nutzt der Roboter den **HC-SR04P** (oder den baugleichen RCWL-1601). Er arbeitet ab 3 V. Versorgt mit 3,3 V, liefert er Signale mit höchstens etwa 3,3 V.
 
 <Quiz id="prinzip" titel="Kurzcheck: Ultraschall" fragen={[
   { frage: 'Der Echo-Pin war 2 ms lang HIGH. Wie weit ist das Hindernis bei 20 °C entfernt?', richtig: 'Etwa 34 cm', falsch: ['Etwa 69 cm', 'Etwa 3,4 m'], erklaerung: '343 m/s × 0,002 s = 0,686 m für Hin und Zurück. Geteilt durch 2 sind das gut 34 cm.' },
