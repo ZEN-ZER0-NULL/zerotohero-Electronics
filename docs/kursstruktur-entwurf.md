@@ -9,7 +9,7 @@ Stand: 6. Dezember 2026 · Status: **Entwurf zur Abstimmung**. Es wird noch kein
 - **Plattform (bestätigt):** Der ESP32 ist von Anfang an die einzige Basis. Schon in Akt 1 und 2 liefert das ESP32-DevKit am USB-Kabel die Spannung (3V3-Pin), dann braucht es keinen Batteriehalter. Programmiert wird ab Akt 3. Die ESP32-CAM kommt erst im Abschlussprojekt.
 - **Bauteile:** Die Experimente nutzen bevorzugt gängige Einsteiger-Bauteile (Sensoren, Anzeigen, Motoren, wie sie in typischen Starter-Sortimenten stecken). Teile, die nicht direkt mit 3,3 V funktionieren, sind gekennzeichnet (Abschnitt 6).
 - Die Türklingel mit Kamera wird zum **Abschlussprojekt** (Empfehlung, Entscheidung offen).
-- Bilanz: Alle **58 bestehenden Missionen** von Kampagne 1 bleiben erhalten (29 behalten, 11 umetikettieren, 14 verschieben, 4 teilen). Dazu **42 neue Einträge**, davon 4 aus Teilungen, also **38 neu zu schreiben**. Neu: **100 Missionen** statt 58.
+- Bilanz: Alle **58 bestehenden Missionen** von Kampagne 1 bleiben erhalten (28 behalten, 12 umetikettieren, 14 verschieben, 4 teilen). Dazu **42 neue Einträge**, davon 4 aus Teilungen, also **38 neu zu schreiben**. Neu: **100 Missionen** statt 58.
 - Kampagne 2 (Fahrroboter) ist schon fast durchgehend experimentell aufgebaut. Sie bekommt nur Kennzeichnung und neue Querverweise.
 
 ## 1. Begründung
@@ -73,7 +73,7 @@ Spannungsquelle: das ESP32-DevKit am USB-Kabel, Abgriff am 3V3-Pin (noch ohne Pr
 | E 2.2 | `m-1-knoten` | Der Strom teilt sich: Knotenregel | **NEU** (Ströme in Zweigen messen) | Widerstände, LEDs |
 | E 2.3 | `m-1-5` | Spannungsteiler | verschieben, umetikettieren (zusätzlich veränderlicher Teiler) | Widerstände, Fotowiderstand, Thermistor |
 | E 2.4 | `m-1-6` | Leistung und Wärme | verschieben | Widerstände |
-| E 2.5 | `m-1-diode` | Die Diode: Durchlassrichtung, Flussspannung, Verpolschutz | **NEU** (Flussspannung von fünf LED-Farben vergleichen) | 1N4007, LEDs in 5 Farben |
+| E 2.5 | `m-1-diode` | Die Diode: Durchlassrichtung, Flussspannung, Verpolschutz | **NEU** (Flussspannung von fünf LED-Farben vergleichen) | Gleichrichterdiode (z. B. 1N4007), LEDs in 5 Farben |
 | Projekt 2 | `m-p-polaritaet` | Polaritätsprüfer mit zwei LEDs | **NEU** | 2 LEDs, Widerstand, 9-V-Block |
 | Boss 2 | `m-b-messfehler` | Das Multimeter lügt (falsche Buchse, Bürdenspannung, belasteter Teiler) | **NEU** | – |
 
@@ -99,7 +99,7 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | E 4.1 | `m-2-5` | Ausgang | behalten, optional RGB-LED mischen | LED, RGB-LED |
 | E 4.2 | `m-2-6` | Eingang | umetikettieren | Taster, 1 MΩ (schwebender Eingang) |
 | E 4.3 | `m-2-7` | Entprellen | behalten, optional RC-Entprellung zum Vergleich | Taster, 100 nF |
-| E 4.4 | `m-2-8` | Interrupts | behalten, Drehgeber als Zusatzaufgabe | Taster, Drehgeber-Modul |
+| E 4.4 | `m-2-8` | Interrupts | umetikettieren (zweiter Teil: Drehgeber per Interrupt auswerten) | Taster, Drehgeber-Modul |
 | E 4.5 | `m-2-db` | Das Datenblatt | behalten | – |
 | E 4.6 | `m-4-multiplex` | Viele Anzeigen, wenige Pins: Multiplexen | **NEU** | 4-stellige 7-Segment-Anzeige, Matrix-Tastatur 4 × 4 |
 | Projekt 4 | `m-p-zahlenschloss` | Zahlenschloss: Code eintippen, Anzeige, Ton | **NEU** | Matrix-Tastatur, 4-stellige Anzeige, passiver Summer |
@@ -112,8 +112,8 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | E 5.1 | `m-5-adc` | Analog messen: der ADC | **NEU** (ADC-Grundlagen aus 6.4 herausgelöst) | Potentiometer 10 kΩ, Joystick-Modul (zwei Achsen), Fotowiderstand, Thermistor |
 | E 5.2 | `m-4-5` | Transistor und PWM | vorziehen, umetikettieren (Steckbrett-LED statt Kamera-Blitz; Blitz-Teil wandert nach F.3) | NPN-Transistor, LEDs |
 | E 5.3 | `m-7-1` | MOSFET | vorziehen | Logic-Level-MOSFET |
-| E 5.4 | `m-5-relais` | Relais und Freilaufdiode | **NEU** | 5-V-Relais, NPN-Transistor, 1N4007 |
-| Projekt 5 | `m-p-nachtlicht` | Nachtlicht mit Klatschschalter (Helligkeit → ADC → PWM → MOSFET) | **NEU** | Fotowiderstand, Schallsensor-Modul, MOSFET, LEDs |
+| E 5.4 | `m-5-relais` | Relais und Freilaufdiode: Lüftermotor über Relais schalten | **NEU** | 5-V-Relais, NPN-Transistor, Gleichrichterdiode, Motor mit Lüfterflügel |
+| Projekt 5 | `m-p-nachtlicht` | Nachtlicht mit Klatschschalter und Hitzeschutz (Helligkeit → ADC → PWM → MOSFET; Thermistor dimmt bei Überhitzung) | **NEU** | Fotowiderstand, Schallsensor-Modul, Thermistor, MOSFET, LEDs |
 | Boss 5 | `m-b-last` | Die Last zuckt (schwebendes Gate, fehlende Freilaufdiode) | **NEU** | – |
 
 ### Akt 6: Bewegung (neu)
@@ -123,7 +123,7 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | E 6.1 | `m-5-servo` | Servo: Pulsbreite und Versorgung | **NEU** (Lücke aus Kursprüfung, Vorbereitung Roboterarm) | Servo SG90, 5-V-Versorgung |
 | E 6.2 | `m-5-gleichstrom` | Gleichstrommotor und H-Brücke | **NEU** (Grundlage für Kampagne 2) | kleiner Gleichstrommotor mit Lüfterflügel, L293D ⚠ |
 | E 6.3 | `m-5-schritt` | Schrittmotor: Schritt für Schritt | **NEU** | Schrittmotor 28BYJ-48, Treiber ULN2003 |
-| Projekt 6 | `m-p-jalousie` | Mini-Jalousie: Schrittmotor fährt nach Helligkeit oder per Fernbedienung | **NEU** (Zusatzdetail: IR-Empfänger über Bibliothek auslesen) | Schrittmotor, Fotowiderstand, IR-Empfänger mit Fernbedienung |
+| Projekt 6 | `m-p-jalousie` | Mini-Jalousie: Schrittmotor fährt nach Helligkeit, per Drehgeber oder per Fernbedienung | **NEU** (Zusatzdetail: IR-Empfänger über Bibliothek auslesen) | Schrittmotor, Fotowiderstand, Drehgeber, IR-Empfänger mit Fernbedienung |
 | Boss 6 | `m-b-motor` | Der Motor ruckelt (Versorgung, Spulenreihenfolge, Brownout) | **NEU** | – |
 
 ### Akt 7: Löten und Sensoren am Bus
@@ -131,7 +131,7 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
 | E 7.1 | `m-8-1` | Löten: Übungsplatine und Stiftleisten | **vorziehen** aus 8.1 (erste Lötstelle jetzt hier, nicht mehr am Li-Ion-Lademodul) | Lötübungsbausatz, Stiftleisten |
-| E 7.2 | `m-6-i2c` | I²C: Adressen, Pull-ups, Scanner | **NEU** | Lage- und Beschleunigungssensor MPU-6050 (GY-521) |
+| E 7.2 | `m-6-i2c` | I²C: Adressen, Pull-ups, Scanner, Lage messen | **NEU** | Lage- und Beschleunigungssensor MPU-6050 (GY-521) |
 | E 7.3 | `m-6-spi` | SPI-Ausgabe: Schieberegister und LED-Matrix | **NEU** | 74HC595, 8 LEDs, LED-Matrix mit MAX7219 ⚠ |
 | E 7.4 | `m-6-rfid` | SPI-Eingabe: RFID-Karten lesen | **NEU** | RFID-Leser RC522 mit Karte |
 | E 7.5 | `m-6-uart` | UART: zwei Schnittstellen verbinden (TX/RX kreuzen) | **NEU** | keine (UART1 ↔ UART2 auf demselben ESP32) |
@@ -174,7 +174,7 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | E 10.3 | `m-5-loeten` | Lötstellen an Lademodul und Wandler | umetikettieren (jetzt zweite Lötarbeit, Übungsteil kürzen und auf E 7.1 verweisen) | Lademodul, Wandler |
 | E 10.4 | `m-5-3` | Laden | behalten | Lademodul |
 | E 10.5 | `m-5-4` | Spannung wandeln | umetikettieren | Buck-Boost-Wandler |
-| E 10.6 | `m-5-5` | Puffern | umetikettieren (WLAN-Sendespitzen statt Kamera als Last; Größenvergleich 22 pF, 100 nF, 1000 µF) | Elko 1000 µF, Keramikkondensatoren |
+| E 10.6 | `m-5-5` | Puffern | umetikettieren (WLAN-Sendespitzen statt Kamera als Last; Größenvergleich 22 pF, 100 nF, 10 µF, 100 µF, 1000 µF) | Elkos 10 µF, 100 µF, 1000 µF, Keramikkondensatoren |
 | Projekt 10 | `m-p-akku` | Pflanzenwächter kabellos | **NEU** | wie Projekt 7 und Akku-Teile |
 | Boss 10 | `m-5-boss` | Läuft nur mit vollem Akku | behalten | – |
 
@@ -187,7 +187,7 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | E 11.3 | `m-6-3` | Tiefschlaf und Weckquellen | **teilen**: Experiment (Timer-, Taster- und Bewegungsmelder-Wecken, RTC-Pins). Klingel-Teil → F.7 | Taster, Bewegungsmelder HC-SR501 |
 | E 11.4 | `m-6-4` | Akkuspannung messen und kalibrieren | **teilen**: Experiment (Teiler, ADC2 und WLAN, Kalibrierung). Klingel-Teil → F.8. ADC-Grundlagen → E 5.1 | 2 × 10 kΩ |
 | E 11.5 | `m-6-5` | Die Enttäuschung | behalten | – |
-| Projekt 11 | `m-p-briefkasten` | Briefkastenmelder: Klappe weckt, Nachricht mit Akkustand | **NEU** | Reedkontakt oder Neigungsschalter |
+| Projekt 11 | `m-p-briefkasten` | Briefkastenmelder: Klappe weckt, Nachricht mit Akkustand | **NEU** | Reedkontakt oder Neigungsschalter; Variante: Lagesensor MPU-6050 mit Bewegungs-Interrupt als Weckquelle |
 | Boss 11 | `m-6-boss` | Akku nach wenigen Tagen leer | behalten | – |
 
 ### Akt 12: Ruhestrom null
@@ -246,8 +246,8 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | | Anzahl |
 | --- | ---: |
 | Bestehende Missionen Kampagne 1 | 58 |
-| davon behalten | 29 |
-| davon umetikettieren (am selben Platz) | 11 |
+| davon behalten | 28 |
+| davon umetikettieren (am selben Platz) | 12 |
 | davon vorziehen oder verschieben (3 davon zusätzlich umetikettiert) | 14 |
 | davon teilen | 4 |
 | Neue Einträge | 42 |
@@ -284,7 +284,7 @@ Der ESP32 arbeitet mit 3,3 V. Seine Eingänge vertragen laut Datenblatt höchste
 | Ultraschallsensor HC-SR04 ⚠ | braucht 5 V, Echo-Signal hat 5 V | Echo über Spannungsteiler 1 kΩ / 2 kΩ (→ etwa 3,3 V, gute Übung zu E 2.3) oder HC-SR04P (wie in Kampagne 2) |
 | 5-V-Relais (einzeln) | Spule braucht 5 V und mehr Strom, als ein GPIO liefert | über NPN-Transistor mit Freilaufdiode (genau das ist E 5.4) |
 
-Zusätzlich gebraucht, weil in typischen Starter-Sortimenten oft nicht enthalten: ESP32-DevKit, NPN-Transistor (z. B. BC547 oder 2N2222), Logic-Level-MOSFET, Elko 1000 µF, Pegelwandler (für MAX7219), kapazitiver Bodenfeuchtesensor, Reedkontakt, Lötwerkzeug, Akku-Teile, Schaltmodul, ESP32-CAM.
+Zusätzlich gebraucht, weil in typischen Starter-Sortimenten oft nicht enthalten: ESP32-DevKit, Logic-Level-MOSFET, Elko 1000 µF (Sortimente haben meist nur bis 100 µF), Pegelwandler (für MAX7219), kapazitiver Bodenfeuchtesensor, Reedkontakt, Lötwerkzeug, Akku-Teile, Schaltmodul, ESP32-CAM.
 
 Die 3,3-V-Angaben stammen aus den üblichen Datenblättern der Chips (HD44780, MAX7219, L293D, DS1307, 74HC595, MFRC522). Sie gelten für die Chips; Module verschiedener Hersteller können abweichen. [Trainingswissen, vor dem Schreiben der Missionen an den Datenblättern prüfen]
 
