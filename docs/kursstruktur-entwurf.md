@@ -55,7 +55,7 @@ IDs ändern sich nie (der gespeicherte Fortschritt hängt daran). Bei Teilungen 
 
 Spannungsquelle: das ESP32-DevKit am USB-Kabel, Abgriff am 3V3-Pin (noch ohne Programm).
 
-Aufbau-Hinweis ab Akt 1: Viele DevKits (vor allem die 38-Pin-Varianten) sind so breit, dass auf einem Steckbrett neben einer Pinreihe kein Loch frei bleibt. Lösung: zwei Steckbretter nebeneinander, die mittlere Versorgungsschiene abziehen, das Board über die Fuge stecken. Dann hat jede Pinreihe ihre eigene Steckbretthälfte mit freien Löchern. Gehört in E 1.1 und in die Hardwareliste (zwei Steckbretter statt einem).
+Aufbau-Hinweis ab Akt 1: Viele DevKits (vor allem die 38-Pin-Varianten) sind so breit, dass auf einem Steckbrett neben einer Pinreihe kein Loch frei bleibt. Lösung: zwei Steckbretter nebeneinander, die mittlere Versorgungsschiene abziehen, das Board über die Fuge stecken. Dann hat jede Pinreihe ihre eigene Steckbretthälfte mit freien Löchern. Alternative: ein Erweiterungsboard (Expansion Board) passend zur Pinzahl des DevKits mit Schraub- oder Stiftklemmen. Gehört in E 1.1 und in die Hardwareliste (zwei Steckbretter statt einem, Erweiterungsboard optional).
 
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
@@ -133,11 +133,11 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
 | E 7.1 | `m-8-1` | Löten: Übungsplatine und Stiftleisten | **vorziehen** aus 8.1 (erste Lötstelle jetzt hier, nicht mehr am Li-Ion-Lademodul) | Lötübungsbausatz, Stiftleisten |
-| E 7.2 | `m-6-i2c` | I²C: Adressen, Pull-ups, Scanner, Lage messen | **NEU** | Lage- und Beschleunigungssensor MPU-6050 (GY-521) |
-| E 7.3 | `m-6-spi` | SPI-Ausgabe: Schieberegister und LED-Matrix | **NEU** | 74HC595, 8 LEDs, LED-Matrix mit MAX7219 ⚠ |
+| E 7.2 | `m-6-i2c` | I²C: Adressen, Pull-ups, Scanner, zwei Geräte am selben Bus | **NEU** | Lage- und Beschleunigungssensor MPU-6050 (GY-521), Umweltsensor BME280 |
+| E 7.3 | `m-6-spi` | SPI-Ausgabe: Schieberegister und LED-Matrix | **NEU** | 74HC595, 8 LEDs, LED-Matrix mit MAX7219 ⚠ und Pegelwandler |
 | E 7.4 | `m-6-rfid` | SPI-Eingabe: RFID-Karten lesen | **NEU** | RFID-Leser RC522 mit Karte |
 | E 7.5 | `m-6-uart` | UART: zwei Schnittstellen verbinden (TX/RX kreuzen) | **NEU** | keine (UART1 ↔ UART2 auf demselben ESP32) |
-| Projekt 7 | `m-p-pflanze1` | Pflanzenwächter v1: Bodenfeuchte, Luft, Licht, Anzeige (offline) | **NEU** | Bodenfeuchtesensor kapazitiv, DHT11, Fotowiderstand, LCD 1602 ⚠ |
+| Projekt 7 | `m-p-pflanze1` | Pflanzenwächter v1: Bodenfeuchte, Luft, Licht, Anzeige (offline) | **NEU** | Bodenfeuchtesensor kapazitiv, BME280 (oder DHT11), Fotowiderstand, LCD 1602 ⚠ |
 | Boss 7 | `m-b-bus` | Der Sensor schweigt (Adresse, Pull-ups, vertauschte Leitungen) | **NEU** | – |
 
 Warum Löten hier: Viele Sensor- und Displaymodule werden ohne eingelötete Stiftleisten geliefert. Damit liegt die Übungsplatine vor der ersten „echten“ Lötstelle und weit vor dem Lademodul der Li-Ion-Zelle. [Fachquelle: übliche Lieferform von Breakout-Modulen; im Einzelfall vom Händler abhängig]
@@ -160,7 +160,7 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
-| E 9.1 | `m-8-daten` | Langzeitdaten: Zeitstempel, Puffern, Speichern | **NEU** | DHT11 |
+| E 9.1 | `m-8-daten` | Langzeitdaten: Zeitstempel, Puffern, Speichern (Uhrzeit per NTP gegen Echtzeituhr) | **NEU** | BME280, Echtzeituhr DS3231 |
 | E 9.2 | `m-8-dashboard` | Ein Dashboard für Messreihen | **NEU** (Werkzeug noch offen, z. B. Node-RED, Grafana oder Home Assistant) | – |
 | E 9.3 | `m-8-ota` | Updates über WLAN (OTA) | **NEU** | – |
 | E 9.4 | `m-8-sicherheit` | IoT-Sicherheit: Passwörter, Updates, eigenes Netz, Bedrohungsmodell | **NEU** (Grundlage z. B. ETSI EN 303 645 [Fachquelle]) | – |
@@ -175,7 +175,7 @@ Hinweis: Akt 7 hat 5 Experimente, weil SPI mit Ausgabe und Eingabe zwei Baustein
 | E 10.2 | `m-5-2` | Die 18650-Zelle | behalten | 18650-Zelle, Halter |
 | E 10.3 | `m-5-loeten` | Lötstellen an Lademodul und Wandler | umetikettieren (jetzt zweite Lötarbeit, Übungsteil kürzen und auf E 7.1 verweisen) | Lademodul, Wandler |
 | E 10.4 | `m-5-3` | Laden | umetikettieren (zusätzlich: wohin der Hauptschalter gehört) | Lademodul, Kippschalter |
-| E 10.5 | `m-5-4` | Spannung wandeln | umetikettieren (zusätzlich Vergleich: Powerbank-Modul mit 5-V-Ausgang am USB-Anschluss gegen 3,3-V-Buck-Boost direkt; Wirkungsgrad und Selbstabschaltung bei kleiner Last) | Buck-Boost-Wandler, optional Powerbank-Modul (Laden + 5-V-Boost) |
+| E 10.5 | `m-5-4` | Spannung wandeln | umetikettieren (zusätzlich Vergleich: Powerbank-Modul mit 5-V-Ausgang am USB-Anschluss gegen 3,3-V-Buck-Boost direkt; Wirkungsgrad und Selbstabschaltung bei kleiner Last) | Buck-Boost-Wandler, LDO 3,3 V (low dropout, mindestens 500 mA) zum Vergleich, optional Powerbank-Modul (Laden + 5-V-Boost) |
 | E 10.6 | `m-5-5` | Puffern | umetikettieren (WLAN-Sendespitzen statt Kamera als Last; Größenvergleich 22 pF, 100 nF, 10 µF, 100 µF, 1000 µF) | Elkos 10 µF, 100 µF, 1000 µF, Keramikkondensatoren |
 | Projekt 10 | `m-p-akku` | Pflanzenwächter kabellos | **NEU** | wie Projekt 7 und Akku-Teile |
 | Boss 10 | `m-5-boss` | Läuft nur mit vollem Akku | behalten | – |
@@ -280,9 +280,11 @@ Der ESP32 arbeitet mit 3,3 V. Seine Eingänge vertragen laut Datenblatt höchste
 | Servo SG90, Schrittmotor 28BYJ-48 mit ULN2003 | Motor braucht 5 V, Steuersignal mit 3,3 V reicht in der Regel | Motor aus 5 V (VIN/5V-Pin am USB oder Steckbrett-Netzteil), gemeinsame Masse |
 | Bewegungsmelder HC-SR501 | Versorgung ab etwa 5 V, Ausgang etwa 3,3 V | Versorgung aus 5 V, Ausgang direkt an GPIO |
 | L293D ⚠ | Logikversorgung braucht laut Datenblatt mindestens 4,5 V; 3,3-V-Eingangssignale liegen über der HIGH-Schwelle | Logik und Motor aus 5 V, Eingänge direkt vom ESP32. Alternative mit 3,3-V-Logik: DRV8833 (wie in Kampagne 2) |
-| LED-Matrix mit MAX7219 ⚠ | braucht 5 V; HIGH-Schwelle der Eingänge liegt laut Datenblatt bei 3,5 V, 3,3 V ist außerhalb der Spezifikation | Pegelwandler (z. B. 74HCT125 oder Pegelwandler-Modul) oder ersetzen durch eine 3,3-V-taugliche Anzeige |
+| LED-Matrix mit MAX7219 ⚠ | braucht 5 V; HIGH-Schwelle der Eingänge liegt laut Datenblatt bei 3,5 V, 3,3 V ist außerhalb der Spezifikation | Pegelwandler: 74HCT125 (schnell) oder BSS138-Modul (bidirektional, langsamere Flanken; SPI-Takt dann niedrig halten, z. B. 1 MHz) |
 | LCD 1602 parallel ⚠ | braucht meist 5 V, Kontrast über Potentiometer 10 kΩ; Schreiben mit 3,3-V-Signalen funktioniert meist | LCD aus 5 V, RW fest auf GND (nur schreiben, damit kommen nie 5 V zurück zum ESP32). Alternative: OLED SSD1306 (I²C, 3,3 V) |
-| Echtzeituhr DS1307 ⚠ | braucht laut Datenblatt 4,5–5,5 V; Pull-ups auf dem Modul ziehen I²C auf 5 V | **nicht verwenden**. Ersatz: DS3231 (2,3–5,5 V) oder Uhrzeit per NTP |
+| Echtzeituhr DS1307 ⚠ | braucht laut Datenblatt 4,5–5,5 V; Pull-ups auf dem Modul ziehen I²C auf 5 V | **nicht verwenden**. Ersatz: DS3231 (2,3–5,5 V, in E 9.1) oder Uhrzeit per NTP |
+| BME280 | ja | mit 3,3 V versorgen. Achtung beim Kauf: Module als „BME280“ sind manchmal BMP280 ohne Feuchtesensor (Chip-ID im I²C-Scan prüfen: 0x60 = BME280, 0x58 = BMP280) |
+| LDO 3,3 V | – | Für Li-Ion nur mit kleinem Dropout und genug Strom für WLAN-Spitzen. Ungeeignet: AMS1117 (Dropout rund 1 V, dann ab etwa 4,3 V Zellspannung schon zu wenig) und Regler unter 500 mA |
 | Ultraschallsensor HC-SR04 ⚠ | braucht 5 V, Echo-Signal hat 5 V | Echo über Spannungsteiler 1 kΩ / 2 kΩ (→ etwa 3,3 V, gute Übung zu E 2.3) oder HC-SR04P (wie in Kampagne 2) |
 | 5-V-Relais (einzeln) | Spule braucht 5 V und mehr Strom, als ein GPIO liefert | über NPN-Transistor mit Freilaufdiode (genau das ist E 5.4) |
 
