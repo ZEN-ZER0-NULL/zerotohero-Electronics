@@ -21,7 +21,7 @@ const voll = titel ? `${titel} – ${SEITE.name}` : `${SEITE.name} – ${SEITE.u
       try {
         var e = JSON.parse(localStorage.getItem('kw:einstellungen') || '{}'), d = document.documentElement.dataset;
         d.schrift = e.schrift || 'normal'; d.abstand = e.abstand || 'normal'; d.bewegung = e.bewegung || 'system';
-        d.fokus = e.fokus ? 'an' : 'aus'; d.schritte = e.schritte === false ? 'aus' : 'an';
+        d.fokus = e.fokus ? 'an' : 'aus'; d.schritte = e.schritte === false ? 'aus' : 'an'; d.spur = e.spur || 'beide';
       } catch (_) {}
     </script>
   </head>
@@ -34,7 +34,7 @@ const voll = titel ? `${titel} – ${SEITE.name}` : `${SEITE.name} – ${SEITE.u
           <span aria-hidden="true">0 to Hero – Electronics</span>
         </a>
         <nav aria-label="Hauptnavigation">
-          <a href={url('')}>Kampagnen</a>
+          <a href={url('')}>Kurse</a>
           <a href={url('einkaufsliste')}>Einkaufsliste</a>
           <a href={url('fortschritt')}>Fortschritt</a>
           <a href={url('ueber')}>Über</a>
@@ -71,6 +71,12 @@ const voll = titel ? `${titel} – ${SEITE.name}` : `${SEITE.name} – ${SEITE.u
           <label><input type="radio" name="bewegung" value="reduziert" /> Immer reduzieren</label>
         </fieldset>
         <fieldset>
+          <legend>Spur in Road to Buddy</legend>
+          <label><input type="radio" name="spur" value="entdecker" /> Entdecker: fertiger Code, schätzen statt rechnen</label>
+          <label><input type="radio" name="spur" value="konstrukteur" /> Konstrukteur: selbst rechnen und programmieren</label>
+          <label><input type="radio" name="spur" value="beide" /> Beide Spuren zeigen</label>
+        </fieldset>
+        <fieldset>
           <legend>Missionen</legend>
           <label><input type="checkbox" name="schritte" /> Schritt für Schritt zeigen (ein Abschnitt pro Bildschirm)</label>
           <label><input type="checkbox" name="fokus" /> Fokusmodus: Navigation und Fußzeile ausblenden</label>
@@ -105,7 +111,7 @@ const voll = titel ? `${titel} – ${SEITE.name}` : `${SEITE.name} – ${SEITE.u
       const form = dlg.querySelector('form')!;
       function formFuellen() {
         const e = einstellungen();
-        for (const k of ['schrift', 'abstand', 'bewegung'] as const) {
+        for (const k of ['schrift', 'abstand', 'bewegung', 'spur'] as const) {
           form.querySelectorAll<HTMLInputElement>(`input[name="${k}"]`).forEach((r) => (r.checked = r.value === e[k]));
         }
         (form.elements.namedItem('schritte') as HTMLInputElement).checked = e.schritte;

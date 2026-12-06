@@ -5,10 +5,11 @@ export interface Einstellungen {
   bewegung: 'system' | 'reduziert';
   fokus: boolean;
   schritte: boolean;
+  spur: 'beide' | 'entdecker' | 'konstrukteur';
 }
 
 const KEY = 'kw:einstellungen';
-export const STANDARD: Einstellungen = { schrift: 'normal', abstand: 'normal', bewegung: 'system', fokus: false, schritte: true };
+export const STANDARD: Einstellungen = { schrift: 'normal', abstand: 'normal', bewegung: 'system', fokus: false, schritte: true, spur: 'beide' };
 
 export function einstellungen(): Einstellungen {
   try {
@@ -26,6 +27,7 @@ export function anwenden(e = einstellungen()) {
   d.bewegung = e.bewegung;
   d.fokus = e.fokus ? 'an' : 'aus';
   d.schritte = e.schritte ? 'an' : 'aus';
+  d.spur = e.spur;
 }
 
 export function setzen(teil: Partial<Einstellungen>) {

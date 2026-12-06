@@ -149,8 +149,8 @@ export function teilZustand(teil: TeilKey, z = laden()): { zustand: TeilZustand;
   return { zustand: fertig > 0 || offen ? 'aktiv' : 'gesperrt', fertig, gesamt };
 }
 
-// Erste offene Mission einer Kampagne (Standard: Kampagne 1).
-export function aktuelleMission(kampagneId = 'klingel') {
+// Erste offene Mission einer Kampagne (Standard: Road to Buddy).
+export function aktuelleMission(kampagneId = 'buddy') {
   const liste = missionenVon(KAMPAGNEN.find((k) => k.id === kampagneId) ?? KAMPAGNEN[0]);
   return liste.find((x) => !istFertig(x.id)) ?? liste[liste.length - 1];
 }

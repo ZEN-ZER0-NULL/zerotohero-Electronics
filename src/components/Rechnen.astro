@@ -33,6 +33,49 @@ const { id, titel = 'Rechenaufgaben', typ, anzahl = 3 } = Astro.props;
   interface Aufgabe { text: string; frage: string; einheit: string; loesung: number; weg: string; }
 
   const ARTEN: Record<string, () => Aufgabe> = {
+    // ---------- Road to Buddy ----------
+    vorsilben() {
+      const f = pick([
+        () => { const v = pick([5, 12, 20, 150, 330]); return { text: `Eine LED braucht ${v} mA.`, frage: 'Das sind in Ampere:', einheit: 'A', loesung: v / 1000, weg: `Milli heißt Tausendstel. ${v} mA = ${v} / 1000 A = ${fmt(v / 1000, 3)} A.` }; },
+        () => { const v = pick([0.02, 0.005, 0.1, 0.25]); return { text: `Durch einen Draht fließen ${fmt(v, 3)} A.`, frage: 'Das sind in Milliampere:', einheit: 'mA', loesung: v * 1000, weg: `1 A = 1000 mA. ${fmt(v, 3)} A × 1000 = ${fmt(v * 1000)} mA.` }; },
+        () => { const v = pick([1, 2.2, 4.7, 10, 47]); return { text: `Auf einem Widerstand steht ${fmt(v)} kΩ.`, frage: 'Das sind in Ohm:', einheit: 'Ω', loesung: v * 1000, weg: `Kilo heißt Tausend. ${fmt(v)} kΩ = ${fmt(v)} × 1000 Ω = ${fmt(v * 1000)} Ω.` }; },
+        () => { const v = pick([220, 330, 680, 1500, 10000]); return { text: `Ein Widerstand hat ${fmt(v)} Ω.`, frage: 'Das sind in Kiloohm:', einheit: 'kΩ', loesung: v / 1000, weg: `${fmt(v)} Ω / 1000 = ${fmt(v / 1000, 3)} kΩ.` }; },
+        () => { const v = pick([10, 100, 470, 1000]); return { text: `Ein Kondensator hat ${v} µF.`, frage: 'Das sind in Millifarad:', einheit: 'mF', loesung: v / 1000, weg: `Mikro ist ein Millionstel, Milli ein Tausendstel. 1000 µF = 1 mF. ${v} µF / 1000 = ${fmt(v / 1000, 3)} mF.` }; },
+      ]);
+      return f();
+    },
+    umstellen() {
+      const art = pick(['R', 'U', 'I']);
+      if (art === 'R') {
+        const u = pick([3.3, 5, 9]), i = pick([2, 5, 10, 15]);
+        const r = u / (i / 1000);
+        return { text: `An einem Widerstand liegen ${fmt(u)} V, und es fließen ${i} mA.`, frage: 'Widerstand R =', einheit: 'Ω', loesung: r,
+          weg: `U = R × I umgestellt nach R: R = U / I. Erst mA in A: ${i} mA = ${fmt(i / 1000, 3)} A. R = ${fmt(u)} V / ${fmt(i / 1000, 3)} A = ${fmt(r, 1)} Ω.` };
+      }
+      if (art === 'U') {
+        const r = widerstand(100, 4700), i = pick([1, 2, 3, 5]);
+        const u = r * (i / 1000);
+        return { text: `Durch einen Widerstand von ${ohm(r)} fließen ${i} mA.`, frage: 'Spannung U =', einheit: 'V', loesung: u,
+          weg: `U = R × I = ${fmt(r)} Ω × ${fmt(i / 1000, 3)} A = ${fmt(u, 3)} V.` };
+      }
+      const u = 3.3, r = widerstand(220, 10000);
+      const i = (u / r) * 1000;
+      return { text: `Ein Widerstand von ${ohm(r)} hängt direkt zwischen 3V3-Pin und GND des ESP32 (3,3 V).`, frage: 'Strom I =', einheit: 'mA', loesung: i,
+        weg: `U = R × I umgestellt nach I: I = U / R = 3,3 V / ${fmt(r)} Ω = ${fmt(i / 1000, 5)} A = ${fmt(i, 2)} mA.` };
+    },
+    led33() {
+      const led = pick([{ farbe: 'rote', uf: 1.9 }, { farbe: 'gelbe', uf: 2.0 }, { farbe: 'grüne', uf: 2.1 }]);
+      const r = pick([220, 330, 470, 1000]);
+      const i = ((3.3 - led.uf) / r) * 1000;
+      return { text: `Eine ${led.farbe} LED (etwa ${fmt(led.uf)} V Durchlassspannung) hängt mit ${ohm(r)} Vorwiderstand am 3V3-Pin des ESP32.`, frage: 'Strom durch die LED I ≈', einheit: 'mA', loesung: i,
+        weg: `Am Widerstand liegt der Rest: 3,3 V − ${fmt(led.uf)} V = ${fmt(3.3 - led.uf, 2)} V. I = ${fmt(3.3 - led.uf, 2)} V / ${fmt(r)} Ω = ${fmt(i, 2)} mA. Durch die LED fließt derselbe Strom, weil sie in Reihe liegt.` };
+    },
+    rc() {
+      const r = pick([1000, 2200, 4700, 10000]), c = pick([10, 47, 100, 220]);
+      const t = (r * c) / 1e6;
+      return { text: `Ein Kondensator mit ${c} µF entlädt sich über ${ohm(r)}.`, frage: 'Zeitkonstante τ = R × C =', einheit: 's', loesung: t,
+        weg: `τ = R × C = ${fmt(r)} Ω × ${fmt(c / 1e6, 6)} F = ${fmt(t, 3)} s. Nach τ ist noch gut ein Drittel (etwa 37 %) der Anfangsspannung übrig, nach 5 τ fast nichts mehr.` };
+    },
     vorwiderstand() {
       const led = pick([{ farbe: 'rote', uf: 1.8 }, { farbe: 'gelbe', uf: 2.0 }, { farbe: 'blaue', uf: 3.0 }]);
       const u = pick([3.3, 5, 9, 12].filter((x) => x - led.uf >= 1));

@@ -1,0 +1,142 @@
+---
+// Buddy von vorn. Jedes Teil gehört zu einem Part von Road to Buddy.
+// Zustände wie bei den alten Kursen: gesperrt (gestrichelt), aktiv, simuliert, real.
+import { BUDDY } from '../data/kampagne';
+interface Props { legende?: boolean; }
+const { legende = true } = Astro.props;
+const akt = (teil: string) => BUDDY.find((a) => a.teil === teil)!;
+const L = (teil: string, x: number, y: number, anchor = 'start') => ({ teil, x, y, anchor, a: akt(teil) });
+const LABELS = [
+  L('b-bauplatz', 210, 512, 'middle'), L('b-herz', 104, 372, 'end'), L('b-nerven', 318, 318, 'start'),
+  L('b-gehirn', 88, 92, 'end'), L('b-gesicht', 210, 204, 'middle'), L('b-sinne', 62, 146, 'end'),
+  L('b-kopf', 250, 250, 'start'), L('b-schlaf', 318, 392, 'start'), L('b-funk', 226, 30, 'start'),
+  L('b-ki', 368, 74, 'start'), L('b-gehaeuse', 318, 438, 'start'),
+];
+---
+<figure class="buddy" data-kw-buddy>
+  <svg viewBox="0 0 420 530" role="img" aria-labelledby="buddy-titel">
+    <title id="buddy-titel">Buddy. Jedes Teil füllt sich, wenn du den passenden Part abschließt.</title>
+
+    <g class="teil" data-teil="b-bauplatz"><rect class="form" x="70" y="452" width="280" height="38" rx="10" /></g>
+
+    <g class="teil" data-teil="b-gehaeuse">
+      <rect class="form" x="110" y="270" width="200" height="174" rx="36" />
+      <rect class="form" x="95" y="72" width="230" height="148" rx="40" />
+    </g>
+
+    <g class="teil" data-teil="b-nerven">
+      <path class="form" d="M210 270V440M210 300H140M210 300H280M210 410H150M140 300V330M280 300V346" />
+    </g>
+
+    <g class="teil" data-teil="b-herz">
+      <path class="form" d="M170 352c-8-14-28-8-24 8c3 10 24 24 24 24s21-14 24-24c4-16-16-22-24-8z" />
+    </g>
+
+    <g class="teil" data-teil="b-schlaf">
+      <rect class="form" x="230" y="364" width="58" height="32" rx="6" />
+      <rect class="form" x="288" y="374" width="6" height="12" rx="2" />
+      <path class="form" d="M242 372h12l-12 16h12" />
+    </g>
+
+    <g class="teil" data-teil="b-kopf">
+      <rect class="form" x="180" y="222" width="60" height="46" rx="8" />
+      <circle class="form" cx="210" cy="245" r="10" />
+    </g>
+
+    <g class="teil" data-teil="b-gehirn">
+      <rect class="form" x="176" y="82" width="68" height="22" rx="4" />
+      <text x="210" y="98" text-anchor="middle" class="aufdruck">ESP32</text>
+    </g>
+
+    <g class="teil" data-teil="b-gesicht">
+      <rect class="form" x="128" y="112" width="62" height="62" rx="9" />
+      <rect class="form" x="230" y="112" width="62" height="62" rx="9" />
+      <circle class="form" cx="159" cy="143" r="12" />
+      <circle class="form" cx="261" cy="143" r="12" />
+    </g>
+
+    <g class="teil" data-teil="b-sinne">
+      <rect class="form" x="68" y="116" width="27" height="54" rx="9" />
+      <rect class="form" x="325" y="116" width="27" height="54" rx="9" />
+      <circle class="form" cx="81.5" cy="143" r="6" />
+      <circle class="form" cx="338.5" cy="143" r="6" />
+    </g>
+
+    <g class="teil" data-teil="b-funk">
+      <path class="form" d="M210 72V42" />
+      <circle class="form" cx="210" cy="36" r="6" />
+      <path class="form" d="M194 24a22 22 0 0 0 0 24M226 24a22 22 0 0 1 0 24" />
+    </g>
+
+    <g class="teil" data-teil="b-ki">
+      <path class="form" d="M345 40l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5z" />
+      <path class="form" d="M372 92l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" />
+    </g>
+
+    {LABELS.map((l) => (
+      <text class="druck" x={l.x} y={l.y} text-anchor={l.anchor} data-label={l.teil}>
+        Part {l.a.nr}<tspan class="druck-stand" data-stand={l.teil}></tspan>
+      </text>
+    ))}
+  </svg>
+  {legende && (
+    <figcaption class="legende">
+      <span><i class="l gesperrt"></i>gesperrt</span>
+      <span><i class="l aktiv"></i>in Arbeit</span>
+      <span><i class="l simuliert"></i>im Simulator</span>
+      <span><i class="l real"></i>echt gebaut</span>
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  import { BUDDY } from '../data/kampagne';
+  import { beiAenderung, laden, teilZustand } from '../scripts/engine';
+  function zeigen(erstes = false) {
+    const z = laden();
+    document.querySelectorAll<HTMLElement>('[data-kw-buddy]').forEach((fig) => {
+      let reihe = 0;
+      BUDDY.forEach((a) => {
+        const t = teilZustand(a.teil, z);
+        const g = fig.querySelector<SVGGElement>(`[data-teil="${a.teil}"]`);
+        if (!g) return;
+        g.classList.remove('gesperrt', 'aktiv', 'simuliert', 'real');
+        g.classList.add(t.zustand);
+        if (erstes && (t.zustand === 'real' || t.zustand === 'simuliert')) {
+          g.style.setProperty('--verz', `${reihe++ * 140}ms`);
+          g.classList.add('auftritt');
+        }
+        const stand = fig.querySelector(`[data-stand="${a.teil}"]`);
+        if (stand) stand.textContent = t.zustand === 'real' ? ' fertig' : t.zustand === 'simuliert' ? ' simuliert' : t.fertig > 0 ? ` ${t.fertig}/${t.gesamt}` : '';
+        fig.querySelector(`[data-label="${a.teil}"]`)?.classList.toggle('an', t.zustand !== 'gesperrt');
+      });
+    });
+  }
+  zeigen(true);
+  beiAenderung(() => zeigen());
+</script>
+
+<style>
+  .buddy { margin: 0; }
+  svg { width: 100%; max-width: 26rem; height: auto; display: block; margin: 0 auto; overflow: visible; }
+  .teil .form { fill: none; stroke: var(--leise-dunkel); stroke-width: 2; stroke-dasharray: 5 6; transition: fill 0.4s, stroke 0.4s; }
+  .teil .aufdruck { fill: var(--leise-dunkel); font-size: 11px; font-weight: 700; }
+  .teil.aktiv .form { stroke: var(--akzent); stroke-width: 2.5; }
+  .teil.simuliert .form { stroke: var(--leise); stroke-dasharray: none; fill: rgba(163, 163, 163, 0.22); }
+  .teil.real .form { stroke: var(--akzent-hell); stroke-dasharray: none; stroke-width: 2.5; fill: color-mix(in srgb, var(--akzent) 38%, transparent); }
+  .teil[data-teil='b-nerven'] .form, .teil[data-teil='b-funk'] path.form:not(:first-child) { fill: none; }
+  .teil[data-teil='b-gehaeuse'] .form { fill-opacity: 0.25; }
+  .teil.real .aufdruck, .teil.simuliert .aufdruck { fill: var(--text); }
+  .teil.real { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--akzent-hell) 45%, transparent)); }
+  .teil.auftritt { animation: einloeten 0.7s ease-out both; animation-delay: var(--verz); }
+  @keyframes einloeten { from { opacity: 0.15; } 60% { opacity: 1; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--akzent-hell) 90%, transparent)); } }
+  .druck { fill: var(--leise-dunkel); font-size: 12.5px; }
+  .druck.an { fill: var(--text); }
+  .druck-stand { fill: var(--akzent-hell); }
+  .legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; justify-content: center; font-size: 0.9rem; color: var(--leise); margin-top: 0.8rem; }
+  .l { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; margin-right: 0.35rem; vertical-align: -0.1rem; border: 2px solid; }
+  .l.gesperrt { border-color: var(--leise-dunkel); border-style: dashed; }
+  .l.aktiv { border-color: var(--akzent); border-style: dashed; }
+  .l.simuliert { border-color: var(--leise); background: rgba(163, 163, 163, 0.3); }
+  .l.real { border-color: var(--akzent-hell); background: color-mix(in srgb, var(--akzent) 50%, transparent); }
+</style>

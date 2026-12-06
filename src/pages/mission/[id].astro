@@ -1,6 +1,6 @@
 ---
 import Basis from '../../layouts/Basis.astro';
-import { ALLE_MISSIONEN, aktVon, kampagneVon, naechste, vorherige } from '../../data/kampagne';
+import { ALLE_MISSIONEN, aktVon, kampagneVon, kampagnenName, naechste, vorherige } from '../../data/kampagne';
 import { url } from '../../config';
 
 export function getStaticPaths() {
@@ -27,10 +27,10 @@ const spick: { t: string; v: string }[] = fm.spick ?? [];
 <Basis titel={`${mission.nr} ${mission.titel}`} beschreibung={mission.kurz}>
   <article class="huelle mission" data-mission={id} data-meta={JSON.stringify(meta)}>
     <nav class="pfad leise klein" aria-label="Brotkrumen">
-      <a href={url(`kampagne/${kamp.id}`)}>Kampagne {kamp.nr}: {kamp.titel}</a> / Akt {akt.nr}: {akt.titel}
+      <a href={url(`kampagne/${kamp.id}`)}>{kampagnenName(kamp)}</a> / {kamp.id === 'buddy' ? 'Part' : 'Akt'} {akt.nr}: {akt.titel}
     </nav>
     <header class="mkopf">
-      <p class="mnr">{mission.boss ? (mission.nr.startsWith("Boss") ? `Bosskampf ${akt.nr}` : mission.nr) : `Mission ${mission.nr}`}</p>
+      <p class="mnr">{mission.boss ? (mission.nr.startsWith("Boss") ? `Bosskampf ${akt.nr}` : mission.nr) : mission.baustein ? `Baustein ${akt.nr}` : mission.nr === 'Start' ? 'Start' : mission.nr.startsWith('E ') ? `Experiment ${mission.nr.slice(2)}` : `Mission ${mission.nr}`}</p>
       <h1>{mission.titel}</h1>
       <p class="mkurz">{mission.kurz}</p>
       <p class="leise klein"><span data-kw-dauer></span>{mission.xp} XP{checks.length ? `, +10 XP wenn alles im ersten Versuch klappt` : ''}{fm.abzeichen ? `. Abzeichen: ${fm.abzeichen}` : ''}</p>
