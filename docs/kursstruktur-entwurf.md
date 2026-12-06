@@ -109,7 +109,7 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
-| E 5.1 | `m-5-adc` | Analog messen: der ADC | **NEU** (ADC-Grundlagen aus 6.4 herausgelöst) | Joystick-Modul (zwei Potis), Fotowiderstand, Thermistor |
+| E 5.1 | `m-5-adc` | Analog messen: der ADC | **NEU** (ADC-Grundlagen aus 6.4 herausgelöst) | Potentiometer 10 kΩ, Joystick-Modul (zwei Achsen), Fotowiderstand, Thermistor |
 | E 5.2 | `m-4-5` | Transistor und PWM | vorziehen, umetikettieren (Steckbrett-LED statt Kamera-Blitz; Blitz-Teil wandert nach F.3) | NPN-Transistor, LEDs |
 | E 5.3 | `m-7-1` | MOSFET | vorziehen | Logic-Level-MOSFET |
 | E 5.4 | `m-5-relais` | Relais und Freilaufdiode | **NEU** | 5-V-Relais, NPN-Transistor, 1N4007 |
@@ -121,9 +121,9 @@ Hinweis: Akt 3 hat 6 Experimente. 3.1 und 3.2 sind kurz, deshalb vertretbar.
 | Neu | ID | Titel | Aktion | Bauteile |
 | --- | --- | --- | --- | --- |
 | E 6.1 | `m-5-servo` | Servo: Pulsbreite und Versorgung | **NEU** (Lücke aus Kursprüfung, Vorbereitung Roboterarm) | Servo SG90, 5-V-Versorgung |
-| E 6.2 | `m-5-gleichstrom` | Gleichstrommotor und H-Brücke | **NEU** (Grundlage für Kampagne 2) | kleiner Gleichstrommotor, L293D ⚠ |
+| E 6.2 | `m-5-gleichstrom` | Gleichstrommotor und H-Brücke | **NEU** (Grundlage für Kampagne 2) | kleiner Gleichstrommotor mit Lüfterflügel, L293D ⚠ |
 | E 6.3 | `m-5-schritt` | Schrittmotor: Schritt für Schritt | **NEU** | Schrittmotor 28BYJ-48, Treiber ULN2003 |
-| Projekt 6 | `m-p-jalousie` | Mini-Jalousie: Schrittmotor fährt nach Helligkeit | **NEU** | Schrittmotor, Fotowiderstand, Taster |
+| Projekt 6 | `m-p-jalousie` | Mini-Jalousie: Schrittmotor fährt nach Helligkeit oder per Fernbedienung | **NEU** (Zusatzdetail: IR-Empfänger über Bibliothek auslesen) | Schrittmotor, Fotowiderstand, IR-Empfänger mit Fernbedienung |
 | Boss 6 | `m-b-motor` | Der Motor ruckelt (Versorgung, Spulenreihenfolge, Brownout) | **NEU** | – |
 
 ### Akt 7: Löten und Sensoren am Bus
@@ -270,7 +270,8 @@ Der ESP32 arbeitet mit 3,3 V. Seine Eingänge vertragen laut Datenblatt höchste
 | Bauteil | 3,3-V-Tauglichkeit | Lösung im Kurs |
 | --- | --- | --- |
 | LEDs, Widerstände, Dioden, Taster, Neigungsschalter, Fotowiderstand, Thermistor, Summer | ja | direkt |
-| Drehgeber-Modul, Joystick-Modul, Matrix-Tastatur, 7-Segment-Anzeigen | ja (Modul mit 3,3 V versorgen) | direkt |
+| Potentiometer, Drehgeber-Modul, Joystick-Modul, Matrix-Tastatur, 7-Segment-Anzeigen | ja (mit 3,3 V versorgen) | direkt |
+| IR-Empfänger (Typ VS1838B o. ä.) | ja, üblich 2,7–5,5 V | mit 3,3 V versorgen |
 | DHT11, MPU-6050 (GY-521), Schallsensor-Modul, Wasserstandssensor | ja, laut üblichen Modulangaben 3,3–5 V | mit 3,3 V versorgen |
 | RFID-Leser RC522 | ja, 3,3-V-Bauteil | mit 3,3 V versorgen, **nie** an 5 V |
 | 74HC595 | ja (HC-Familie 2–6 V) | mit 3,3 V versorgen |
@@ -278,12 +279,12 @@ Der ESP32 arbeitet mit 3,3 V. Seine Eingänge vertragen laut Datenblatt höchste
 | Bewegungsmelder HC-SR501 | Versorgung ab etwa 5 V, Ausgang etwa 3,3 V | Versorgung aus 5 V, Ausgang direkt an GPIO |
 | L293D ⚠ | Logikversorgung braucht laut Datenblatt mindestens 4,5 V; 3,3-V-Eingangssignale liegen über der HIGH-Schwelle | Logik und Motor aus 5 V, Eingänge direkt vom ESP32. Alternative mit 3,3-V-Logik: DRV8833 (wie in Kampagne 2) |
 | LED-Matrix mit MAX7219 ⚠ | braucht 5 V; HIGH-Schwelle der Eingänge liegt laut Datenblatt bei 3,5 V, 3,3 V ist außerhalb der Spezifikation | Pegelwandler (z. B. 74HCT125 oder Pegelwandler-Modul) oder ersetzen durch eine 3,3-V-taugliche Anzeige |
-| LCD 1602 parallel ⚠ | braucht meist 5 V für den Kontrast; Schreiben mit 3,3-V-Signalen funktioniert meist | LCD aus 5 V, RW fest auf GND (nur schreiben, damit kommen nie 5 V zurück zum ESP32). Alternative: OLED SSD1306 (I²C, 3,3 V) |
+| LCD 1602 parallel ⚠ | braucht meist 5 V, Kontrast über Potentiometer 10 kΩ; Schreiben mit 3,3-V-Signalen funktioniert meist | LCD aus 5 V, RW fest auf GND (nur schreiben, damit kommen nie 5 V zurück zum ESP32). Alternative: OLED SSD1306 (I²C, 3,3 V) |
 | Echtzeituhr DS1307 ⚠ | braucht laut Datenblatt 4,5–5,5 V; Pull-ups auf dem Modul ziehen I²C auf 5 V | **nicht verwenden**. Ersatz: DS3231 (2,3–5,5 V) oder Uhrzeit per NTP |
 | Ultraschallsensor HC-SR04 ⚠ | braucht 5 V, Echo-Signal hat 5 V | Echo über Spannungsteiler 1 kΩ / 2 kΩ (→ etwa 3,3 V, gute Übung zu E 2.3) oder HC-SR04P (wie in Kampagne 2) |
 | 5-V-Relais (einzeln) | Spule braucht 5 V und mehr Strom, als ein GPIO liefert | über NPN-Transistor mit Freilaufdiode (genau das ist E 5.4) |
 
-Zusätzlich gebraucht, weil in typischen Starter-Sortimenten oft nicht enthalten: ESP32-DevKit, NPN-Transistor (z. B. BC547 oder 2N2222), Logic-Level-MOSFET, Elko 1000 µF, kapazitiver Bodenfeuchtesensor, Reedkontakt, Lötwerkzeug, Akku-Teile, Schaltmodul, ESP32-CAM.
+Zusätzlich gebraucht, weil in typischen Starter-Sortimenten oft nicht enthalten: ESP32-DevKit, NPN-Transistor (z. B. BC547 oder 2N2222), Logic-Level-MOSFET, Elko 1000 µF, Pegelwandler (für MAX7219), kapazitiver Bodenfeuchtesensor, Reedkontakt, Lötwerkzeug, Akku-Teile, Schaltmodul, ESP32-CAM.
 
 Die 3,3-V-Angaben stammen aus den üblichen Datenblättern der Chips (HD44780, MAX7219, L293D, DS1307, 74HC595, MFRC522). Sie gelten für die Chips; Module verschiedener Hersteller können abweichen. [Trainingswissen, vor dem Schreiben der Missionen an den Datenblättern prüfen]
 
