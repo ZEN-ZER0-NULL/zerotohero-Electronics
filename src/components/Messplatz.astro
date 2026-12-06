@@ -3,17 +3,19 @@
 // modus="aufgaben": bestimmte Spannungen messen. modus="fehler": Fehler finden (Bosskampf).
 import Station from './Station.astro';
 interface Aufgabe { text: string; punkte: [string, string]; genau?: boolean; }
-interface Props { id: string; titel: string; modus: 'aufgaben' | 'fehler'; aufgaben?: Aufgabe[]; anzahl?: number; }
-const { id, titel, modus, aufgaben = [], anzahl = 3 } = Astro.props;
+// quelle="esp32": Spannungsquelle ist der 3V3-Pin des ESP32 (3,3 V) statt zwei AA-Zellen (3 V).
+interface Props { id: string; titel: string; modus: 'aufgaben' | 'fehler'; aufgaben?: Aufgabe[]; anzahl?: number; quelle?: 'batterie' | 'esp32'; }
+const { id, titel, modus, aufgaben = [], anzahl = 3, quelle = 'batterie' } = Astro.props;
+const qText = quelle === 'esp32' ? 'ESP32, 3V3-Pin' : 'Batterie 3 V';
 
 const P = { A: [70, 60], B: [150, 60], C: [430, 60], D: [430, 240], E: [70, 240] } as const;
 ---
 <Station id={id} titel={titel} art={modus === 'fehler' ? 'Bosskampf' : 'Messplatz'}>
-  <div class="messplatz" data-kw-messplatz data-modus={modus} data-aufgaben={JSON.stringify(aufgaben)} data-anzahl={anzahl}>
+  <div class="messplatz" data-kw-messplatz data-modus={modus} data-aufgaben={JSON.stringify(aufgaben)} data-anzahl={anzahl} data-quelle={quelle}>
     <p class="szenario" data-mp-szenario></p>
     <div data-mp-aufgabe aria-live="polite"></div>
     <div class="aufbau">
-      <svg viewBox="0 0 520 300" role="img" aria-label="Schaltplan: Batterie, Widerstand und LED in Reihe, Messpunkte A bis E">
+      <svg viewBox="0 0 520 300" role="img" aria-label={`Schaltplan: ${qText}, Widerstand und LED in Reihe, Messpunkte A bis E`}>
         <g class="draht" fill="none" stroke-width="3">
           <path d="M70 120V60H200M300 60H430V120M430 180V240H70V180" />
         </g>
@@ -25,7 +27,7 @@ const P = { A: [70, 60], B: [150, 60], C: [430, 60], D: [430, 240], E: [70, 240]
           <line x1="70" y1="134" x2="70" y2="166" stroke-width="3" stroke-dasharray="3 5" />
           <text x="22" y="118" class="beschr">+</text>
           <text x="22" y="190" class="beschr">−</text>
-          <text x="112" y="156" class="beschr">Batterie 3 V</text>
+          <text x="112" y="156" class="beschr">{qText}</text>
           <rect x="200" y="46" width="100" height="28" rx="3" fill="none" stroke-width="3" />
           <text x="250" y="100" class="beschr" text-anchor="middle">Widerstand 220 Ω</text>
           <path d="M405 120H455L430 165Z" fill="none" stroke-width="3" />
@@ -67,21 +69,25 @@ const P = { A: [70, 60], B: [150, 60], C: [430, 60], D: [430, 240], E: [70, 240]
 
   type Pkt = 'A' | 'B' | 'C' | 'D' | 'E';
   type Pot = Record<Pkt, number>;
-  const NORMAL: Pot = { A: 3.0, B: 3.0, C: 1.9, D: 0, E: 0 };
+  const ESP = document.querySelector<HTMLElement>('[data-kw-messplatz][data-quelle="esp32"]') !== null;
+  const U = ESP ? 3.3 : 3.0;
+  const PLUS = ESP ? '3V3-Pin' : 'Batterie-Plus';
+  const NORMAL: Pot = { A: U, B: U, C: 1.9, D: 0, E: 0 };
   const URSACHEN: Record<string, string> = {
     verpolt: 'LED falsch herum eingebaut (verpolt)',
-    offen: 'Unterbrechung zwischen Batterie-Plus und Widerstand',
+    offen: `Unterbrechung zwischen ${PLUS} und Widerstand`,
     leer: 'Batterie fast leer',
     widerstand: 'Falscher Widerstand (viel zu groß)',
     kurz: 'LED kurzgeschlossen (beide Beine in derselben Reihe)',
   };
+  if (ESP) delete URSACHEN.leer;
   const SZENARIEN: { ursache: string; symptom: string; pot: Pot }[] = [
-    { ursache: 'verpolt', symptom: 'Die LED bleibt dunkel.', pot: { A: 3.0, B: 3.0, C: 3.0, D: 0, E: 0 } },
-    { ursache: 'offen', symptom: 'Die LED bleibt dunkel.', pot: { A: 3.0, B: 0, C: 0, D: 0, E: 0 } },
+    { ursache: 'verpolt', symptom: 'Die LED bleibt dunkel.', pot: { A: U, B: U, C: U, D: 0, E: 0 } },
+    { ursache: 'offen', symptom: 'Die LED bleibt dunkel.', pot: { A: U, B: 0, C: 0, D: 0, E: 0 } },
     { ursache: 'leer', symptom: 'Die LED bleibt dunkel.', pot: { A: 1.5, B: 1.5, C: 1.5, D: 0, E: 0 } },
-    { ursache: 'widerstand', symptom: 'Die LED leuchtet nur ganz schwach.', pot: { A: 3.0, B: 3.0, C: 1.6, D: 0, E: 0 } },
-    { ursache: 'kurz', symptom: 'Die LED bleibt dunkel.', pot: { A: 3.0, B: 3.0, C: 0, D: 0, E: 0 } },
-  ];
+    { ursache: 'widerstand', symptom: 'Die LED leuchtet nur ganz schwach.', pot: { A: U, B: U, C: 1.6, D: 0, E: 0 } },
+    { ursache: 'kurz', symptom: 'Die LED bleibt dunkel.', pot: { A: U, B: U, C: 0, D: 0, E: 0 } },
+  ].filter((x) => !(ESP && x.ursache === 'leer'));
 
   document.querySelectorAll<HTMLElement>('[data-kw-messplatz]').forEach((box) => {
     const s = station(box.closest('[data-kw-check]') as HTMLElement);

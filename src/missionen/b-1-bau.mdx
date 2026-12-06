@@ -1,0 +1,98 @@
+---
+id: b-1-bau
+abzeichen: Buddy hat ein Herz
+checks:
+  - id: plan
+  - id: aufbau
+    hardware: true
+  - id: strom
+    hardware: true
+  - id: abnahme
+    hardware: true
+spick:
+  - t: "Schaltplan"
+    v: "3V3 → Taster → K. K → Elkos → GND. K → 1 kΩ → LED → GND"
+  - t: "LED-Strom gedrückt"
+    v: "etwa (3,3 V − 1,9 V) / 1 kΩ ≈ 1,4 mA"
+  - t: "Elkos"
+    v: "2 × 100 µF parallel, Streifen an GND"
+  - t: "Strom messen"
+    v: "Zwischen kurzem LED-Bein und GND, mA⎓"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Quiz from '../components/Quiz.astro';
+import Zahl from '../components/Zahl.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Jetzt bekommt Buddy sein **Herz**. Du baust nichts Neues, sondern setzt zusammen, was du in Part 1 gelernt hast: Stromkreis, Vorwiderstand, Strom messen, Taster und Kondensator. Am Ende leuchtet Buddys Herz auf, wenn du auf seine Brust drückst, und glimmt danach aus.
+
+**Du brauchst:** Bauplatz, Taster, rote LED, 1 kΩ, zwei Elkos mit 100 µF, Steckbrücken, Multimeter.
+
+## Die Anforderung
+
+Buddys Herz soll:
+
+1. beim Drücken auf die Brust (Taster) **rot leuchten**,
+2. nach dem Loslassen **sichtbar ausglimmen**,
+3. dabei **weniger als 10 mA** ziehen, damit später genug Strom für Buddys andere Teile bleibt.
+
+## Dein Schaltplan
+
+Bevor du steckst: Zeichne den Schaltplan auf ein Blatt Papier. Nimm die Zeichen aus Experiment 0.6. Vergleiche dann mit dem Spickzettel.
+
+<Spur fuer="entdecker">
+Du darfst den Plan aus Experiment 1.6 abzeichnen. Wichtig ist, dass du jedes Zeichen benennen kannst.
+</Spur>
+
+<Spur fuer="konstrukteur">
+Rechne vorher: Wie viel Strom fließt durch die LED, solange du drückst? Liegt das unter der Anforderung von 10 mA?
+</Spur>
+
+<Quiz id="plan" titel="Prüfung: Plan kontrollieren" fragen={[
+  { frage: 'Wo sitzt der Taster im Plan?', richtig: 'Zwischen 3V3 und dem Knoten mit Elkos und LED', falsch: ['Zwischen LED und GND', 'Parallel zur LED'], erklaerung: 'Der Taster schaltet die Versorgung ein. Hinter ihm müssen die Elkos sitzen, damit sie nach dem Loslassen die LED weiter versorgen.' },
+  { frage: 'Wie hängen die beiden Elkos?', richtig: 'Parallel, beide vom Knoten nach GND, Streifen an GND', falsch: ['In Reihe hintereinander', 'Einer an 3V3, einer an GND'], erklaerung: 'Parallel addieren sich die Kapazitäten zu 200 µF.' },
+  { frage: 'Wie groß ist der LED-Strom beim Drücken ungefähr?', richtig: 'Etwa 1,4 mA', falsch: ['Etwa 14 mA', 'Etwa 140 mA'], erklaerung: '(3,3 V − 1,9 V) / 1000 Ω ≈ 0,0014 A. Weit unter 10 mA.' },
+]} />
+
+## Aufbau
+
+<Checkliste id="bau" punkte={[
+  'USB ziehen. Den Aufbau aus Experiment 1.6 kannst du weiterverwenden: Taster über der Mittelrinne, ein Bein an 3,3 V.',
+  'Vom Knoten K (gegenüberliegendes Tasterbein): zwei Elkos mit 100 µF parallel nach GND. Streifen an GND.',
+  'Vom Knoten K: 1 kΩ, dann die rote LED (langes Bein am Widerstand), kurzes Bein nach GND.',
+  'Alles mit deinem Plan vergleichen. Steckt jeder Elko richtig herum?',
+  'USB einstecken. Drücken: Das Herz leuchtet. Loslassen: Es glimmt aus.',
+]} />
+
+<Bestaetigung id="aufbau" titel="Buddys Herz schlägt" text="Das Herz leuchtet beim Drücken und glimmt nach dem Loslassen aus." />
+
+## Abnahmetest
+
+Jetzt prüfst du die dritte Anforderung. Miss den LED-Strom, während du drückst.
+
+<Checkliste id="test" punkte={[
+  'USB ziehen. Die Brücke zwischen kurzem LED-Bein und GND herausnehmen.',
+  'Multimeter auf mA⎓, rote Leitung in die mA-Buchse. Rot an das kurze LED-Bein, Schwarz an GND.',
+  'USB einstecken, Taster gedrückt halten, Strom ablesen.',
+  'USB ziehen, Brücke wieder einstecken, Multimeter zurück auf V⎓.',
+]} />
+
+<Zahl id="strom" titel="Messwert: LED-Strom beim Drücken" frage="Welchen Strom misst du, solange der Taster gedrückt ist?" einheit="mA" min={0.7} max={3} hilfe={[
+  { unter: 0.05, text: 'Fast 0 mA: Fließt der Strom wirklich durch das Multimeter? Steckt die Brücke zwischen LED und GND noch? Dann fließt der Strom an dir vorbei. Ist der Taster richtig herum?' },
+  { unter: 0.7, text: 'Etwas wenig. Hast du vielleicht 10 kΩ statt 1 kΩ erwischt (braun-schwarz-orange statt braun-schwarz-rot)?' },
+  { ueber: 10, text: 'Über 10 mA: Da fehlt der Widerstand oder es ist 100 Ω statt 1 kΩ. Sofort USB ziehen und prüfen.' },
+  { ueber: 3, text: 'Etwas viel. Welcher Widerstand steckt? 220 Ω würde etwa 6 mA ergeben. Das ginge auch, aber der Plan sagt 1 kΩ.' },
+]} />
+
+<Bestaetigung id="abnahme" titel="Abnahme" text="Das Herz leuchtet beim Drücken, glimmt nach, und der Strom liegt unter 10 mA. Alle drei Anforderungen erfüllt." />
+
+## Was du gebaut hast
+
+<Merke>Buddy hat ein Herz: Taster, Kondensator, Vorwiderstand und LED arbeiten zusammen, und du hast nachgewiesen, dass es unter 10 mA bleibt.</Merke>
+
+<Hinweis titel="Aufbau stehen lassen">
+Lass das Herz stecken. Im Bosskampf und in Part 2 baust du daneben weiter.
+</Hinweis>

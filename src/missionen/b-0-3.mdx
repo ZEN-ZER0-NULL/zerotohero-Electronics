@@ -1,0 +1,105 @@
+---
+id: b-0-3
+checks:
+  - id: einheiten
+  - id: vorsilben
+  - id: komma
+  - id: umrechnen
+spick:
+  - t: "Spannung U"
+    v: "Volt (V)"
+  - t: "Strom I"
+    v: "Ampere (A)"
+  - t: "Widerstand R"
+    v: "Ohm (Ω)"
+  - t: "Kapazität C"
+    v: "Farad (F)"
+  - t: "M Mega"
+    v: "× 1 000 000"
+  - t: "k Kilo"
+    v: "× 1000"
+  - t: "m Milli"
+    v: "÷ 1000"
+  - t: "µ Mikro"
+    v: "÷ 1 000 000"
+---
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Auf Bauteilen und in Anleitungen stehen Angaben wie „220 Ω“, „20 mA“ oder „100 µF“. Wer die Zeichen nicht kennt, kann die Anleitung nicht lesen. Die gute Nachricht: Es sind nur vier Einheiten und vier Vorsilben.
+
+## Vorhersage
+
+Was ist mehr: **0,5 A** oder **50 mA**? Entscheide dich, bevor du weiterliest.
+
+## Vier Einheiten
+
+<Karte nr={1} titel="Spannung, Strom, Widerstand, Kapazität">
+**Spannung** ist der Antrieb, der den Strom durch die Leitung drückt. Sie wird in **Volt (V)** gemessen. **Strom** ist, wie viel Elektrizität pro Sekunde fließt, gemessen in **Ampere (A)**. Der **Widerstand** bremst den Strom, gemessen in **Ohm (Ω)**. Die **Kapazität** sagt, wie viel ein Kondensator speichern kann, gemessen in **Farad (F)**. In Formeln stehen kurze Buchstaben dafür: **U** für Spannung, **I** für Strom, **R** für Widerstand, **C** für Kapazität.
+</Karte>
+
+<Merke>Spannung U in Volt, Strom I in Ampere, Widerstand R in Ohm, Kapazität C in Farad.</Merke>
+
+<Quiz id="einheiten" titel="Kurzcheck: Einheiten" fragen={[
+  { frage: 'Auf einem Netzteil steht „5 V“. Was wird da angegeben?', richtig: 'Die Spannung', falsch: ['Der Strom', 'Der Widerstand'], erklaerung: 'V steht für Volt, die Einheit der Spannung.' },
+  { frage: 'In welcher Einheit wird Widerstand gemessen?', richtig: 'Ohm (Ω)', falsch: ['Ampere (A)', 'Farad (F)'], erklaerung: 'Ω ist das Zeichen für Ohm.' },
+]} />
+
+## Vier Vorsilben
+
+<Karte nr={2} titel="Kilo, Mega, Milli, Mikro">
+Elektronik hat mit sehr großen und sehr kleinen Zahlen zu tun. Damit man nicht so viele Nullen schreiben muss, gibt es Vorsilben. Du kennst sie schon: Ein **Kilo**meter sind 1000 Meter, ein **Milli**meter ist ein Tausendstel Meter. Genauso gilt: **1 kΩ = 1000 Ω**, **1 MΩ = 1 000 000 Ω**, **1 mA = 0,001 A** (ein Tausendstel) und **1 µF = 0,000 001 F** (ein Millionstel). Das µ ist ein griechischer Buchstabe und heißt „mü“.
+</Karte>
+
+| Zeichen | Name | bedeutet | Beispiel |
+| :---: | --- | --- | --- |
+| M | Mega | mal 1 000 000 | 1 MΩ = 1 000 000 Ω |
+| k | Kilo | mal 1000 | 2,2 kΩ = 2200 Ω |
+| m | Milli | ein Tausendstel | 20 mA = 0,02 A |
+| µ | Mikro | ein Millionstel | 100 µF = 0,0001 F |
+
+<Merke>k und M machen größer, m und µ machen kleiner. Kleines m und großes M sind verschieden.</Merke>
+
+<Quiz id="vorsilben" titel="Kurzcheck: Vorsilben" fragen={[
+  { frage: 'Wie viel ist 2,2 kΩ?', richtig: '2200 Ω', falsch: ['22 Ω', '0,0022 Ω'], erklaerung: 'Kilo = mal 1000.' },
+  { frage: 'Was ist mehr: 0,5 A oder 50 mA?', richtig: '0,5 A, das sind 500 mA', falsch: ['50 mA', 'Beides ist gleich viel'], erklaerung: '0,5 A × 1000 = 500 mA. Das ist zehnmal so viel wie 50 mA.' },
+  { frage: 'Was ist der Unterschied zwischen 1 mΩ und 1 MΩ?', richtig: 'mΩ ist ein Tausendstel Ohm, MΩ eine Million Ohm', falsch: ['Keiner, nur anders geschrieben', 'mΩ ist größer'], erklaerung: 'Klein-m = Milli, Groß-M = Mega. Ein Unterschied von einer Milliarde.' },
+]} />
+
+## Komma oder Punkt
+
+<Karte nr={3} titel="Zwei Schreibweisen für dieselbe Zahl">
+Im Deutschen schreibt man **3,3 V** mit Komma. In englischen Datenblättern, auf vielen Multimetern und später im Programmcode steht ein **Punkt**: **3.3 V**. Gemeint ist dasselbe. Vorsicht bei großen Zahlen: „1.000“ heißt im Deutschen tausend, im Englischen eins. In diesem Kurs schreiben wir tausend deshalb ohne Punkt als 1000.
+</Karte>
+
+<Merke>3,3 und 3.3 sind dieselbe Zahl. Im Code steht immer der Punkt.</Merke>
+
+<Quiz id="komma" titel="Kurzcheck: Komma und Punkt" fragen={[
+  { frage: 'In einem englischen Datenblatt steht „3.3 V“. Was ist gemeint?', richtig: 'Drei Komma drei Volt', falsch: ['Dreitausenddreihundert Volt', 'Dreiunddreißig Volt'], erklaerung: 'Im Englischen trennt der Punkt die Nachkommastellen.' },
+]} />
+
+## Messung: Umrechnen
+
+Jetzt rechnest du ein paar Werte um. In die Felder darfst du Komma oder Punkt schreiben.
+
+<Spur fuer="entdecker">
+Tipp: Von Milli zur Grundeinheit teilst du durch 1000, also Komma drei Stellen nach links. Von Kilo zur Grundeinheit nimmst du mal 1000, also Komma drei Stellen nach rechts. Wenn du hängst, lass dir den Lösungsweg zeigen.
+</Spur>
+
+<Spur fuer="konstrukteur">
+Rechne im Kopf oder mit dem Taschenrechner neben der Aufgabe. Achte bei jeder Aufgabe darauf, in welcher Einheit das Ergebnis verlangt ist.
+</Spur>
+
+<Rechnen id="umrechnen" titel="Übung: Vorsilben umrechnen" typ="vorsilben" anzahl={4} />
+
+## Erklärung
+
+Die Vorhersage war eine Falle: 0,5 A sieht kleiner aus als 50 mA, ist aber zehnmal so viel. Genau solche Verwechslungen sind die häufigste Fehlerquelle beim Rechnen in der Elektronik. Deshalb gilt ab jetzt: **Vor jeder Rechnung alles in Grundeinheiten umrechnen** (Volt, Ampere, Ohm). Dann passt das Ergebnis immer.
+
+<Hinweis titel="Warum Formelbuchstaben nicht zu den Einheiten passen">
+Der Strom heißt I, obwohl die Einheit A ist, und die Spannung U, obwohl die Einheit V ist. Das ist historisch so gewachsen (I von „Intensität“). Merk dir einfach: Der Formelbuchstabe sagt, **was** gemessen wird, die Einheit, **worin**.
+</Hinweis>

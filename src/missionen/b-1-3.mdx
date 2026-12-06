@@ -1,0 +1,107 @@
+---
+id: b-1-3
+checks:
+  - id: k1
+  - id: k2
+  - id: rechnen
+    spur: konstrukteur
+  - id: uebung
+  - id: protokoll
+    hardware: true
+spick:
+  - t: "Reihe: Strom"
+    v: "Überall gleich groß"
+  - t: "Reihe: Widerstand"
+    v: "R = R1 + R2"
+  - t: "Maschenregel"
+    v: "Teilspannungen zusammen = Spannung der Quelle"
+  - t: "Größerer Widerstand"
+    v: "Bekommt mehr Spannung ab"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Quiz from '../components/Quiz.astro';
+import Protokoll from '../components/Protokoll.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Messplatz from '../components/Messplatz.astro';
+
+Buddys Herz-LED hängt in Reihe mit einem Widerstand: erst der Widerstand, dann die LED, alles auf einem einzigen Weg. Heute schaust du genauer hin, was in so einer **Reihenschaltung** mit der Spannung passiert. Dafür nimmst du zwei Widerstände statt Widerstand und LED, weil man damit besser rechnen kann.
+
+**Du brauchst:** Bauplatz, einen Widerstand mit 1 kΩ (braun-schwarz-rot) und einen mit 2 kΩ (rot-schwarz-rot) oder 2,2 kΩ (rot-rot-rot), Multimeter.
+
+## Vorhersage
+
+R1 = 1 kΩ und R2 = 2 kΩ hängen hintereinander zwischen 3V3 und GND. An welchem Widerstand liegt mehr Spannung? Und wie viel ist es ungefähr?
+
+## Theorie
+
+<Karte nr={1} titel="Ein Weg, ein Strom">
+In einer Reihenschaltung gibt es nur **einen** Weg. Durch jedes Bauteil fließt deshalb **derselbe Strom**, er kann ja nirgends abbiegen. Die Widerstände **addieren** sich: 1 kΩ und 2 kΩ hintereinander bremsen wie 3 kΩ.
+</Karte>
+
+<Merke>In Reihe: überall derselbe Strom. Widerstände addieren sich.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Reihe" fragen={[
+  { frage: 'Durch R1 fließen 1,1 mA. Wie viel fließt durch R2, der in Reihe dahinter liegt?', richtig: 'Auch 1,1 mA', falsch: ['Weniger, R1 hat schon etwas verbraucht', 'Das hängt von R2 ab'], erklaerung: 'In Reihe gibt es nur einen Weg. Der Strom ist überall gleich.' },
+  { frage: '1 kΩ und 2 kΩ in Reihe. Wie groß ist der Gesamtwiderstand?', richtig: '3 kΩ', falsch: ['0,67 kΩ', '2 kΩ'], erklaerung: 'In Reihe addieren sich die Widerstände.' },
+]} />
+
+<Karte nr={2} titel="Die Maschenregel">
+Die Spannung der Quelle teilt sich auf die Bauteile auf. Zusammen ergeben die **Teilspannungen genau die Spannung der Quelle**. Das heißt **Maschenregel**: Geht man einmal im Kreis herum, kommt man wieder bei null an. Welches Bauteil wie viel bekommt, folgt aus dem Ohmschen Gesetz: Derselbe Strom an einem größeren Widerstand braucht mehr Spannung. Der **größere Widerstand bekommt den größeren Teil**.
+</Karte>
+
+<Merke>Maschenregel: Die Teilspannungen ergeben zusammen die Spannung der Quelle. Der größere Widerstand bekommt mehr.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Maschenregel" fragen={[
+  { frage: 'An R1 liegen 1,1 V, die Quelle hat 3,3 V. Wie viel liegt an R2?', richtig: '2,2 V', falsch: ['3,3 V', '1,1 V'], erklaerung: '3,3 V − 1,1 V = 2,2 V. Zusammen müssen es 3,3 V sein.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="So rechnest du die Teilspannungen">
+Erst den Strom: I = 3,3 V / (1000 Ω + 2000 Ω) = 0,0011 A. Dann jede Teilspannung mit U = R × I: U1 = 1000 Ω × 0,0011 A = 1,1 V und U2 = 2000 Ω × 0,0011 A = 2,2 V. Probe: 1,1 V + 2,2 V = 3,3 V.
+</Spur>
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Diese Aufgaben gehören zur Konstrukteur-Spur. Als Entdecker kannst du sie überspringen oder einfach ausprobieren.
+
+<Rechnen id="rechnen" typ="reihe,umstellen,reihe" anzahl={3} />
+
+</Spur>
+
+## Üben am Messplatz
+
+Bevor du echt misst, übe an Buddys Herz-Schaltung: Wo setzt du die Spitzen, um die Spannung an einem Bauteil zu messen?
+
+<Messplatz id="uebung" titel="Messplatz: Spannungen an Widerstand und LED" modus="aufgaben" quelle="esp32" aufgaben={[
+  { text: 'Miss die Spannung der Quelle: 3V3 gegen GND.', punkte: ['A', 'E'] },
+  { text: 'Miss die Spannung am Widerstand.', punkte: ['B', 'C'] },
+  { text: 'Miss die Spannung an der LED.', punkte: ['C', 'D'] },
+]} />
+
+## Aufbau und Messung
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. R1 (1 kΩ) von der roten Schiene in Spalte 30 stecken.',
+  'R2 (2 kΩ) von Spalte 30 in die blaue Schiene (GND). Jetzt hängen beide hintereinander.',
+  'USB einstecken. Multimeter auf V⎓.',
+  'Spannung der Quelle: Rot an die rote Schiene, Schwarz an GND.',
+  'Spannung an R1: Spitzen direkt an die beiden Beine von R1 (rote Schiene und Spalte 30).',
+  'Spannung an R2: Spitzen an Spalte 30 und GND.',
+]} />
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Eine Person misst R1, die andere R2. Zählt die beiden Werte zusammen. Was kommt heraus?
+</Spur>
+
+<Protokoll id="protokoll" titel="Messprotokoll: Maschenregel" typ="reihe" />
+
+<Hinweis titel="2,2 kΩ statt 2 kΩ?">
+Dann liegen an R2 etwa 2,27 V und an R1 etwa 1,03 V. Die Summe bleibt 3,3 V. Die Prüfung vergleicht nur die Summe mit der Quelle, sie funktioniert mit jedem Widerstandspaar.
+</Hinweis>
+
+## Erklärung
+
+Am **größeren** Widerstand liegt die **größere** Spannung: an 2 kΩ etwa 2,2 V, an 1 kΩ etwa 1,1 V, also genau im Verhältnis 2 zu 1. Zusammen ergeben sie die 3,3 V der Quelle. Genau so teilt sich die Spannung in Buddys Herz: etwa 2 V an der LED, der Rest am Widerstand. In Experiment 1.5 nutzt du diesen Effekt gezielt, um eine kleinere Spannung zu erzeugen.

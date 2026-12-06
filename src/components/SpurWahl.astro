@@ -1,0 +1,47 @@
+---
+// Spur wählen (Startmission von Road to Buddy). Die Wahl lässt sich jederzeit unter „Anzeige“ ändern.
+import Station from './Station.astro';
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+<Station id={id} titel="Wähle deine Spur" art="Auswahl">
+  <div class="wahl" data-kw-spurwahl>
+    <button type="button" class="karte-knopf" data-spur="entdecker">
+      <strong>Entdecker</strong>
+      <span>Du schätzt und probierst. Code bekommst du fertig und änderst nur markierte Stellen. Gut für Kinder mit Begleitperson und alle, die erst einmal sehen wollen, wie es geht.</span>
+    </button>
+    <button type="button" class="karte-knopf" data-spur="konstrukteur">
+      <strong>Konstrukteur</strong>
+      <span>Du rechnest vorher aus, was passieren wird, und schreibst den Code selbst. Gut für Jugendliche und Erwachsene.</span>
+    </button>
+    <button type="button" class="karte-knopf" data-spur="beide">
+      <strong>Beide zeigen</strong>
+      <span>Du siehst beide Spuren nebeneinander. Gut, wenn ihr zu zweit lernt, zum Beispiel Kind und Erwachsener.</span>
+    </button>
+  </div>
+  <p class="leise klein">Beide Spuren bauen denselben Buddy und zählen gleich viel. Du kannst jederzeit oben unter „Anzeige“ wechseln.</p>
+</Station>
+
+<script>
+  import { station } from '../scripts/station';
+  import { setzen, einstellungen } from '../scripts/einstellungen';
+  document.querySelectorAll<HTMLElement>('[data-kw-spurwahl]').forEach((w) => {
+    const s = station(w.closest('[data-kw-check]') as HTMLElement);
+    const markieren = () => w.querySelectorAll<HTMLButtonElement>('[data-spur]').forEach((b) => b.setAttribute('aria-pressed', String(einstellungen().spur === b.dataset.spur)));
+    w.querySelectorAll<HTMLButtonElement>('[data-spur]').forEach((b) => b.addEventListener('click', () => {
+      setzen({ spur: b.dataset.spur as 'entdecker' | 'konstrukteur' | 'beide' });
+      markieren();
+      const name = { entdecker: 'Entdecker', konstrukteur: 'Konstrukteur', beide: 'beide Spuren' }[b.dataset.spur!];
+      s.bestehen(`Gewählt: ${name}.`);
+    }));
+    markieren();
+  });
+</script>
+
+<style>
+  .wahl { display: grid; gap: 0.7rem; }
+  .karte-knopf { display: flex; flex-direction: column; gap: 0.3rem; text-align: left; font: inherit; color: var(--text); background: var(--flaeche-leicht); border: 2px solid var(--flaeche); border-radius: var(--radius); padding: 0.8rem 1rem; cursor: pointer; }
+  .karte-knopf:hover, .karte-knopf:focus-visible { border-color: var(--akzent); }
+  .karte-knopf[aria-pressed='true'] { border-color: var(--akzent-hell); background: color-mix(in srgb, var(--akzent) 18%, transparent); }
+  .karte-knopf span { color: var(--leise); font-size: 0.95rem; }
+</style>

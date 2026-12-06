@@ -1,0 +1,55 @@
+---
+id: b-1-boss
+abzeichen: Herzdoktor
+checks:
+  - id: messplatz
+  - id: herz
+spick:
+  - t: "Reihenfolge"
+    v: "Werkzeug → Quelle → Weg → Bauteil"
+  - t: "Intakt: 3V3 gegen GND"
+    v: "etwa 3,3 V"
+  - t: "Intakt: an der LED"
+    v: "etwa 1,9 V"
+  - t: "Volle Spannung an einem Bauteil"
+    v: "Dort ist der Kreis offen (oder die LED verpolt)"
+  - t: "0 V an einem Bauteil"
+    v: "Es fließt kein Strom oder es ist überbrückt"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Messplatz from '../components/Messplatz.astro';
+import Logdiagnose from '../components/Logdiagnose.astro';
+
+Buddys Herz bleibt dunkel. Irgendwo steckt ein Fehler. Anfänger stecken jetzt wahllos um und hoffen. Du misst. Dieser Boss hat zwei Runden: Erst ein einfacher LED-Kreis am Messplatz, dann Buddys ganzes Herz mit Taster und Elkos.
+
+## Die Methode
+
+<Karte nr={1} titel="Spannungen verraten den Fehler">
+In einem intakten Kreis teilt sich die Spannung auf: etwa 1,9 V an der LED, der Rest am Widerstand. Ist der Kreis irgendwo **offen**, fließt kein Strom. Dann liegt die **ganze Spannung an der offenen Stelle** und an allen anderen Bauteilen 0 V. Ist ein Bauteil **überbrückt**, liegt an ihm 0 V. Mit diesen zwei Regeln findest du fast jeden Fehler.
+</Karte>
+
+<Merke>Die volle Spannung liegt dort, wo der Kreis offen ist. 0 V an einem Bauteil heißt: kein Strom oder überbrückt.</Merke>
+
+## Runde 1: Der Messplatz
+
+Tippe auf zwei Messpunkte, um zu messen. Dann wähle die Ursache.
+
+<Messplatz id="messplatz" titel="Bosskampf Runde 1: Die LED bleibt dunkel" modus="fehler" quelle="esp32" anzahl={3} />
+
+## Runde 2: Buddys Herz
+
+Jetzt Buddys Herz mit Taster und Elkos. Lies die Beobachtungen und finde die Ursache.
+
+<Logdiagnose id="herz" titel="Bosskampf Runde 2: Das Herz spinnt" anzahl={4} faelle={[
+  { symptom: 'Das Herz leuchtet die ganze Zeit, auch ohne Drücken.', log: 'Spannung am Knoten K gegen GND, Taster nicht gedrückt: 3,3 V\nTaster: neu eingesteckt, um 90° gedreht im Vergleich zu vorher', richtig: 'Der Taster ist verdreht, ein immer verbundenes Beinpaar überbrückt ihn', falsch: ['Der Elko ist zu groß', 'Die LED ist verpolt'], erklaerung: 'Steht am Knoten ohne Drücken schon 3,3 V, wirkt der Taster nicht. Um 90° drehen löst das.' },
+  { symptom: 'Das Herz leuchtet beim Drücken, geht beim Loslassen aber sofort aus.', log: 'Mit Drücken: LED an, Knoten K = 3,3 V\nNach Loslassen: K fällt sofort auf 0 V\nElkos: stecken in Spalte 30, Knoten K ist Spalte 28', richtig: 'Die Elkos stecken nicht am Knoten, sie sind gar nicht angeschlossen', falsch: ['Die Elkos sind zu klein', 'Der Widerstand ist zu groß'], erklaerung: 'Nur Elkos, die wirklich am Knoten hängen, können die LED nach dem Loslassen versorgen.' },
+  { symptom: 'Das Herz bleibt dunkel, ein Elko wird warm.', log: 'Spannung am Knoten K beim Drücken: 3,3 V\nElko 1: Streifen zeigt zum Knoten K\nElko 2: Streifen an GND', richtig: 'Elko 1 ist verpolt', falsch: ['Die LED ist kaputt', 'Der Taster prellt'], erklaerung: 'Der Streifen gehört an GND. Sofort USB ziehen und den Elko umdrehen. Wurde er heiß oder hat sich gewölbt, ersetzen.' },
+  { symptom: 'Das Herz leuchtet beim Drücken nur ganz schwach.', log: 'Spannung an der LED: 1,7 V\nStrom beim Drücken: 0,14 mA\nWiderstand: braun-schwarz-orange', richtig: 'Der Widerstand hat 10 kΩ statt 1 kΩ', falsch: ['Die LED ist verpolt', 'Die Elkos sind leer'], erklaerung: 'Braun-schwarz-orange sind 1, 0 und drei Nullen: 10 000 Ω. Zehnmal zu viel, also ein Zehntel des Stroms.' },
+  { symptom: 'Das Herz bleibt immer dunkel.', log: 'Knoten K beim Drücken: 3,3 V\nAm Widerstand: 0,0 V\nAn der LED: 3,3 V', richtig: 'Die LED ist verpolt oder defekt', falsch: ['Der Taster ist kaputt', 'Der Widerstand fehlt'], erklaerung: 'Die volle Spannung an der LED heißt: Dort ist der Kreis offen. Eine verpolte LED sperrt.' },
+  { symptom: 'Das Herz bleibt immer dunkel.', log: 'Rote Schiene gegen GND: 0,0 V\nBoard-LED: leuchtet\n3V3-Pin direkt gegen GND-Pin: 3,3 V', richtig: 'Die Brücke vom 3V3-Pin zur roten Schiene fehlt oder steckt falsch', falsch: ['Die LED ist verpolt', 'Das ESP32 ist kaputt'], erklaerung: 'Am Pin ist die Spannung da, an der Schiene nicht. Der Fehler liegt dazwischen, wie im Boss 0.' },
+]} />
+
+## Was du mitnimmst
+
+Du hast Fehler gefunden, ohne ein einziges Bauteil auf Verdacht zu tauschen. Diese Methode trägt dich durch den ganzen Kurs. In Part 2 kommen Bauteile dazu, die Buddy Reflexe geben: Dioden, Sensoren und Transistoren.

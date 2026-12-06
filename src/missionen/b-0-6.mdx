@@ -1,0 +1,125 @@
+---
+id: b-0-6
+checks:
+  - id: zeichen
+  - id: linien
+  - id: plan
+spick:
+  - t: "Langer Strich, kurzer Strich"
+    v: "Spannungsquelle: lang = Plus"
+  - t: "Rechteck"
+    v: "Widerstand"
+  - t: "Dreieck mit Balken und Pfeilen"
+    v: "LED, Strom fließt in Pfeilrichtung des Dreiecks"
+  - t: "Zwei Platten"
+    v: "Kondensator (mit + = Elko)"
+  - t: "Dicker Punkt"
+    v: "Leitungen verbunden"
+  - t: "Kreuzung ohne Punkt"
+    v: "Nicht verbunden"
+  - t: "GND"
+    v: "Masse, der gemeinsame Minuspol"
+---
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Ein Foto von einem Steckbrett zeigt, **wo** etwas steckt. Ein **Schaltplan** zeigt, **was womit verbunden** ist. Das ist viel übersichtlicher, und jede Anleitung, jedes Datenblatt und jede Mission ab hier benutzt Schaltpläne. Dafür brauchst du nur ein paar Zeichen.
+
+## Vorhersage
+
+Ein Schaltplan sieht ganz anders aus als der echte Aufbau. Glaubst du, man muss die Bauteile auf dem Steckbrett genauso anordnen wie im Plan?
+
+## Sechs Zeichen
+
+<figure>
+<svg viewBox="0 0 660 190" role="img" aria-label="Sechs Schaltzeichen, beschriftet A bis F" style="width:100%;max-width:40rem;height:auto">
+  <g fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M20 80H45M55 80H80" /><path d="M45 55V105" /><path d="M55 68V92" stroke-width="5" />
+    <path d="M120 80H140M190 80H210" /><rect x="140" y="68" width="50" height="24" />
+    <path d="M240 80H262M298 80H320" /><path d="M262 62V98L298 80Z" /><path d="M298 62V98" /><path d="M276 54l10-12M286 60l10-12" /><path d="M282 42h4v4M292 48h4v4" />
+    <path d="M350 80H372M418 80H440" /><circle cx="372" cy="80" r="3" fill="currentColor" /><circle cx="418" cy="80" r="3" fill="currentColor" /><path d="M376 66H414" /><path d="M395 66V50M385 50H405" />
+    <path d="M470 80H492M508 80H530" /><path d="M492 58V102M508 58V102" />
+    <path d="M590 50V80M570 80H610M577 90H603M584 100H596" />
+  </g>
+  <g fill="currentColor" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="50" y="150">A</text><text x="165" y="150">B</text><text x="280" y="150">C</text><text x="395" y="150">D</text><text x="500" y="150">E</text><text x="590" y="150">F</text>
+  </g>
+  <g fill="currentColor" font-size="14" text-anchor="middle"><text x="32" y="50">+</text></g>
+</svg>
+<figcaption class="leise klein">Sechs Schaltzeichen. Welches ist welches? Die Karten unten verraten es.</figcaption>
+</figure>
+
+<Karte nr={1} titel="Quelle, Widerstand, LED">
+**A** ist eine **Spannungsquelle**, zum Beispiel eine Batterie. Der lange Strich ist Plus, der kurze, dicke Strich Minus. **B**, das Rechteck, ist ein **Widerstand**. **C** ist eine **LED**: Das Dreieck zeigt wie ein Pfeil in die Richtung, in der Strom fließen darf, der Balken ist die Kathode (Minus, kurzes Bein). Die zwei kleinen Pfeile stehen für das ausgesendete Licht.
+</Karte>
+
+<Karte nr={2} titel="Taster, Kondensator, Masse">
+**D** ist ein **Taster**: Ein Kontakt, der beim Drücken die Lücke schließt. **E**, zwei Platten mit Abstand, ist ein **Kondensator**. Steht ein Plus an einer Platte, ist es ein Elko. **F** ist **Masse** oder **GND** (englisch „ground“): der gemeinsame Minuspol, auf den sich alle Spannungen beziehen. Alle Punkte mit diesem Zeichen sind miteinander verbunden, auch wenn keine Linie dazwischen gezeichnet ist.
+</Karte>
+
+<Merke>Lang-kurz = Quelle, Rechteck = Widerstand, Dreieck mit Balken = LED, Platten = Kondensator, Rechen = Masse (GND).</Merke>
+
+<Quiz id="zeichen" titel="Kurzcheck: Zeichen erkennen" fragen={[
+  { frage: 'Welcher Buchstabe ist der Widerstand?', richtig: 'B', falsch: ['A', 'E'], erklaerung: 'Das Rechteck ist der Widerstand.' },
+  { frage: 'Welcher Buchstabe ist die LED?', richtig: 'C', falsch: ['D', 'A'], erklaerung: 'Dreieck mit Balken und zwei Lichtpfeilen.' },
+  { frage: 'Welcher Buchstabe ist Masse (GND)?', richtig: 'F', falsch: ['E', 'B'], erklaerung: 'Die Striche, die nach unten kürzer werden, sind das Massezeichen.' },
+  { frage: 'Bei Zeichen A: Wo ist Plus?', richtig: 'Am langen, dünnen Strich', falsch: ['Am kurzen, dicken Strich', 'Das ist nicht festgelegt'], erklaerung: 'Lang = Plus, kurz = Minus.' },
+]} />
+
+## Linien und Punkte
+
+<Karte nr={3} titel="Eine Linie ist ein Draht">
+Jede Linie im Plan ist eine Verbindung ohne Widerstand, egal wie lang oder um wie viele Ecken sie läuft. Treffen sich Linien mit einem **dicken Punkt**, sind sie verbunden. Das nennt man einen **Knoten**. **Kreuzen** sich zwei Linien **ohne Punkt**, laufen sie nur übereinander hinweg und sind nicht verbunden.
+</Karte>
+
+<Merke>Punkt = verbunden. Kreuzung ohne Punkt = nicht verbunden.</Merke>
+
+<Quiz id="linien" titel="Kurzcheck: Linien" fragen={[
+  { frage: 'Zwei Linien kreuzen sich ohne dicken Punkt. Sind sie verbunden?', richtig: 'Nein', falsch: ['Ja', 'Nur wenn sie dieselbe Farbe haben'], erklaerung: 'Verbunden sind Linien nur mit Punkt.' },
+  { frage: 'Im Plan ist eine Linie sehr lang und hat drei Ecken. Muss dein Draht auch so lang sein?', richtig: 'Nein, die Linie sagt nur „verbunden“', falsch: ['Ja, genau so lang', 'Ja, und mit drei Knicken'], erklaerung: 'Ein Schaltplan zeigt Verbindungen, keine Längen oder Lagen.' },
+]} />
+
+## Messung: Plan und Aufbau zuordnen
+
+Hier ist der Plan für Buddys erstes Licht aus Experiment 1.1:
+
+<figure>
+<svg viewBox="0 0 520 230" role="img" aria-label="Schaltplan: 3V3-Pin, Widerstand 220 Ohm, LED, GND" style="width:100%;max-width:34rem;height:auto">
+  <g fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M80 40H190M250 40H380V90M380 140V190" />
+    <rect x="190" y="28" width="60" height="24" />
+    <path d="M362 90H398L380 126Z" /><path d="M362 126H398" /><path d="M402 100l14-8M406 114l14-8" />
+    <path d="M360 190H400M367 200H393M374 210H386" />
+    <circle cx="80" cy="40" r="5" fill="currentColor" />
+  </g>
+  <g fill="currentColor" font-size="16">
+    <text x="20" y="46">3V3</text>
+    <text x="220" y="78" text-anchor="middle">R1 220 Ω</text>
+    <text x="345" y="114" text-anchor="end">LED1</text>
+    <text x="415" y="196">GND</text>
+  </g>
+</svg>
+<figcaption class="leise klein">Strom fließt vom 3V3-Pin durch R1 und LED1 nach GND.</figcaption>
+</figure>
+
+<Spur fuer="entdecker">
+Fahr den Weg mit dem Finger nach: Wo startet der Strom, durch welche Teile läuft er, und wo kommt er an?
+</Spur>
+
+<Quiz id="plan" titel="Prüfung: Den Plan lesen" fragen={[
+  { frage: 'In welcher Reihenfolge fließt der Strom?', richtig: '3V3 → Widerstand → LED → GND', falsch: ['GND → LED → Widerstand → 3V3', '3V3 → LED → GND, der Widerstand hängt daneben'], erklaerung: 'Wir zeichnen den Strom von Plus nach Minus. Hier ist 3V3 Plus und GND Minus.' },
+  { frage: 'Wie muss die LED stecken?', richtig: 'Langes Bein (Anode) zum Widerstand, kurzes Bein zu GND', falsch: ['Kurzes Bein zum Widerstand', 'Egal'], erklaerung: 'Das Dreieck zeigt nach unten zu GND. Die Spitze mit dem Balken ist die Kathode, das kurze Bein.' },
+  { frage: 'Du baust den Widerstand auf dem Steckbrett rechts statt links von der LED ein, also LED zuerst, dann Widerstand, dann GND. Funktioniert das?', richtig: 'Ja, in einer Reihe ist die Reihenfolge egal, Hauptsache die LED zeigt richtig herum', falsch: ['Nein, der Widerstand muss immer zuerst kommen', 'Nur mit einem größeren Widerstand'], erklaerung: 'Durch alle Teile einer Reihe fließt derselbe Strom. Das prüfst du in Experiment 1.3 selbst nach.' },
+  { frage: 'Was bedeuten „R1“ und „LED1“?', richtig: 'Namen für die Bauteile, damit man im Text auf sie zeigen kann', falsch: ['Die Anzahl der Bauteile', 'Die Farbe des Bauteils'], erklaerung: 'R steht für Widerstand, die Zahl nummeriert. So kann eine Anleitung sagen: „Miss die Spannung an R1“.' },
+]} />
+
+## Erklärung
+
+Nein, die Anordnung auf dem Steckbrett muss nicht wie im Plan aussehen. Ein Schaltplan sagt nur, **welche Anschlüsse verbunden sind**. Ob ein Widerstand dabei links oder rechts, waagerecht oder senkrecht steckt, ist egal. Das macht Pläne so nützlich: Man sieht auf einen Blick, wie die Schaltung funktioniert, ohne sich durch Kabelsalat zu kämpfen.
+
+<Hinweis titel="Andere Länder, andere Zeichen">
+In amerikanischen Plänen ist der Widerstand eine Zickzacklinie statt eines Rechtecks. Beide bedeuten dasselbe. Wenn du im Internet einen Plan findest, wirst du beide Varianten sehen.
+</Hinweis>

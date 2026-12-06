@@ -2,21 +2,25 @@
 import Basis from '../layouts/Basis.astro';
 import Klingel from '../components/Klingel.astro';
 import Roboter from '../components/Roboter.astro';
-import { KAMPAGNEN, GEPLANT } from '../data/kampagne';
+import Buddy from '../components/Buddy.astro';
+import { KAMPAGNEN, ERWEITERUNGEN } from '../data/kampagne';
 import { SEITE, url } from '../config';
+const haupt = KAMPAGNEN.find((k) => !k.alt)!;
+const alte = KAMPAGNEN.filter((k) => k.alt);
 ---
 <Basis>
   <section class="huelle held">
     <div class="held-text">
-      <h1>Von der blinkenden LED zum lernenden Roboterarm.</h1>
+      <h1>Von null Wissen zu deinem eigenen KI-Roboter.</h1>
       <p class="einstieg">{SEITE.mission}</p>
       <p class="einstieg leise-text">
-        Jede Kampagne baut ein echtes Gerät. Mission für Mission lernst du genau die Elektronik, die du für das nächste
-        Teil brauchst. Kostenlos, ohne Anmeldung, auch ohne Hardware im Simulator.
+        Du baust Buddy, einen kleinen Roboter für den Schreibtisch. Jeder Part gibt ihm ein neues Teil, und du lernst
+        genau die Elektronik, die du dafür brauchst. Für Kinder mit Begleitung und für Erwachsene. Kostenlos, ohne
+        Anmeldung, auch ohne Hardware im Simulator.
       </p>
       <div class="weiter">
-        <a class="knopf" href={url('mission/m-0-1')} data-kw-weiter>Erste Mission starten</a>
-        <span class="leise" data-kw-weiter-info>Am besten mit Kampagne 1.</span>
+        <a class="knopf" href={url('mission/b-0-start')} data-kw-weiter>Erste Mission starten</a>
+        <span class="leise" data-kw-weiter-info>Du brauchst kein Vorwissen.</span>
       </div>
       <div class="rangleiste" aria-label="Dein Rang">
         <div class="rang-zeile"><b data-kw-level>Lehrling</b><span class="leise" data-kw-naechster></span></div>
@@ -26,40 +30,55 @@ import { SEITE, url } from '../config';
   </section>
 
   <section class="huelle kampagnen" aria-labelledby="k-titel">
-    <h2 id="k-titel">Die Kampagnen</h2>
-    <p class="leise">Jedes Teil im Plan füllt sich, wenn du den passenden Akt abschließt.</p>
-    <div class="raster">
-      {KAMPAGNEN.map((k) => (
-        <a class="kk" href={url(`kampagne/${k.id}`)} data-kk={k.id}>
-          <div class="kk-bild">{k.id === 'klingel' ? <Klingel legende={false} /> : <Roboter legende={false} />}</div>
-          <div class="kk-text">
-            <p class="kk-nr">Kampagne {k.nr}</p>
-            <h3>{k.titel}</h3>
-            <p class="kk-kurz">{k.kurz}</p>
-            <p class="leise klein" data-kk-stand></p>
-            <div class="balken klein-balken"><span data-kk-balken></span></div>
-            <span class="knopf zweit klein kk-knopf" data-kk-knopf>Kampagne ansehen</span>
-          </div>
-        </a>
-      ))}
-    </div>
+    <h2 id="k-titel">Die Hauptkampagne</h2>
+    <p class="leise">Jedes Teil von Buddy füllt sich, wenn du den passenden Part abschließt.</p>
+    <a class="kk gross" href={url(`kampagne/${haupt.id}`)} data-kk={haupt.id}>
+      <div class="kk-bild"><Buddy legende={false} /></div>
+      <div class="kk-text">
+        <p class="kk-nr">Hauptkampagne</p>
+        <h3>{haupt.titel}</h3>
+        <p class="kk-kurz">{haupt.kurz}</p>
+        <p class="leise klein" data-kk-stand></p>
+        <div class="balken klein-balken"><span data-kk-balken></span></div>
+        <span class="knopf zweit klein kk-knopf" data-kk-knopf>Kampagne ansehen</span>
+      </div>
+    </a>
 
-    <h3 class="geplant-titel">Danach geplant</h3>
+    <h3 class="geplant-titel">Nach dem Finale: Erweiterungen für Buddy</h3>
     <ul class="geplant">
-      {GEPLANT.map((g) => (
+      {ERWEITERUNGEN.map((g) => (
         <li>
-          <span class="kk-nr">Kampagne {g.nr}</span>
+          <span class="kk-nr">{g.nr}</span>
           <strong>{g.titel}</strong>
           <span class="leise klein">{g.kurz}</span>
         </li>
       ))}
     </ul>
+
+    <h2 class="alt-titel">Alte Kurse</h2>
+    <p class="leise">Die ersten beiden Kurse bleiben spielbar. Viele Inhalte daraus stecken jetzt in Road to Buddy und seinen Erweiterungen.</p>
+    <div class="raster">
+      {alte.map((k) => (
+        <a class="kk" href={url(`kampagne/${k.id}`)} data-kk={k.id}>
+          <div class="kk-bild">{k.id === 'klingel' ? <Klingel legende={false} /> : <Roboter legende={false} />}</div>
+          <div class="kk-text">
+            <p class="kk-nr">Alter Kurs</p>
+            <h3>{k.titel}</h3>
+            <p class="kk-kurz">{k.kurz}</p>
+            <p class="leise klein" data-kk-stand></p>
+            <div class="balken klein-balken"><span data-kk-balken></span></div>
+            <span class="knopf zweit klein kk-knopf" data-kk-knopf>Kurs ansehen</span>
+          </div>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section class="huelle willkommen">
     <div class="text">
       <h2>Willkommen bei {SEITE.name}</h2>
-      <p>Die erste Kampagne, die smarte Türklingel, bringt dir die Grundlagen der Elektronik bei, vom ersten Stromkreis bis zum vernetzten Gerät. Die zweite baut darauf auf: ein Fahrroboter, der sich bewegt, seine Umgebung misst und darauf reagiert. Jede weitere Kampagne führt ein Stück näher an Maschinen, die selbst lernen.</p>
+      <p>Road to Buddy beginnt bei null: Was ist Spannung, wie leuchtet eine LED? Danach lernt Buddy Schritt für Schritt denken, sehen, fühlen und sich bewegen. Er läuft am Akku, spricht mit deinem Handy und erkennt am Ende Gesten mit einer kleinen KI, die ohne Internet auf ihm selbst läuft.</p>
+      <p>Es gibt zwei Spuren: Als <strong>Entdecker</strong> bekommst du fertigen Code und schätzt statt zu rechnen. Als <strong>Konstrukteur</strong> rechnest und programmierst du selbst. Beide bauen denselben Buddy.</p>
       <p>Willkommen und viel Spaß beim Lernen.</p>
     </div>
   </section>
@@ -80,22 +99,22 @@ import { SEITE, url } from '../config';
     (document.querySelector('[data-kw-balken]') as HTMLElement).style.width = `${Math.round(anteil * 100)}%`;
     const weiter = document.querySelector<HTMLAnchorElement>('[data-kw-weiter]')!;
     if (Object.keys(z.missionen).length > 0) {
-      const k1 = missionenVon(KAMPAGNEN[0]);
-      const k1fertig = k1.every((x) => z.missionen[x.id]);
-      // Weiter in der Kampagne, in der zuletzt etwas geschafft wurde. Ist sie fertig, in der anderen.
+      // Weiter in dem Kurs, in dem zuletzt etwas geschafft wurde. Ist er fertig, in der Hauptkampagne, dann in den alten Kursen.
       const zuletzt = Object.entries(z.missionen).sort((a, b) => (b[1].am ?? '').localeCompare(a[1].am ?? ''))[0]?.[0] ?? '';
+      const kursVon = (id: string) => KAMPAGNEN.find((k) => missionenVon(k).some((m) => m.id === id))?.id;
       const offen = (kid: string) => { const m = aktuelleMission(kid); return m.bereit && !z.missionen[m.id] ? m : undefined; };
-      const reihe = zuletzt.startsWith('r-') ? ['roboter', 'klingel'] : ['klingel', 'roboter'];
+      const reihe = [kursVon(zuletzt), ...KAMPAGNEN.map((k) => k.id)].filter(Boolean) as string[];
       const kid = reihe.find((k) => offen(k));
       const m = kid ? offen(kid)! : undefined;
-      const knr = KAMPAGNEN.find((k) => k.id === kid)?.nr;
-      weiter.textContent = m ? `Weiter mit ${knr === 1 ? '' : `Kampagne ${knr}, `}${m.nr}: ${m.titel}` : 'Fortschritt ansehen';
+      const k = KAMPAGNEN.find((x) => x.id === kid);
+      weiter.textContent = m ? `Weiter mit ${k?.alt ? `${k.titel}, ` : ''}${m.nr}: ${m.titel}` : 'Fortschritt ansehen';
       weiter.href = m ? url(`mission/${m.id}`) : url('fortschritt');
-      document.querySelector('[data-kw-weiter-info]')!.textContent = k1fertig
-        ? `Kampagne 1 geschafft. Deine Klingel hängt.`
+      const buddyFertig = missionenVon(KAMPAGNEN[0]).every((x) => z.missionen[x.id]);
+      document.querySelector('[data-kw-weiter-info]')!.textContent = buddyFertig
+        ? 'Road to Buddy geschafft. Buddy ist fertig.'
         : `${Object.keys(z.missionen).length} Missionen geschafft.`;
     }
-    // Kampagnenkarten: Stand und Balken
+    // Kurskarten: Stand und Balken
     KAMPAGNEN.forEach((k) => {
       const el = document.querySelector<HTMLElement>(`[data-kk="${k.id}"]`);
       if (!el) return;
@@ -104,7 +123,7 @@ import { SEITE, url } from '../config';
       el.querySelector('[data-kk-stand]')!.textContent = n === 0 ? `${l.length} Missionen spielbar` : `${n} von ${l.length} Missionen geschafft`;
       (el.querySelector('[data-kk-balken]') as HTMLElement).style.width = `${Math.round((n / Math.max(1, l.length)) * 100)}%`;
       const m = aktuelleMission(k.id);
-      el.querySelector('[data-kk-knopf]')!.textContent = n === 0 ? 'Kampagne ansehen' : m.bereit && !z.missionen[m.id] ? `Weiter mit ${m.nr}` : 'Kampagne ansehen';
+      el.querySelector('[data-kk-knopf]')!.textContent = n === 0 ? (k.alt ? 'Kurs ansehen' : 'Kampagne ansehen') : m.bereit && !z.missionen[m.id] ? `Weiter mit ${m.nr}` : (k.alt ? 'Kurs ansehen' : 'Kampagne ansehen');
     });
   }
   zeigen();
@@ -133,6 +152,9 @@ import { SEITE, url } from '../config';
   .kk-kurz { margin: 0 0 0.6rem; }
   .kk-knopf { pointer-events: none; }
   .geplant-titel { margin-top: 2.2rem; }
+  .alt-titel { margin-top: 3rem; }
+  .kk.gross { margin-top: 1.2rem; max-width: 52rem; }
+  .kk.gross .kk-bild :global(svg) { max-width: 18rem; }
   .geplant { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.9rem; }
   .geplant li { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 1rem; border-radius: var(--radius); border: 2px dashed var(--flaeche); }
   .willkommen { padding-top: 1.5rem; }

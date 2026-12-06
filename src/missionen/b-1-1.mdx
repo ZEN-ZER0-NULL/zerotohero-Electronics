@@ -1,0 +1,144 @@
+---
+id: b-1-1
+abzeichen: Es werde Licht
+checks:
+  - id: k1
+  - id: k2
+  - id: k3
+  - id: k4
+  - id: sim
+  - id: led-spannung
+    hardware: true
+  - id: leuchtet
+    hardware: true
+spick:
+  - t: "Spannung U"
+    v: "Volt (V), der „Druck“"
+  - t: "Strom I"
+    v: "Ampere (A), 1 mA = 0,001 A"
+  - t: "Geschlossener Kreis"
+    v: "Nur dann fließt Strom"
+  - t: "LED"
+    v: "Langes Bein = Anode (+)"
+  - t: "Vorwiderstand"
+    v: "220 Ω = rot-rot-braun"
+  - t: "Schaltplan"
+    v: "3V3 → 220 Ω → LED lang → LED kurz → GND"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import KreisSim from '../components/KreisSim.astro';
+import Quiz from '../components/Quiz.astro';
+import Zahl from '../components/Zahl.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Spur from '../components/Spur.astro';
+
+Buddys Herz soll leuchten. Dafür braucht es einen Weg, durch den Strom fließen kann: einen **Stromkreis**. Heute baust du den einfachsten Stromkreis, den es gibt, und bringst eine rote LED zum Leuchten. Das ist das Fundament für alles, was noch kommt.
+
+**Du brauchst:** deinen Bauplatz aus Baustein 0 (ESP32 auf dem Steckbrett, 3V3 an der roten, GND an der blauen Schiene), eine rote LED, einen Widerstand mit 220 Ω (rot-rot-braun), eine Steckbrücke und dein Multimeter.
+
+## Vorhersage
+
+Was passiert, wenn du die LED falsch herum einsteckst? Leuchtet sie schwächer, gar nicht, oder geht sie kaputt?
+
+<Spur fuer="konstrukteur">
+Und noch eine: Wie viel von den 3,3 V liegen wohl direkt an der LED, wenn sie leuchtet? Alle 3,3 V, ungefähr die Hälfte oder fast nichts? Schreib deine Schätzung auf.
+</Spur>
+
+## Theorie
+
+<Karte nr={1} titel="Der geschlossene Kreis">
+Strom fließt nur, wenn der Weg vom Pluspol (3V3) durch alle Bauteile zurück zum Minuspol (GND) lückenlos ist. Eine einzige Lücke, und alles steht still. Genau das macht später Buddys Brust-Taster: Er schließt die Lücke.
+</Karte>
+
+<Merke>Strom fließt nur im geschlossenen Kreis. Eine Lücke reicht, und alles steht still.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Geschlossener Kreis" fragen={[
+  { frage: 'Ein Kabel ist lose. Warum leuchtet die LED nicht?', richtig: 'Der Kreis ist offen, es fließt kein Strom.', falsch: ['Das ESP32 ist kaputt.', 'Die Spannung ist zu hoch.'], erklaerung: 'Strom braucht einen lückenlosen Weg.' },
+]} />
+
+<Karte nr={2} titel="Spannung">
+Spannung ist der „Druck“, der den Strom antreibt. Sie wird in **Volt (V)** gemessen, und zwar immer **zwischen zwei Punkten**. Zwischen dem 3V3-Pin und GND deines ESP32 liegen 3,3 V. Das hast du in Baustein 0 gemessen. Im Simulator unten kannst du die Spannung mit dem Regler verändern.
+</Karte>
+
+<Merke>Spannung (Volt) misst man immer zwischen zwei Punkten.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Spannung" fragen={[
+  { frage: 'Wo misst man eine Spannung?', richtig: 'Zwischen zwei Punkten', falsch: ['An einem einzelnen Punkt', 'Im Inneren eines Kabels'], erklaerung: 'Spannung ist immer ein Unterschied zwischen zwei Punkten.' },
+]} />
+
+<Karte nr={3} titel="Strom">
+Strom ist die Menge an Ladung, die pro Sekunde durch den Kreis fließt. Er wird in **Ampere (A)** gemessen. Eine LED braucht nur wenige **Milliampere (mA)**, also Tausendstel Ampere. Wichtig: Der Strom wird nicht verbraucht. Was in die LED hineinfließt, fließt auch wieder heraus. Verbraucht wird Energie.
+</Karte>
+
+<Merke>Strom (Ampere) wird nicht verbraucht. Überall im Kreis fließt gleich viel.</Merke>
+
+<Quiz id="k3" titel="Kurzcheck: Strom" fragen={[
+  { frage: 'Fließt hinter der LED weniger Strom als davor?', richtig: 'Nein, überall im Kreis fließt gleich viel.', falsch: ['Ja, die LED verbraucht Strom.', 'Ja, ungefähr die Hälfte.'], erklaerung: 'Strom wird nicht verbraucht, nur Energie wird umgewandelt.' },
+]} />
+
+<Karte nr={4} titel="Die LED hat eine Richtung">
+Eine LED lässt Strom nur in eine Richtung durch. Das **lange Bein ist die Anode (+)**, das kurze Bein an der abgeflachten Kante ist die **Kathode (−)**. Ohne Widerstand fließt zu viel Strom, und die LED geht kaputt. Wie man den Widerstand berechnet, lernst du in Experiment 1.2. Heute ist er vorgegeben: 220 Ω.
+</Karte>
+
+<Merke>Langes Bein an Plus. Und nie ohne Vorwiderstand.</Merke>
+
+<Quiz id="k4" titel="Kurzcheck: LED" fragen={[
+  { frage: 'Welches Bein der LED ist die Anode (+)?', richtig: 'Das lange Bein', falsch: ['Das kurze Bein', 'Egal, beide sind gleich'], erklaerung: 'Lang = Anode = Plus.' },
+  { frage: 'Die LED ist falsch herum eingebaut. Was passiert?', richtig: 'Sie bleibt dunkel.', falsch: ['Sie leuchtet schwächer.', 'Sie leuchtet in einer anderen Farbe.'], erklaerung: 'Die LED lässt Strom nur in eine Richtung durch.' },
+]} />
+
+<Hinweis titel="Wo die Wasser-Analogie aufhört">
+Man vergleicht Spannung gern mit Wasserdruck und Strom mit der Wassermenge. Das hilft, hat aber Grenzen: Aus einem offenen Rohr läuft Wasser heraus, aus einem offenen Kabel kein Strom.
+</Hinweis>
+
+<KreisSim id="sim" umax={3.3} quelle="ESP32 (3V3-Pin)" />
+
+## Aufbau
+
+Der Schaltplan kennst du schon aus Experiment 0.6: **3V3 → Widerstand 220 Ω → LED (langes Bein) → LED (kurzes Bein) → GND.**
+
+<Checkliste id="aufbau" punkte={[
+  'USB-Kabel <strong>ziehen</strong> (Regel 3: erst aufbauen, dann Strom an).',
+  'Den Widerstand mit einem Bein in die rote Schiene (3,3 V) stecken, mit dem anderen in eine freie Spalte, zum Beispiel a20.',
+  'Das <strong>lange Bein</strong> der LED in dieselbe Spalte wie das Ende des Widerstands (b20), das kurze Bein in eine neue Spalte (b23).',
+  'Eine Steckbrücke von der Spalte des kurzen LED-Beins (c23) in die blaue Schiene (GND).',
+  'Alles mit dem Schaltplan vergleichen, dann das USB-Kabel einstecken. Die LED leuchtet.',
+  'Multimeter auf <strong>V⎓</strong> und die Spannung <strong>direkt an den beiden Beinen der LED</strong> messen: Rot an das lange Bein, Schwarz an das kurze.',
+]} />
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Lernt ihr zu zweit, sagt eine Person vorher, welche Zahl das Multimeter zeigen wird, die andere misst. Wer lag näher dran?
+</Spur>
+
+<Zahl id="led-spannung" titel="Messwert: Spannung an der LED" frage="Welche Spannung hast du direkt an der LED gemessen?" einheit="V" min={1.6} max={2.4} vorlaeufig hilfe={[
+  { ueber: 2.8, text: 'Fast die vollen 3,3 V an der LED heißen: Es fließt kein Strom. Ist die LED verpolt oder defekt? Dreh sie um.' },
+  { unter: 0.3, text: 'Fast 0 V: Entweder ist der Kreis offen (ein Bein in der falschen Spalte) oder du misst an zwei Punkten derselben Spalte.' },
+  { ueber: 2.4, text: 'Etwas viel für eine rote LED. Ist es vielleicht eine andere Farbe? Grüne, blaue und weiße LEDs brauchen mehr Spannung, weiße und blaue leuchten an 3,3 V nur schwach.' },
+  { unter: 1.6, text: 'Etwas wenig. Misst du wirklich direkt an den LED-Beinen?' },
+]} />
+
+<Bestaetigung id="leuchtet" titel="Deine LED leuchtet" text="Meine LED leuchtet auf dem Steckbrett, und ich habe sie einmal kurz verpolt (USB vorher gezogen): Dann blieb sie dunkel." />
+
+## Erklärung
+
+Falsch herum bleibt die LED einfach **dunkel**. Sie geht dabei nicht kaputt, solange die Spannung so klein ist wie hier. Und an der leuchtenden LED liegen nur **etwa 2 V**, nicht die vollen 3,3 V. Der Rest fällt am Widerstand ab. Warum das so ist und wie man damit rechnet, kommt in Experiment 1.2.
+
+## Typische Fehler
+
+| Symptom | Messung | Wahrscheinliche Ursache | Lösung |
+| --- | --- | --- | --- |
+| LED dunkel | An der LED fast die vollen 3,3 V | LED verpolt oder defekt | LED umdrehen, sonst tauschen |
+| LED dunkel | An der LED 0 V | Kreis offen: Bein in falscher Spalte oder auf der anderen Seite der Mittelrinne | Spalten mit der Anleitung vergleichen |
+| LED dunkel | An der roten Schiene 0 V | Bauplatz ohne Strom: USB-Kabel, Brücke zu 3V3, unterbrochene Schiene | Wie im Boss 0: Quelle, dann Weg prüfen |
+| LED sehr schwach | Spannung an der LED normal | Falscher Widerstand (z. B. 220 kΩ statt 220 Ω) | Farbcode prüfen: rot-rot-braun |
+
+<details>
+<summary><strong>Vertiefung: Warum fließt der Strom „von Plus nach Minus“?</strong></summary>
+
+Wir zeichnen den Strom von Plus nach Minus, hier also vom 3V3-Pin zu GND. Die Elektronen bewegen sich tatsächlich andersherum. Das ist eine historische Festlegung aus der Zeit, bevor man Elektronen kannte, und für alle Rechnungen egal.
+
+Und warum liegen gerade etwa 2 V an der LED? Eine LED braucht eine bestimmte Spannung, bevor sie leitet: die **Durchlassspannung**. Der Rest der 3,3 V fällt am Widerstand ab. Genau das rechnest du in Experiment 1.2 aus.
+</details>

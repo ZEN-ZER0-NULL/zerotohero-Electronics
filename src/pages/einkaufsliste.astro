@@ -2,11 +2,24 @@
 import Basis from '../layouts/Basis.astro';
 import TeileListe from '../components/TeileListe.astro';
 ---
-<Basis titel="Einkaufsliste" beschreibung="Alle Bauteile für die Türklingel und den Fahrroboter, sortiert nach Akt">
+<Basis titel="Einkaufsliste" beschreibung="Alle Bauteile für Road to Buddy und die alten Kurse, sortiert nach Part und Akt">
   <section class="huelle text seite">
     <h1>Einkaufsliste</h1>
-    <p class="leise">Springe zu: <a href="#k1">Kampagne 1: Türklingel</a> · <a href="#k2">Kampagne 2: Fahrroboter</a></p>
-    <h2 id="k1">Kampagne 1: Die smarte Türklingel</h2>
+    <p class="leise">Springe zu: <a href="#buddy">Road to Buddy</a> · <a href="#k1">Alter Kurs: Türklingel</a> · <a href="#k2">Alter Kurs: Fahrroboter</a></p>
+    <label class="suche">
+      <span>Teil suchen (in allen Kursen)</span>
+      <input type="text" id="teilsuche" placeholder="z. B. Taster, 10 kΩ, Multimeter" autocomplete="off" />
+    </label>
+    <p class="leise klein" id="teilsuche-leer" hidden>Kein Teil gefunden.</p>
+    <h2 id="buddy">Road to Buddy</h2>
+    <p>
+      Du musst nicht alles auf einmal kaufen. Die Teile sind nach Parts sortiert. Für Part 0 und 1 brauchst du nur
+      Werkzeug, ein ESP32 und ein paar Grundbauteile, die in fast jedem Einsteiger-Sortiment stecken. Bei jedem Teil
+      stehen Suchbegriffe, mit denen du es in jedem Elektronikshop findest. Die Liste für die weiteren Parts kommt,
+      sobald sie geschrieben sind.
+    </p>
+    <TeileListe kampagne="buddy" akte={[0, 1]} />
+    <h2 id="k1">Alter Kurs: Die smarte Türklingel</h2>
     <p>
       Du musst nicht alles auf einmal kaufen. Die Teile sind nach Akten sortiert: Für Akt 0 und 1 reicht ein kleines
       Einsteigerset, der Mikrocontroller kommt erst in Akt 2 dazu. Bei jedem Teil stehen die Menge, die Mission, in der du es
@@ -22,15 +35,10 @@ import TeileListe from '../components/TeileListe.astro';
     <p class="leise klein">
       Stand der Links: November 2026. Verfügbarkeit und Preise ändern sich, bitte vor dem Kauf im Shop prüfen.
     </p>
-    <label class="suche">
-      <span>Teil suchen (in beiden Kampagnen)</span>
-      <input type="text" id="teilsuche" placeholder="z. B. TP4056, Taster, 10 kΩ" autocomplete="off" />
-    </label>
-    <p class="leise klein" id="teilsuche-leer" hidden>Kein Teil gefunden.</p>
     <TeileListe akte={[0, 1, 2, 4, 5, 6, 7, 8]} />
     <p class="leise">Akt 3 braucht keine neuen Teile: Dort kommen WLAN und Software, das ESP32 hast du schon. In Akt 6 nutzt du nur Teile, die du schon hast.</p>
 
-    <h2 id="k2">Kampagne 2: Der Fahrroboter</h2>
+    <h2 id="k2">Alter Kurs: Der Fahrroboter</h2>
     <p>
       Der Roboter nutzt viel aus Kampagne 1: ESP32-DevKit, Messwerkzeug und später die Akku-Versorgung. Neu sind vor allem
       das Fahrgestell mit den Motoren und der Motortreiber. In Akt 3 kommen die Sensoren dazu: zwei Liniensensoren und ein Ultraschallsensor für 3,3 V.

@@ -1,0 +1,109 @@
+---
+id: b-0-bau
+abzeichen: Bauplatz bereit
+checks:
+  - id: pins
+  - id: aufbau
+    hardware: true
+  - id: u33
+    hardware: true
+  - id: u5
+    hardware: true
+spick:
+  - t: "3V3"
+    v: "3,3 V vom Board, Buddys Stromquelle in Part 1"
+  - t: "GND"
+    v: "Masse, Minus. Mehrere Pins, alle verbunden"
+  - t: "5V oder VIN"
+    v: "Etwa 5 V direkt vom USB, erst ab Part 2"
+  - t: "Rote Schiene"
+    v: "3,3 V"
+  - t: "Blaue Schiene"
+    v: "GND"
+  - t: "Nie"
+    v: "3V3 direkt mit GND verbinden"
+---
+import Checkliste from '../components/Checkliste.astro';
+import Quiz from '../components/Quiz.astro';
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Zahl from '../components/Zahl.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+
+Zeit für den ersten Baustein. Buddy bekommt seinen **Bauplatz**: Das ESP32 kommt auf das Steckbrett, und von ihm führen zwei Schienen weg, eine mit 3,3 Volt und eine mit Masse. An diesen Schienen hängt in Part 1 Buddys Herz. Neues lernst du hier nicht, du setzt nur zusammen, was du schon kannst: Steckbrett, Multimeter, Schaltplan und die Sicherheitsregeln.
+
+**Du brauchst:** ESP32-DevKit, USB-Datenkabel, zwei Steckbretter (oder ein Erweiterungsboard), zwei Steckbrücken (rot und schwarz), Multimeter, einen Computer oder ein USB-Netzteil mit 5 V.
+
+## Das Board lesen
+
+<Karte nr={1} titel="Die Beschriftung">
+Das ESP32-DevKit hat auf jeder Seite eine Reihe Pins, beim 38-Pin-Board 19 pro Seite. Neben jedem Pin steht ein Kürzel. Bei vielen Boards steht es **nur auf der Unterseite**. Schau deshalb nach, **bevor** du das Board ins Steckbrett drückst, und mach am besten ein Foto davon. Für Part 0 bis 2 brauchst du nur drei Kürzel: **3V3**, **GND** und **5V** (manchmal **VIN** genannt).
+</Karte>
+
+<Karte nr={2} titel="Was die Pins liefern">
+Steckt das USB-Kabel, bekommt das Board 5 V. Ein kleiner **Spannungsregler** auf dem Board macht daraus 3,3 V für den Chip. Diese 3,3 V liegen am Pin **3V3**. **GND** ist Masse, der Minuspol. Es gibt mehrere GND-Pins, alle sind verbunden. Am Pin **5V** liegen ungefähr die 5 V vom USB. Die brauchst du erst in Part 2. Die anderen Pins mit Nummern wie D2 oder GPIO 4 sind Ein- und Ausgänge für später.
+</Karte>
+
+<Merke>3V3 = 3,3 V (Plus), GND = Masse (Minus), 5V = etwa 5 V vom USB. Beschriftung vorher ansehen, oft steht sie unten.</Merke>
+
+<Quiz id="pins" titel="Kurzcheck: Pins" fragen={[
+  { frage: 'An welchem Pin holst du dir in Part 1 die Spannung für Buddys Herz?', richtig: '3V3', falsch: ['5V', 'Einem Pin mit Nummer, zum Beispiel GPIO 4'], erklaerung: 'Der 3V3-Pin liefert 3,3 V, solange das USB-Kabel steckt.' },
+  { frage: 'Das Board hat drei GND-Pins. Welchen nimmst du?', richtig: 'Egal, alle GND-Pins sind verbunden', falsch: ['Nur den ersten', 'Alle drei gleichzeitig, sonst geht es nicht'], erklaerung: 'Alle GND-Pins hängen an derselben Masse.' },
+  { frage: 'Dein Computer erkennt das Board später nicht, obwohl die rote LED leuchtet. Woran kann das liegen?', richtig: 'Am Kabel: Manche USB-Kabel können nur laden und übertragen keine Daten', falsch: ['Das Board ist kaputt, weil es leuchtet', 'Am Steckbrett'], erklaerung: 'Für Part 1 reicht jedes Kabel. Ab Part 3 muss es ein Datenkabel sein. Merk dir schon jetzt, welches deiner Kabel du nimmst.' },
+]} />
+
+## Aufbau
+
+Das 38-Pin-Board ist so breit, dass auf einem einzelnen Steckbrett neben den Pins kein Loch mehr frei bleibt. Die Lösung: zwei Steckbretter.
+
+<Checkliste id="aufbau" punkte={[
+  'Kurz einen Heizkörper oder anderes geerdetes Metall berühren (Regel 4). Das Board nur am Rand anfassen.',
+  'Die Beschriftung auf der Unterseite ansehen und fotografieren: Wo sind 3V3, GND und 5V?',
+  'Zwei Steckbretter dicht nebeneinanderlegen. Die Versorgungsschiene zwischen ihnen abziehen, falls sie stört (sie ist meist nur gesteckt oder geklebt).',
+  'Das Board so über die Fuge setzen, dass die eine Pinreihe im linken, die andere im rechten Steckbrett steckt. Dann gleichmäßig an beiden Enden andrücken, nicht in der Mitte auf den Chip drücken.',
+  'Jetzt hat jede Pinreihe freie Löcher daneben. Hast du ein Erweiterungsboard, steckst du das ESP32 einfach dort hinein.',
+  'Rote Steckbrücke: vom Loch neben <strong>3V3</strong> zur roten Schiene (+) eines Steckbretts.',
+  'Schwarze Steckbrücke: vom Loch neben einem <strong>GND</strong>-Pin zur blauen Schiene (−) desselben Steckbretts.',
+  'Prüfen: Steckt keine Brücke versehentlich zwischen 3V3 und GND direkt? (Regel 2)',
+  'USB-Kabel einstecken, andere Seite an den Computer oder ein 5-V-Netzteil. Eine kleine LED auf dem Board leuchtet.',
+]} />
+
+<Hinweis art="sicherheit" titel="Blinkt oder piept etwas?">
+Manche Boards haben ab Werk ein kleines Testprogramm, das eine zweite LED blinken lässt. Das ist normal und stört nicht. Wird aber etwas warm oder meldet der Computer einen Fehler am USB-Anschluss: sofort Kabel ziehen und die Brücken prüfen.
+</Hinweis>
+
+<Bestaetigung id="aufbau" titel="Board steckt, LED leuchtet" text="Das ESP32 steckt über zwei Steckbretter (oder im Erweiterungsboard), 3V3 geht an die rote, GND an die blaue Schiene, und die LED auf dem Board leuchtet." />
+
+## Abnahmetest
+
+<Spur fuer="entdecker">
+Jetzt misst du, ob der Bauplatz richtig Strom liefert. Wie das Multimeter geht, weißt du aus Experiment 0.5. Schwarze Spitze an die blaue Schiene, rote an die rote.
+</Spur>
+
+<Checkliste id="messen" punkte={[
+  'Multimeter auf <strong>V⎓</strong>, Leitungen in COM und VΩmA.',
+  'Schwarze Spitze an die blaue Schiene (GND), rote Spitze an die rote Schiene. Wert notieren.',
+  'Schwarze Spitze bleibt an GND. Rote Spitze an das Loch neben dem <strong>5V</strong>-Pin. Wert notieren. Vorsicht: Nicht mit der Spitze zwei Pins gleichzeitig berühren.',
+]} />
+
+<Zahl id="u33" titel="Messwert: rote Schiene gegen GND" frage="Welche Spannung liegt an der roten Schiene?" einheit="V" min={3.1} max={3.5} hilfe={[
+  { unter: 0.2, text: 'Fast 0 V: Steckt die rote Brücke wirklich neben dem 3V3-Pin? Ist die Schiene in der Mitte unterbrochen und du misst auf der anderen Hälfte? Leuchtet die LED auf dem Board?' },
+  { ueber: 4, text: 'Über 4 V: Die rote Brücke steckt wohl neben dem 5V-Pin statt neben 3V3. Kabel ziehen und umstecken.' },
+  { unter: 3.1, text: 'Etwas wenig. Liefert der USB-Anschluss genug? Probier einen anderen Anschluss oder ein anderes Kabel.' },
+]} />
+
+<Zahl id="u5" titel="Messwert: 5V-Pin gegen GND" frage="Welche Spannung liegt am 5V-Pin?" einheit="V" min={4.3} max={5.3} hilfe={[
+  { unter: 0.2, text: 'Fast 0 V: Ist das wirklich der 5V- oder VIN-Pin? Schau auf dein Foto der Unterseite.' },
+  { unter: 4.3, text: 'Etwas wenig. Viele Boards haben zwischen USB und 5V-Pin eine Schutzdiode, die ein paar Zehntel Volt kostet. Unter 4,3 V liegt es eher am Kabel oder am USB-Anschluss.' },
+  { ueber: 5.3, text: 'Mehr als 5,3 V ist ungewöhnlich. Steht dein Multimeter im richtigen Bereich?' },
+]} />
+
+## Was du gebaut hast
+
+Buddy hat jetzt einen Bauplatz mit einer **3,3-V-Schiene** und einer **Masseschiene**. Der Wert am 5V-Pin liegt meist etwas unter 5 V, weil auf vielen Boards eine Schutzdiode zwischen USB und Pin sitzt. Das ist normal. [Trainingswissen, je nach Board verschieden]
+
+<Hinweis titel="Aufbau stehen lassen">
+Lass Board und Brücken stecken. In Part 1 baust du Buddys Herz direkt an diese Schienen.
+</Hinweis>
