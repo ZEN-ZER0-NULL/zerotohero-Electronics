@@ -1,0 +1,137 @@
+---
+id: b-2-6
+abzeichen: Null und Eins
+checks:
+  - id: logik
+  - id: gebaut
+    hardware: true
+  - id: k2
+  - id: zaehlen
+  - id: leds
+    hardware: true
+  - id: k3
+  - id: hex
+    spur: konstrukteur
+spick:
+  - t: "UND"
+    v: "Taster in Reihe: beide drücken"
+  - t: "ODER"
+    v: "Taster parallel: einer reicht"
+  - t: "Stellen binär"
+    v: "8 – 4 – 2 – 1"
+  - t: "Beispiel"
+    v: "1010 = 8 + 2 = 10"
+  - t: "Hex"
+    v: "0 bis 9, dann A = 10, B = 11, C = 12, D = 13, E = 14, F = 15"
+  - t: "Zwei Hex-Stellen"
+    v: "linke × 16 + rechte"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Rechnen from '../components/Rechnen.astro';
+
+Dein Transistor kennt zwei Zustände: an und aus. Mehr braucht auch Buddys Gehirn nicht, das du in Part 3 einschaltest. Es rechnet, entscheidet und merkt sich alles nur mit **An und Aus**, geschrieben als **1 und 0**. Heute lernst du diese Sprache, mit Tastern und LEDs statt mit Code.
+
+**Du brauchst:** Bauplatz, zwei Taster, vier LEDs (Rot, Gelb oder Grün), vier Widerstände mit 220 Ω, Steckbrücken.
+
+## Vorhersage
+
+Mit vier LEDs, die jeweils an oder aus sind: Wie viele verschiedene Muster kannst du zeigen? Vier, acht oder sechzehn?
+
+## Theorie: Logik
+
+<Karte nr={1} titel="UND und ODER">
+Zwei Taster hintereinander, also **in Reihe**: Die LED leuchtet nur, wenn du A **und** B drückst. Das ist eine **UND**-Verknüpfung. Zwei Taster nebeneinander, also **parallel**: Es reicht A **oder** B. Beide zusammen gehen auch. Das ist **ODER**. In einer **Wahrheitstabelle** stehen alle Möglichkeiten, mit 1 für gedrückt oder an und 0 für nicht gedrückt oder aus.
+</Karte>
+
+<Schaltbild plan="logik" text="Links UND: Der Strom muss durch beide Taster. Rechts ODER: Der Strom kann sich einen der beiden Wege aussuchen." />
+
+| A | B | A UND B | A ODER B |
+| :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+<Merke>UND: alle müssen. ODER: einer reicht.</Merke>
+
+<Quiz id="logik" titel="Kurzcheck: Logik" fragen={[
+  { frage: 'Buddy soll nur kichern, wenn es hell ist und ihn jemand berührt. Welche Verknüpfung ist das?', richtig: 'UND', falsch: ['ODER', 'Weder noch'], erklaerung: 'Beide Bedingungen müssen erfüllt sein.' },
+  { frage: 'Bei ODER sind A und B beide gedrückt. Leuchtet die LED?', richtig: 'Ja, einer reicht, beide sind auch in Ordnung', falsch: ['Nein, ODER heißt genau einer von beiden', 'Nur halb so hell'], erklaerung: 'Im Alltag meint „oder“ manchmal „entweder oder“. In der Technik heißt ODER: mindestens einer.' },
+]} />
+
+## Aufbau: UND und ODER
+
+<Checkliste id="aufbau-logik" punkte={[
+  'USB ziehen. Beide Taster über die Mittelrinne stecken.',
+  '<strong>UND:</strong> rote Schiene → Taster A → Taster B → 220 Ω → LED (lang) → LED (kurz) → GND. USB einstecken und alle vier Zeilen der Tabelle testen.',
+  'USB ziehen. <strong>ODER:</strong> Je ein Bein beider Taster an die rote Schiene, die gegenüberliegenden Beine beide in die Spalte von 220 Ω. Wieder alle vier Zeilen testen.',
+]} />
+
+<Bestaetigung id="gebaut" titel="Wahrheitstabelle geprüft" text="Ich habe UND und ODER gebaut und jeweils alle vier Zeilen der Tabelle ausprobiert. Sie stimmen." />
+
+## Theorie: Zählen mit Nullen und Einsen
+
+<Karte nr={2} titel="Binärzahlen">
+Bei normalen Zahlen ist jede Stelle zehnmal so viel wert wie die rechts daneben: 1, 10, 100. Bei **Binärzahlen** ist sie nur **doppelt** so viel wert: **1, 2, 4, 8**. Jede Stelle ist entweder 0 oder 1 und heißt **Bit**. Man zählt die Werte zusammen, bei denen eine 1 steht. **1010** heißt also 8 + 2 = **10**. Und 0111 heißt 4 + 2 + 1 = 7. Acht Bits zusammen heißen **Byte**.
+</Karte>
+
+<Merke>Die Stellen sind 8, 4, 2, 1 wert. Zähl die Werte zusammen, bei denen eine 1 steht.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Binär" fragen={[
+  { frage: 'Welche Zahl ist 0101?', richtig: '5', falsch: ['101', '2'], erklaerung: '0101 hat Einsen bei 4 und 1. 4 + 1 = 5.' },
+  { frage: 'Welche ist die größte Zahl mit vier Bits?', richtig: '15', falsch: ['16', '1111'], erklaerung: '8 + 4 + 2 + 1 = 15. Mit der 0 zusammen sind das 16 verschiedene Zahlen.' },
+]} />
+
+<Rechnen id="zaehlen" titel="Übung: Binär hin und zurück" typ="binaer" anzahl={3} />
+
+## Aufbau: Vier LEDs zählen
+
+<Checkliste id="aufbau-bits" punkte={[
+  'USB ziehen. Vier LEDs nebeneinander stecken, jede in eigene Spalten. Alle kurzen Beine an GND.',
+  'An jedes lange Bein einen Widerstand mit 220 Ω, das andere Ende jeweils in eine eigene freie Spalte. Das sind deine vier „Eingänge“.',
+  'Kleb Zettel darunter, von links nach rechts: 8, 4, 2, 1.',
+  'USB einstecken. Eine Steckbrücke von der roten Schiene in einen Eingang heißt <strong>1</strong>, keine Brücke heißt <strong>0</strong>.',
+  'Zeig nacheinander 1, 2, 3, 4, 5. Dann 10 und 15.',
+]} />
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Eine Person steckt ein Muster, die andere sagt die Zahl. Dann tauschen. Könnt ihr euer Alter zeigen? Ab 16 braucht ihr eine fünfte LED. Was ist sie wert?
+</Spur>
+
+<Bestaetigung id="leds" titel="Mit LEDs gezählt" text="Ich habe mit vier LEDs die Zahlen 1 bis 5 sowie 10 und 15 gezeigt." />
+
+## Theorie: Hexadezimal
+
+<Karte nr={3} titel="Eine Kurzschrift für Bits">
+Lange Reihen aus 0 und 1 kann niemand gut lesen. Deshalb fasst man **je vier Bits zu einem Zeichen** zusammen. Vier Bits können 0 bis 15 sein, dafür reichen die Ziffern nicht. Also geht es nach 9 mit Buchstaben weiter: **A = 10, B = 11, C = 12, D = 13, E = 14, F = 15**. Das heißt **Hexadezimal**, kurz Hex. Damit man es erkennt, steht **0x** davor. Buddys Lagesensor in Part 5 hat zum Beispiel die Adresse **0x68**: 6 ist 0110, 8 ist 1000, zusammen 0110 1000.
+</Karte>
+
+<Merke>Ein Hex-Zeichen steht für vier Bits. 0x davor heißt: Das ist Hex.</Merke>
+
+<Quiz id="k3" titel="Kurzcheck: Hex" fragen={[
+  { frage: 'Welches Hex-Zeichen steht für 1010?', richtig: 'A', falsch: ['10', 'C'], erklaerung: '1010 = 8 + 2 = 10, und 10 schreibt man in Hex als A.' },
+  { frage: 'Im Code steht 0x10. Welche Zahl ist das?', richtig: '16', falsch: ['10', '2'], erklaerung: 'Die linke Stelle zählt Sechzehner: 1 × 16 + 0 = 16. Deshalb ist das 0x davor so wichtig.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Hex umrechnen">
+
+Zwei Hex-Stellen: linke Stelle mal 16, plus die rechte. 0x68 = 6 × 16 + 8 = 104.
+
+<Rechnen id="hex" titel="Rechenaufgaben: Hex" typ="hex" anzahl={2} />
+
+</Spur>
+
+## Erklärung
+
+Mit vier LEDs gibt es **16** Muster, von 0000 bis 1111. Jede weitere LED verdoppelt die Anzahl. Und die Taster? Ersetzt du sie in Gedanken durch Transistoren, hast du ein **Logikgatter**, den Grundbaustein jedes Computerchips. Zwei Transistoren hintereinander sind ein UND, zwei nebeneinander ein ODER.
+
+<Hinweis titel="Wofür Buddy das braucht">
+In Part 3 schreibst du UND und ODER als `&&` und `||` in den Code. In Part 4 zeichnest du Buddys Augen aus Nullen und Einsen auf die LED-Matrix. Und in Part 5 findest du seine Sensoren über ihre Hex-Adressen.
+</Hinweis>

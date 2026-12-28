@@ -1,0 +1,151 @@
+---
+id: b-2-5
+abzeichen: Klick!
+checks:
+  - id: k1
+  - id: k2
+  - id: spule
+    hardware: true
+  - id: rechnen
+    spur: konstrukteur
+  - id: vorher
+  - id: klick
+    hardware: true
+  - id: k3
+spick:
+  - t: "Relais"
+    v: "Spule zieht einen echten Schalter an"
+  - t: "Spule an 5V"
+    v: "oft um 70 Ω, also etwa 70 mA"
+  - t: "COM, NO, NC"
+    v: "Mittelkontakt, offen in Ruhe, geschlossen in Ruhe"
+  - t: "Freilaufdiode"
+    v: "Parallel zur Spule, Ring an 5V"
+  - t: "5 V"
+    v: "Nur an die Spule. Nie an die 3,3-V-Schiene oder einen GPIO"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Zahl from '../components/Zahl.astro';
+
+Buddy soll klicken, wenn man ihn umkippt. Das Klicken macht ein **Relais**: ein richtiger Schalter mit beweglichem Metall, den ein Elektromagnet umlegt. Aber Vorsicht, in seiner Spule steckt eine Überraschung, die deinen Transistor zerstören kann. Heute lernst du sie kennen und baust gleich den Schutz ein.
+
+**Du brauchst:** Bauplatz, ein 5-V-Relais (kleiner Würfel mit fünf Beinen), S8050 oder PN2222, Diode 1N4007, Taster, Widerstände mit 1 kΩ und 220 Ω, rote LED, Multimeter, Steckbrücken.
+
+<Hinweis art="sicherheit" titel="Auf dem Relais steht 250 V. Für dich gilt das nicht.">
+Viele Relais können Netzspannung schalten. In diesem Kurs schalten sie **nur 3,3 V**. An 230 V arbeitest du nie (Regel 1), auch nicht „nur kurz zum Testen“.
+</Hinweis>
+
+## Vorhersage
+
+Das Relais braucht etwa 70 mA. Reicht dafür dein Taster allein, oder brauchst du einen Transistor? Und was macht wohl eine Spule, wenn man ihr den Strom plötzlich wegnimmt?
+
+## Theorie
+
+<Karte nr={1} titel="Ein Schalter, den ein Magnet umlegt">
+Im Relais sitzt eine **Spule**, also ganz viel aufgewickelter Draht. Fließt Strom hindurch, wird sie zum Magneten und zieht ein Metallplättchen an: **Klick**. Das Plättchen ist der mittlere Kontakt **COM**. In Ruhe berührt es **NC** (normally closed, in Ruhe geschlossen), angezogen **NO** (normally open, in Ruhe offen). Spule und Kontakte sind innen nicht verbunden. So kann ein kleiner Stromkreis einen ganz anderen schalten.
+</Karte>
+
+<Merke>Strom in der Spule legt den Schalter um: COM wechselt von NC zu NO.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Kontakte" fragen={[
+  { frage: 'Eine LED soll nur leuchten, wenn das Relais angezogen ist. Welche Kontakte nimmst du?', richtig: 'COM und NO', falsch: ['COM und NC', 'Die beiden Spulenanschlüsse'], erklaerung: 'NO ist in Ruhe offen und schließt erst, wenn das Relais anzieht.' },
+]} />
+
+<Karte nr={2} titel="Woher kommen 5 Volt?">
+Die Spule ist für **5 V** gebaut. Mit 3,3 V zieht sie nicht sicher an, laut Datenblatt eines verbreiteten Typs braucht sie bis zu 3,75 V. Du nutzt deshalb zum ersten Mal den **5V**-Pin deines ESP32. Er bekommt den Strom direkt vom USB. Die Masse (GND) ist für beide Spannungen **dieselbe**. Der ESP32-Chip selbst verträgt an seinen Pins keine 5 V. Darum führst du die 5 V mit **einer einzigen** Steckbrücke direkt zur Spule und nie auf die 3,3-V-Schiene.
+</Karte>
+
+<Merke>5 V nur an die Spule. GND ist gemeinsam. 5 V und 3,3 V nie verbinden.</Merke>
+
+<Karte nr={3} titel="Die Spule wehrt sich">
+Eine Spule speichert Energie in ihrem Magnetfeld. Schaltet der Transistor ab, will der Strom trotzdem **weiterfließen**. Weil der Weg zu ist, schießt die Spannung an der Spule in die Höhe, leicht auf ein Vielfaches von 5 V. Das heißt **Induktion** und kann den Transistor zerstören. Die Lösung ist die Einbahnstraße aus Experiment 2.1: eine Diode **parallel zur Spule**, Ring an **5V**. Normalerweise sperrt sie. Beim Abschalten gibt sie dem Strom einen Weg im Kreis, bis die Energie verbraucht ist. Sie heißt **Freilaufdiode**.
+</Karte>
+
+<Schaltbild plan="relais" text="Links die Steuerung: Taster, Transistor, Spule mit Freilaufdiode an 5V. Rechts der davon getrennte Kontaktkreis mit der LED an 3V3." />
+
+<Merke>Jede Spule bekommt eine Freilaufdiode, Ring zu Plus. Relais und Motoren nie ohne.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Freilaufdiode" fragen={[
+  { frage: 'Wann hat die Freilaufdiode etwas zu tun?', richtig: 'Im Moment des Abschaltens', falsch: ['Die ganze Zeit, solange das Relais angezogen ist', 'Beim Einschalten'], erklaerung: 'Solange die Spule läuft, sperrt die Diode. Erst beim Abschalten übernimmt sie den Strom.' },
+  { frage: 'Was passiert, wenn der Ring der Diode zum Transistor statt zu 5V zeigt?', richtig: 'Die Diode leitet dauerhaft und schließt die Spule kurz, der Transistor wird heiß', falsch: ['Nichts, eine Diode ist symmetrisch', 'Das Relais klickt lauter'], erklaerung: 'Dann fließt der Strom an der Spule vorbei direkt durch Diode und Transistor. Deshalb gleich vor dem Einschalten prüfen.' },
+]} />
+
+## Messung: Welche Beine gehören zur Spule?
+
+Die Belegung steht im Datenblatt, aber du kannst sie auch **messen**. Das ist bei unbekannten Teilen sicherer. Das Relais liegt dabei lose auf dem Tisch, ohne Strom.
+
+<Checkliste id="beine" punkte={[
+  'Multimeter auf <strong>Ω</strong>. Probier Beinpaare durch, bis du einen Wert zwischen etwa 50 und 130 Ω findest. Das ist die <strong>Spule</strong>. Notiere ihn.',
+  'Multimeter auf <strong>•)))</strong>. Von den drei übrigen Beinen piepen zwei miteinander: Das sind COM und NC. Das dritte, stille Bein ist <strong>NO</strong>.',
+  'Welches der beiden ist COM? Beim verbreiteten Würfelrelais sitzt COM auf derselben Seite wie die Spulenbeine, genau dazwischen. NC und NO sitzen gegenüber.',
+  'Mal dir die fünf Beine von unten auf und beschrifte sie.',
+]} />
+
+<Zahl id="spule" titel="Messwert: Widerstand der Spule" frage="Welchen Widerstand hat die Spule deines Relais?" einheit="Ω" min={45} max={180} hilfe={[
+  { unter: 5, text: 'Fast 0 Ω: Das sind zwei Kontakte (COM und NC), nicht die Spule. Probier ein anderes Paar.' },
+  { unter: 45, text: 'Sehr wenig für ein 5-V-Relais. Steht wirklich 5 V oder 05VDC auf dem Gehäuse?' },
+  { ueber: 180, text: 'Ziemlich viel. Steht vielleicht 9 V oder 12 V auf dem Relais? Dann zieht es an 5 V nicht an.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Reicht der Basisstrom?">
+
+70 Ω an rund 5 V ergeben etwa 70 mA. Mit 1 kΩ vor der Basis fließen (3,3 V − 0,7 V) / 1000 Ω = 2,6 mA hinein. Bei einer Verstärkung von mindestens 85 dürfte der Transistor damit rund 220 mA schalten, dreimal so viel wie nötig. Der S8050 verträgt laut Datenblatt 500 mA.
+
+<Rechnen id="rechnen" titel="Rechenaufgaben: Basisstrom" typ="basis" anzahl={2} />
+
+</Spur>
+
+## Aufbau
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. Das Relais ins Steckbrett drücken, über die Mittelrinne. Die Beine passen oft nicht genau ins Raster: vorsichtig etwas zurechtbiegen oder Steckbrücken mit Buchse auf die Beine schieben.',
+  'Transistor in drei eigene Spalten. Emitter an GND, Kollektor an ein Bein der Spule.',
+  'Diode direkt über die beiden Spulenbeine: <strong>Ring auf die Seite, die gleich 5V bekommt</strong>, das andere Ende zum Kollektor.',
+  'Taster: ein Bein an die 3,3-V-Schiene, vom gegenüberliegenden Bein 1 kΩ zur Basis.',
+  'Kontaktseite: COM an die 3,3-V-Schiene. Von NO über 220 Ω zum langen Bein der LED, kurzes Bein an GND.',
+  '<strong>Ganz zuletzt</strong> eine Steckbrücke vom 5V-Pin direkt zum Spulenbein mit dem Ring der Diode. Nirgendwo anders hin.',
+  'Noch nicht einstecken. Erst die Prüfung unten.',
+]} />
+
+<Quiz id="vorher" titel="Prüfung vor dem Einschalten: Schau auf deinen Aufbau" fragen={[
+  { frage: 'Wohin zeigt der Ring der Diode?', richtig: 'Zum Spulenbein mit den 5 V', falsch: ['Zum Kollektor des Transistors', 'Zu GND'], erklaerung: 'Ring an Plus. Sonst schließt die Diode die Spule kurz.' },
+  { frage: 'Wo überall liegen in deinem Aufbau 5 V?', richtig: 'Nur an einem Spulenbein und dem Ring der Diode', falsch: ['Auf der roten Schiene', 'Am COM-Kontakt'], erklaerung: 'Die rote Schiene führt 3,3 V. Käme dort 5 V an, könnte das den ESP32 zerstören.' },
+]} />
+
+<Checkliste id="test" punkte={[
+  'USB einstecken. Taster drücken: Es klickt, und die LED geht an. Loslassen: Es klickt noch einmal, die LED geht aus.',
+  'Transistor kurz mit dem Finger prüfen. Handwarm ist in Ordnung. Heiß heißt: sofort USB ziehen, Diode prüfen.',
+]} />
+
+<Bestaetigung id="klick" titel="Es klickt" text="Das Relais klickt beim Drücken und beim Loslassen, die LED folgt ihm, und der Transistor wird nicht heiß. Die Freilaufdiode ist eingebaut." />
+
+<Quiz id="k3" titel="Kurzcheck: Zusammenhang" fragen={[
+  { frage: 'Warum schaltest du die Spule über einen Transistor?', richtig: 'Damit durch das steuernde Bauteil nur ein kleiner Strom fließt', falsch: ['Weil ein Taster grundsätzlich keine 5 V aushält', 'Damit das Relais schneller klickt'], erklaerung: '70 mA sind für kleine Taster, Neigungsschalter und später die Pins des ESP32 zu viel. Der Transistor übernimmt die Last.' },
+]} />
+
+## Erklärung
+
+Der Taster allein reicht nicht zuverlässig: Kleine Taster sind meist nur für etwa 50 mA gedacht, Buddys Neigungsschalter und die Pins des ESP32 für noch weniger [Trainingswissen, je nach Bauteil verschieden]. Deshalb übernimmt der Transistor die Last. Und die Spule? Sie wehrt sich beim Abschalten mit einer hohen Spannung. Du hast davon nichts gemerkt, weil die Diode sie abfängt. Ausprobieren ohne Diode lohnt sich nicht: Der Transistor kann schon beim ersten Mal kaputtgehen, oder erst nach dem hundertsten.
+
+## Typische Fehler
+
+| Symptom | Messung | Wahrscheinliche Ursache |
+| --- | --- | --- |
+| Kein Klick | An der Spule gedrückt nur 3,3 V | Spule hängt an 3V3 statt am 5V-Pin |
+| Kein Klick, Transistor heiß | An der Spule unter 1 V | Diode falsch herum, sofort USB ziehen |
+| Kein Klick | Basis gegen GND gedrückt 0 V | Taster verdreht oder 1 kΩ in falscher Spalte |
+| Klick, aber LED dunkel | | NC statt NO benutzt, oder LED verpolt |
+
+<details>
+<summary><strong>Vertiefung: Werte aus dem Datenblatt</strong></summary>
+
+Ein sehr verbreitetes 5-V-Relais ist das Songle SRD-05VDC. Sein [Datenblatt (PDF)](https://cdn.shopify.com/s/files/1/0695/1347/8453/files/SRDsongle.pdf) nennt je nach Ausführung 70 Ω und 71,4 mA oder 55 Ω und 89,3 mA. Es muss spätestens bei 75 % der Nennspannung anziehen, also bei 3,75 V. Am 5V-Pin liegen auf vielen Boards etwa 4,7 V. Das reicht.
+</details>

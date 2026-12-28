@@ -1,0 +1,124 @@
+---
+id: b-2-2
+abzeichen: Buddy spürt Licht
+checks:
+  - id: k1
+  - id: k2
+  - id: rechnen
+    spur: konstrukteur
+  - id: licht
+    hardware: true
+  - id: waerme
+    hardware: true
+spick:
+  - t: "Fotowiderstand"
+    v: "Hell = kleiner Widerstand, dunkel = großer Widerstand"
+  - t: "Thermistor (NTC)"
+    v: "Warm = kleiner Widerstand"
+  - t: "Aufbau"
+    v: "3V3 → 10 kΩ → Mitte → Sensor → GND"
+  - t: "Spannungsteiler"
+    v: "U2 = U × R2 / (R1 + R2)"
+  - t: "Sensor unten"
+    v: "Dunkel: Spannung steigt. Warm: Spannung sinkt"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Protokoll from '../components/Protokoll.astro';
+
+Buddy soll merken, wenn es dunkel wird. Aber Elektronik versteht kein „dunkel“, sie versteht nur Spannung und Strom. Du brauchst also einen Übersetzer. Den kennst du schon fast: Es ist der **Spannungsteiler** aus Experiment 1.5, nur mit einem Widerstand, der sich verändert.
+
+**Du brauchst:** Bauplatz, einen Fotowiderstand (kleine Scheibe mit Schlangenlinie, zwei Beine), einen Thermistor (kleiner Tropfen oder schwarze Perle, zwei Beine), einen Widerstand mit 10 kΩ (braun-schwarz-orange), Multimeter, eine Handylampe.
+
+## Vorhersage
+
+Du hältst deine Hand über den Fotowiderstand. Wird sein Widerstand größer oder kleiner? Und beim Thermistor, wenn du ihn mit den Fingern wärmst?
+
+## Theorie
+
+<Karte nr={1} titel="Widerstände, die etwas spüren">
+Ein **Fotowiderstand** (englisch LDR) ändert seinen Wert mit dem Licht: **viel Licht, wenig Widerstand**. Im Hellen hat er oft nur einige hundert Ohm bis wenige kΩ, im Dunkeln viele zehntausend. Ein **Thermistor** ändert ihn mit der Temperatur. Der übliche Typ heißt **NTC**: **warm, wenig Widerstand**. Viele haben 10 kΩ bei 25 °C. Beide haben keine Richtung, du kannst sie also nicht verpolen.
+</Karte>
+
+<Merke>Fotowiderstand: hell heißt kleiner Widerstand. NTC-Thermistor: warm heißt kleiner Widerstand.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Sensoren" fragen={[
+  { frage: 'Du deckst den Fotowiderstand ab. Was passiert mit seinem Widerstand?', richtig: 'Er wird größer', falsch: ['Er wird kleiner', 'Er bleibt gleich, nur die Spannung ändert sich'], erklaerung: 'Weniger Licht, mehr Widerstand.' },
+  { frage: 'Du hältst den NTC-Thermistor zwischen den Fingern. Was passiert?', richtig: 'Sein Widerstand sinkt', falsch: ['Sein Widerstand steigt', 'Nichts, er reagiert nur auf Feuer'], erklaerung: 'NTC: Wird er wärmer, wird sein Widerstand kleiner.' },
+]} />
+
+<Karte nr={2} titel="Vom Widerstand zur Spannung">
+Setz den Sensor als **unteren** Widerstand in einen Spannungsteiler, oben kommen feste 10 kΩ hin. Der größere Widerstand bekommt die größere Spannung (Experiment 1.3). Wird es **dunkel**, wächst der Sensor, und die Spannung in der Mitte **steigt**. Wird es hell, **sinkt** sie. Beim Thermistor sinkt sie mit der Wärme. So wird aus Licht oder Wärme eine Spannung, mit der andere Bauteile etwas anfangen können.
+</Karte>
+
+<Schaltbild plan="sensor" text="Beide Schaltungen sind Spannungsteiler. Gemessen wird am Punkt M gegen GND. Die Pfeile am linken Sensor stehen für Licht, der schräge Strich rechts für „veränderlich mit der Temperatur“." />
+
+<Merke>Sensor unten im Teiler: Wächst sein Widerstand, steigt die Spannung in der Mitte.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Teiler mit Sensor" fragen={[
+  { frage: 'Oben 10 kΩ, unten der Fotowiderstand. Es wird dunkel. Was macht die Spannung in der Mitte?', richtig: 'Sie steigt', falsch: ['Sie sinkt', 'Sie bleibt bei der Hälfte'], erklaerung: 'Der Fotowiderstand wird größer und bekommt den größeren Teil der Spannung.' },
+  { frage: 'Du tauschst die beiden: Fotowiderstand oben, 10 kΩ unten. Was ändert sich?', richtig: 'Alles dreht sich um: Im Dunkeln sinkt die Spannung', falsch: ['Nichts, die Reihenfolge ist egal', 'Es geht kaputt'], erklaerung: 'Gemessen wird immer am unteren Teil. Liegt der Sensor oben, wirkt er umgekehrt. Diese Falle triffst du im Boss wieder.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Rechne aus, welche Spannungen du ungefähr erwarten kannst.
+
+<Rechnen id="rechnen" titel="Rechenaufgaben: Lichtteiler" typ="lichtteiler" anzahl={2} />
+
+</Spur>
+
+## Messung: Licht
+
+<Checkliste id="licht-bau" punkte={[
+  'Zuerst <strong>ohne</strong> Schaltung: Multimeter auf Ω, Spitzen an die Beine des Fotowiderstands. Einmal mit Handylampe, einmal mit der Hand darüber. Schreib beide Werte auf, du brauchst sie in Baustein 2.',
+  'USB ziehen. 10 kΩ von der roten Schiene in eine freie Spalte, den Fotowiderstand von dieser Spalte in die blaue Schiene.',
+  'USB einstecken, Multimeter auf <strong>V⎓</strong>. Rot in die Spalte, Schwarz an GND.',
+  'Mit der Handylampe direkt auf den Sensor leuchten und ablesen.',
+  'Den Sensor mit der Hand ganz abdecken und ablesen.',
+]} />
+
+<Protokoll id="licht" titel="Messprotokoll: Hell und dunkel" typ="licht" />
+
+## Messung: Wärme
+
+<Checkliste id="waerme-bau" punkte={[
+  'USB ziehen, den Fotowiderstand gegen den Thermistor tauschen. USB einstecken.',
+  'Eine Minute warten, ohne ihn anzufassen. Spannung ablesen.',
+  'Den Kopf des Thermistors 30 Sekunden zwischen zwei Fingern halten, ohne die blanken Beine zu berühren. Wieder ablesen.',
+]} />
+
+<Protokoll id="waerme" titel="Messprotokoll: Kalt und warm" typ="waerme" />
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Wer hat die wärmeren Hände? Messt nacheinander und vergleicht. Lasst den Thermistor dazwischen eine Minute abkühlen.
+</Spur>
+
+## Erklärung
+
+Abgedeckt wird der Fotowiderstand **größer**, gewärmt wird der Thermistor **kleiner**. Beim Licht ist der Unterschied riesig, bei der Wärme deiner Finger klein, oft nur zwei bis drei Zehntel Volt. Das liegt nicht am schlechten Sensor: Zwischen Raum und Finger liegen nur etwa zehn Grad, zwischen Lampe und Schatten ein Vielfaches an Licht.
+
+<Hinweis titel="Buddy kennt noch keine Grenze">
+Bis jetzt gleitet die Spannung nur auf und ab. Buddy soll aber entscheiden: Augen an oder aus. Dafür fehlt ein Schalter, der ab einer bestimmten Spannung umlegt. Den baust du im nächsten Experiment.
+</Hinweis>
+
+## Typische Fehler
+
+| Symptom | Wahrscheinliche Ursache | Lösung |
+| --- | --- | --- |
+| Immer 3,3 V | Der Sensor hat keinen Kontakt zu GND | Beine tiefer stecken, Spalten prüfen |
+| Immer 0 V | 10 kΩ hat keinen Kontakt zur roten Schiene | Spalte und Schiene prüfen |
+| Spannung sinkt im Dunkeln | Sensor sitzt oben im Teiler | Tauschen |
+| Kaum Unterschied beim Licht | 10 kΩ mit 100 Ω oder 1 MΩ verwechselt | Farbringe prüfen: braun-schwarz-orange |
+
+<details>
+<summary><strong>Vertiefung: Welchen Fotowiderstand habe ich?</strong></summary>
+
+Fotowiderstände sehen fast gleich aus, haben aber sehr verschiedene Werte. Das [Datenblatt der verbreiteten GL55-Serie (PDF)](https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf) nennt bei schwachem Licht (10 Lux) je nach Typ 5 bis 200 kΩ und in völliger Dunkelheit mindestens 0,5 MΩ. Weil auf dem Bauteil meist nichts steht, hilft nur messen. Genau das hast du gerade getan.
+</details>

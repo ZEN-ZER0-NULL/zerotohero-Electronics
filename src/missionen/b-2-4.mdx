@@ -1,0 +1,133 @@
+---
+id: b-2-4
+abzeichen: Schalten ohne Strom
+checks:
+  - id: k1
+  - id: k2
+  - id: schwelle
+    hardware: true
+  - id: gatestrom
+    hardware: true
+  - id: loslassen
+    hardware: true
+  - id: k3
+spick:
+  - t: "Anschlüsse"
+    v: "G = Gate (Steuerung), D = Drain (Strom rein), S = Source (Strom raus, an GND)"
+  - t: "IRLZ44N, Schrift zu dir"
+    v: "links G, Mitte D, rechts S"
+  - t: "Schwelle IRLZ44N"
+    v: "1 bis 2 V, darunter zu"
+  - t: "Logic-Level"
+    v: "Schaltet schon mit kleiner Gate-Spannung durch"
+  - t: "Gate"
+    v: "Nie offen lassen. Braucht einen Widerstand nach GND"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Zahl from '../components/Zahl.astro';
+
+Der Transistor aus Experiment 2.3 braucht zum Schalten einen kleinen Strom. Für Buddys Motoren in Part 6 nimmst du einen Verwandten, der fast gar keinen Strom braucht und viel größere Lasten schafft: den **MOSFET**. Heute lernst du ihn mit einer harmlosen LED kennen.
+
+**Du brauchst:** Bauplatz, einen Logic-Level-MOSFET IRLZ44N, ein Potentiometer mit 10 kΩ, rote LED, Widerstände mit 220 Ω und 10 kΩ, Multimeter.
+
+<Hinweis titel="Noch keinen MOSFET?">
+Kein Problem. Baustein 2 braucht ihn nicht. Lies die Theorie, mach die Kurzchecks und überspring die Messungen. Hol sie nach, wenn das Teil da ist, spätestens vor Part 6. Fertige Module mit MOSFET (zum Beispiel D4184) eignen sich für Part 6, aber nicht für diese Messungen, weil du dort nicht direkt an das Gate kommst.
+</Hinweis>
+
+## Vorhersage
+
+Du drehst die Spannung am Steuereingang langsam von 0 auf 3,3 V hoch. Wird die LED gleichmäßig heller, oder passiert lange nichts und dann plötzlich viel?
+
+## Theorie
+
+<Karte nr={1} titel="Schalten mit Spannung statt Strom">
+Auch der MOSFET hat drei Beine: Der große Strom fließt vom **Drain (D)** zur **Source (S)**, gesteuert wird am **Gate (G)**. Der Unterschied: Das Gate ist innen durch eine hauchdünne Schicht **isoliert**. Es fließt praktisch kein Strom hinein. Es zählt nur die **Spannung** zwischen Gate und Source. Unter der **Schwelle** ist der Weg zu, ein gutes Stück darüber ganz offen.
+</Karte>
+
+<Merke>Der Transistor braucht Strom in die Basis, der MOSFET nur Spannung am Gate.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Gate" fragen={[
+  { frage: 'Wie viel Strom fließt dauerhaft in das Gate eines MOSFET?', richtig: 'Praktisch keiner, das Gate ist isoliert', falsch: ['Etwa so viel wie durch die LED', 'Etwa ein Hundertstel des großen Stroms'], erklaerung: 'Laut Datenblatt sind es beim IRLZ44N höchstens 100 Nanoampere, also 0,0001 mA.' },
+]} />
+
+<Karte nr={2} titel="Logic-Level: reichen 3,3 V?">
+Viele MOSFETs öffnen erst mit 10 V am Gate richtig. Buddy hat nur 3,3 V. Du brauchst deshalb einen **Logic-Level-MOSFET**, der schon mit kleiner Spannung öffnet. Beim **IRLZ44N** liegt die Schwelle laut Datenblatt zwischen **1 und 2 V**. Der fast gleich benannte **IRFZ44N** ist kein Logic-Level-Typ. Achte auf das **L**. Wichtig: An der Schwelle ist er erst einen Spalt offen. Für große Ströme muss die Spannung deutlich darüber liegen.
+</Karte>
+
+<Merke>IRLZ mit L wie Logic-Level. Die Schwelle ist nur der Anfang, ganz offen ist er erst deutlich darüber.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Schwelle" fragen={[
+  { frage: 'Die Schwelle deines MOSFET liegt bei 1,6 V. Am Gate liegen 1,7 V. Taugt das als Schalter für einen Motor?', richtig: 'Nein, er ist erst einen Spalt offen und wird mit viel Strom heiß', falsch: ['Ja, über der Schwelle ist er ganz an', 'Ja, die Schwelle ist die Betriebsspannung'], erklaerung: 'Halb offen heißt: Am MOSFET liegt Spannung, während Strom fließt. P = U × I wird zu Wärme.' },
+]} />
+
+<Karte nr={3} titel="Neu im Aufbau: das Potentiometer">
+Ein **Potentiometer**, kurz Poti, ist ein Spannungsteiler zum Drehen. Zwischen den beiden äußeren Beinen liegen feste 10 kΩ. Das mittlere Bein, der **Schleifer**, wandert beim Drehen daran entlang. Außen an 3V3 und GND angeschlossen, liefert die Mitte jede Spannung zwischen 0 und 3,3 V.
+</Karte>
+
+## Aufbau
+
+<Schaltbild plan="to220" text="IRLZ44N mit der Schrift zu dir: links Gate, Mitte Drain, rechts Source. Die Metallfahne ist bei dieser Bauform üblicherweise mit Drain verbunden. Sie darf nichts anderes berühren." />
+
+<Schaltbild plan="mosfet" text="Das Poti stellt die Spannung am Gate ein. RG liegt zwischen dem Schleifer P und dem Gate, damit du gleich nachmessen kannst, ob dort Strom fließt." />
+
+<Checkliste id="aufbau" punkte={[
+  'Vor dem Anfassen einen Heizkörper oder anderes geerdetes Metall berühren. Die Isolierung am Gate ist empfindlich gegen statische Aufladung (Regel 4).',
+  'USB ziehen. MOSFET in drei eigene Spalten stecken, Schrift zu dir.',
+  'Source (rechts) mit GND verbinden.',
+  'Rote Schiene → 220 Ω → LED (lang) → LED (kurz) → Spalte des Drain (Mitte).',
+  'Poti stecken: ein äußeres Bein an die rote Schiene, das andere an GND.',
+  'Vom mittleren Bein des Potis 10 kΩ zur Spalte des Gate (links).',
+  'Mit dem Plan vergleichen, dann USB einstecken. Am Poti drehen: Die LED geht an und aus.',
+]} />
+
+## Messung
+
+<Checkliste id="messen" punkte={[
+  'Poti so drehen, dass die LED aus ist. Multimeter auf V⎓, Rot an das Gate, Schwarz an GND.',
+  'Ganz langsam aufdrehen, bis die LED <strong>gerade eben</strong> zu glimmen beginnt. Spannung ablesen.',
+  'Weiter aufdrehen bis zum Anschlag. Ab wann wird die LED nicht mehr heller?',
+  'LED ist ganz an. Jetzt die Spannung direkt an den beiden Beinen von RG (10 kΩ vor dem Gate) messen.',
+]} />
+
+<Zahl id="schwelle" titel="Messwert: Spannung, bei der die LED zu glimmen beginnt" frage="Welche Spannung liegt am Gate, wenn die LED gerade anfängt zu glimmen?" einheit="V" min={0.9} max={2.4} hilfe={[
+  { unter: 0.9, text: 'Sehr wenig. Misst du wirklich das Gate gegen GND, oder die LED? Leuchtet die LED schon ganz ohne Gate-Spannung, sind Beine vertauscht.' },
+  { ueber: 2.4, text: 'Ziemlich viel. Steht auf deinem MOSFET vielleicht IRFZ statt IRLZ? Der öffnet erst bei höherer Spannung.' },
+]} />
+
+<Zahl id="gatestrom" titel="Messwert: Fließt Strom ins Gate?" frage="Welche Spannung liegt an RG (Vorzeichen weglassen)?" einheit="V" min={0} max={0.05} hilfe={[
+  { ueber: 1, text: 'So viel Spannung heißt, dass durch RG Strom fließt. Misst du aus Versehen gegen GND statt an den beiden Beinen von RG?' },
+  { ueber: 0.05, text: 'Es sollten fast 0 V sein. Halte beide Spitzen direkt an die Beine von RG und warte kurz. Ist das Gate vielleicht statisch beschädigt?' },
+]} />
+
+## Das Gate vergisst nicht
+
+<Checkliste id="offen" punkte={[
+  'Poti ganz aufdrehen, die LED leuchtet.',
+  'Das Ende von RG, das am Schleifer steckt, vorsichtig herausziehen und in der Luft lassen. Was macht die LED?',
+  'Mit dem Finger das lose Ende berühren und dabei mit der anderen Hand die blaue Schiene, dann die rote. Was passiert?',
+]} />
+
+<Bestaetigung id="loslassen" titel="Offenes Gate beobachtet" text="Ich habe gesehen, dass die LED mit offenem Gate nicht zuverlässig ausgeht und schon eine Berührung sie umschalten kann." />
+
+<Quiz id="k3" titel="Kurzcheck: Offenes Gate" fragen={[
+  { frage: 'Warum bleibt die LED an, obwohl am Gate nichts mehr angeschlossen ist?', richtig: 'Das Gate ist isoliert und hält seine Ladung wie ein winziger Kondensator', falsch: ['Der MOSFET ist kaputt', 'Der Strom der LED hält ihn offen'], erklaerung: 'Die Ladung kann nirgends abfließen.' },
+  { frage: 'Wie sorgst du dafür, dass ein MOSFET sicher aus ist, wenn ihn gerade niemand steuert?', richtig: 'Mit einem Widerstand vom Gate nach GND, zum Beispiel 10 kΩ', falsch: ['Mit einem größeren Vorwiderstand an der LED', 'Gar nicht nötig, ohne Signal ist er aus'], erklaerung: 'Über den Widerstand fließt die Ladung ab. Er heißt Pull-down, das Gegenstück dazu triffst du in Part 3.' },
+]} />
+
+## Erklärung
+
+Lange passiert nichts, dann geht es auf einem kurzen Stück des Potis sehr schnell. Unter der Schwelle ist der MOSFET zu, darüber öffnet er sich rasch. Am Widerstand vor dem Gate liegen dabei fast **0 V**, also fließt dort nach U = R × I auch fast kein Strom. Beim Transistor in Experiment 2.3 lagen an derselben Stelle rund 2,6 V.
+
+<Merke>Ein Gate nie offen lassen. Ein Widerstand nach GND hält den MOSFET sicher aus.</Merke>
+
+<details>
+<summary><strong>Vertiefung: Reichen 3,3 V auch für einen Motor?</strong></summary>
+
+Das [Datenblatt des IRLZ44N (PDF)](https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44npbf-datasheet-en.pdf) nennt den Widerstand im offenen Zustand bei 10 V, 5 V und 4 V am Gate (höchstens 0,022, 0,025 und 0,035 Ω). Für 3,3 V steht dort **kein garantierter Wert**. Für eine LED ist das egal. Für den kleinen Motor in Part 6 misst du deshalb nach, wie viel Spannung am MOSFET hängen bleibt und ob er warm wird.
+</details>

@@ -1,0 +1,133 @@
+---
+id: b-2-bau
+abzeichen: Buddy hat Reflexe
+checks:
+  - id: plan
+  - id: rechnen
+    spur: konstrukteur
+  - id: augen
+    hardware: true
+  - id: basis
+    hardware: true
+  - id: relais
+    hardware: true
+  - id: abnahme
+    hardware: true
+spick:
+  - t: "Augen"
+    v: "3V3 → 10 kΩ → M → Fotowiderstand → GND. M → 1 kΩ → Basis Q1"
+  - t: "Kippen"
+    v: "3V3 → Neigungsschalter → 1 kΩ → Basis Q2. Spule an 5V, Kollektor Q2"
+  - t: "Freilaufdiode"
+    v: "Über die Spule, Ring an 5V"
+  - t: "Umschaltpunkt"
+    v: "Fotowiderstand etwa 0,22 × R1"
+  - t: "Augen gehen nie aus"
+    v: "R1 größer machen: 2 × 10 kΩ in Reihe"
+  - t: "Transistor S8050"
+    v: "flache Seite zu dir: E, B, C"
+---
+import Merke from '../components/Merke.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Zahl from '../components/Zahl.astro';
+
+Buddy bekommt sein **Nervensystem**. Wird es dunkel, gehen seine Augen von selbst an. Kippt er um, klickt das Relais. Das sind echte **Reflexe**: Kein Programm entscheidet, nur Bauteile. Neue Theorie gibt es nicht, du verbindest die Experimente aus Part 2.
+
+**Du brauchst:** Bauplatz, zwei S8050 oder PN2222, Fotowiderstand, Neigungsschalter (kleine Dose mit zwei Beinen, innen rollt es), Relais, 1N4007, zwei gleiche LEDs (Rot oder Gelb), Widerstände: 2 × 220 Ω, 2 × 1 kΩ, 2 × 10 kΩ, Multimeter.
+
+## Die Anforderung
+
+1. Die beiden Augen sind **im Hellen aus** und gehen **im Dunkeln an**.
+2. Beim Umkippen **klickt das Relais**, beim Aufrichten klickt es zurück.
+3. Beide Reflexe funktionieren **gleichzeitig**, und kein Bauteil wird heiß.
+
+## Reflex 1: Der Plan für die Augen
+
+Zeichne zuerst selbst. Du brauchst den Lichtteiler aus Experiment 2.2 und den Transistor aus 2.3. Wo kommt die Mitte des Teilers hin?
+
+<details>
+<summary><strong>Plan vergleichen</strong></summary>
+
+<Schaltbild plan="augen" text="Im Hellen zieht der Fotowiderstand den Punkt M nach unten, der Transistor sperrt. Im Dunkeln steigt M, Strom fließt in die Basis, und beide Augen leuchten. Jedes Auge hat seinen eigenen Widerstand." />
+
+</details>
+
+<Quiz id="plan" titel="Prüfung: Plan kontrollieren" fragen={[
+  { frage: 'Was passiert im Hellen am Punkt M?', richtig: 'Die Spannung ist niedrig, unter 0,6 V, der Transistor sperrt', falsch: ['Die Spannung ist hoch, der Transistor leitet', 'Dort liegen immer 1,65 V'], erklaerung: 'Hell heißt kleiner Fotowiderstand, er bekommt nur wenig Spannung ab.' },
+  { frage: 'Warum bekommt jedes Auge einen eigenen 220-Ω-Widerstand?', richtig: 'Damit sich der Strom gleichmäßig aufteilt und beide gleich hell sind', falsch: ['Damit die Augen länger nachleuchten', 'Ein gemeinsamer wäre verboten'], erklaerung: 'LEDs haben nie genau dieselbe Durchlassspannung. An einem gemeinsamen Widerstand bekäme eine mehr Strom als die andere.' },
+  { frage: 'Beim Relais: Wo sitzt die Freilaufdiode?', richtig: 'Parallel zur Spule, Ring an 5V', falsch: ['Zwischen Basis und Widerstand', 'Parallel zur Spule, Ring am Kollektor'], erklaerung: 'Nur so sperrt sie im Betrieb und fängt beim Abschalten die Spannungsspitze ab.' },
+]} />
+
+<Spur fuer="konstrukteur" titel="Wo liegt der Umschaltpunkt?">
+
+Der Transistor beginnt zu leiten, wenn an M etwa 0,6 V liegen. Dann liegen 2,7 V an R1. Beide teilen sich denselben Strom, also ist der Fotowiderstand in diesem Moment 0,6 / 2,7 ≈ **0,22-mal so groß wie R1**. Bei R1 = 10 kΩ sind das 2,2 kΩ. Vergleich das mit deinen Messwerten aus Experiment 2.2: Im Hellen muss er kleiner sein, im Dunkeln größer. Passt es nicht, ändere R1.
+
+<Rechnen id="rechnen" titel="Rechenaufgabe: Spannung an M (ohne Transistor)" typ="lichtteiler" anzahl={2} />
+
+</Spur>
+
+## Reflex 1 aufbauen
+
+<Checkliste id="bau-augen" punkte={[
+  'USB ziehen. Reste der Experimente wegräumen, das Herz darf bleiben.',
+  'Lichtteiler: rote Schiene → 10 kΩ → Spalte M → Fotowiderstand → blaue Schiene.',
+  'Transistor Q1 in drei eigene Spalten. Emitter an GND, von M über 1 kΩ zur Basis.',
+  'Zwei Mal: rote Schiene → 220 Ω → LED (lang). Beide kurzen Beine zum Kollektor von Q1.',
+  'USB einstecken. Handylampe an: Augen aus. Hand über den Sensor: Augen an.',
+  'Gehen die Augen bei normalem Raumlicht nicht aus? USB ziehen und die 10 kΩ durch <strong>zwei 10-kΩ-Widerstände in Reihe</strong> ersetzen. Dann reicht weniger Licht. Achte auch darauf, dass die Augen nicht auf den Sensor leuchten.',
+]} />
+
+<Bestaetigung id="augen" titel="Augen reagieren" text="Buddys Augen gehen aus, wenn Licht auf den Sensor fällt, und an, wenn ich die Hand darüberhalte." />
+
+<Zahl id="basis" titel="Messwert: Basis im Dunkeln" frage="Hand über den Sensor, Augen an: Welche Spannung liegt zwischen Basis und Emitter von Q1?" einheit="V" min={0.55} max={0.85} hilfe={[
+  { unter: 0.1, text: 'Fast 0 V: Die Basis hat keine Verbindung zum Punkt M, oder du misst auf der falschen Seite des Transistors.' },
+  { unter: 0.55, text: 'Zu wenig zum Schalten. Ist der Sensor ganz abgedeckt? Sind die Augen wirklich an?' },
+  { ueber: 0.85, text: 'Mehr als eine leitende Basis zulässt. Misst du am Punkt M statt an der Basis? Oder hat der Emitter keinen Kontakt zu GND?' },
+]} />
+
+## Reflex 2: Das Kippen
+
+Der **Neigungsschalter** ist nur ein Schalter, den eine rollende Kugel schließt. Miss zuerst mit dem Piepser, in welcher Lage er schließt.
+
+<Schaltbild plan="kippen" text="Derselbe Plan wie in Experiment 2.5, nur sitzt der Neigungsschalter S1 an der Stelle des Tasters." />
+
+<Checkliste id="bau-kippen" punkte={[
+  'USB ziehen. Mit <strong>•)))</strong> prüfen: In welcher Lage piept der Neigungsschalter?',
+  'Q2 in drei eigene Spalten, Emitter an GND, Kollektor an ein Spulenbein des Relais.',
+  '1N4007 über die Spule, <strong>Ring auf die 5-V-Seite</strong>.',
+  'Rote Schiene → Neigungsschalter → 1 kΩ → Basis von Q2. Den Schalter so stecken oder biegen, dass er offen ist, solange das Steckbrett liegt.',
+  'Zuletzt die Brücke vom 5V-Pin zum Spulenbein mit dem Ring. Ring und Brücke noch einmal prüfen, dann USB einstecken.',
+  'Steckbrett vorsichtig kippen oder den Schalter mit dem Finger neigen: Klick. Zurück: Klick.',
+]} />
+
+<Bestaetigung id="relais" titel="Relais reagiert" text="Beim Kippen klickt das Relais, beim Aufrichten klickt es zurück. Die Freilaufdiode sitzt mit dem Ring an 5V." />
+
+<Hinweis titel="Klickt es mehrmals?">
+In der Nähe der Kipplage hüpft die Kugel, und das Relais rattert kurz. Das ist kein Baufehler. Die gleiche Eigenart hat dein Taster, nur viel schneller. In Part 3 bringst du Buddy bei, darüber hinwegzusehen.
+</Hinweis>
+
+## Abnahmetest
+
+<Checkliste id="test" punkte={[
+  'Licht an, Buddy steht: Augen aus, kein Klick.',
+  'Hand über den Sensor: Augen an.',
+  'Hand bleibt, Buddy kippen: Augen bleiben an, Relais klickt.',
+  'Hand weg: Augen aus. Aufrichten: Klick.',
+  'Nach zwei Minuten beide Transistoren kurz anfassen: höchstens handwarm.',
+]} />
+
+<Bestaetigung id="abnahme" titel="Abnahme" text="Alle fünf Punkte des Abnahmetests sind bestanden." />
+
+## Was du gebaut hast
+
+<Merke>Buddy reagiert auf Licht und Lage, ganz ohne Programm: Sensor, Schwelle, Schalter, Wirkung. Genau so sind Reflexe aufgebaut.</Merke>
+
+<Hinweis titel="Aufbau stehen lassen">
+Lass die Augen für den Bosskampf stecken. Zieh aber die Brücke am 5V-Pin, wenn du nicht am Relais arbeitest. Dann liegt nirgends 5 V, wo du sie nicht erwartest.
+</Hinweis>

@@ -132,4 +132,16 @@ export const TEILE_BUDDY: Record<number, Teil[]> = {
     { teil: 'Taster 6 × 6 mm', menge: '2', ab: 'b-1-6', suche: 'Mikrotaster, Tactile Switch 4 Beine', zweck: 'Buddys Brust', produkt: 'im Sortiment' },
     { teil: 'Elektrolytkondensatoren 10 µF und 100 µF', menge: 'je 1', ab: 'b-1-6', suche: 'Elko 100 µF 16 V, Elko 10 µF', zweck: 'Das Herz glimmt nach', produkt: 'im Sortiment' },
   ],
+  2: [
+    { teil: 'Gleichrichterdiode 1N4007', menge: '1 (besser 2)', ab: 'b-2-1', suche: '1N4007, Diode DO-41', zweck: 'Einbahnstraße für Strom, später Schutz am Relais', produkt: 'im Sortiment' },
+    { teil: 'LEDs 5 mm in mehreren Farben', menge: '2 gleiche rote oder gelbe, 1 blaue oder weiße, insgesamt mindestens 4', ab: 'b-2-1', suche: 'LED Sortiment 5 mm', zweck: 'Durchlassspannungen vergleichen, binär zählen, Buddys Augen', produkt: 'im Sortiment' },
+    { teil: 'Fotowiderstand', menge: '1', ab: 'b-2-2', suche: 'LDR, Fotowiderstand, GL5528', zweck: 'Buddy merkt, ob es hell oder dunkel ist', produkt: 'im Sortiment' },
+    { teil: 'Thermistor 10 kΩ (NTC)', menge: '1', ab: 'b-2-2', suche: 'NTC 10k, Heißleiter, MF52-103', zweck: 'Wärme in eine Spannung verwandeln', produkt: 'im Sortiment' },
+    { teil: 'NPN-Transistor S8050 oder PN2222', menge: '2 (besser 3)', ab: 'b-2-3', suche: 'S8050 TO-92, PN2222 TO-92', zweck: 'Schaltet Augen und Relais', produkt: 'im Sortiment', hinweis: 'Vorsicht beim P2N2222A: Der heißt fast gleich, hat aber laut Datenblatt eine andere Reihenfolge der Beine.' },
+    { teil: 'Weitere Widerstände', menge: '4 × 220 Ω, 2 × 1 kΩ, 2 × 10 kΩ, 1 × 100 kΩ', ab: 'b-2-1', suche: 'Widerstand-Set 1/4 W', zweck: 'Vorwiderstände, Lichtteiler, Basiswiderstände', produkt: 'aus dem Sortiment aus Part 0' },
+    { teil: 'Logic-Level-MOSFET IRLZ44N', menge: '1', ab: 'b-2-4', suche: 'IRLZ44N TO-220', zweck: 'Schalten ohne Steuerstrom, in Part 6 für den Motor', produkt: 'meist extra kaufen', hinweis: 'Auf das L achten: Der IRFZ44N ist kein Logic-Level-Typ. Fertige Module (D4184) gehen für Part 6, aber nicht für die Messungen in Experiment 2.4. Fehlt er noch, kannst du 2.4 vor Part 6 nachholen.' },
+    { teil: 'Potentiometer 10 kΩ', menge: '1', ab: 'b-2-4', suche: 'Poti 10k linear, Trimmer 10k', zweck: 'Spannung am MOSFET von Hand einstellen', produkt: 'im Sortiment' },
+    { teil: '5-V-Relais (einzeln, nicht als Modul)', menge: '1', ab: 'b-2-5', suche: 'Relais 5V 1 Wechsler, SRD-05VDC-SL-C', zweck: 'Klickt, wenn Buddy umkippt', produkt: 'oft im Sortiment', hinweis: 'Auf dem Gehäuse muss 5 V oder 05VDC stehen. Ein fertiges Relaismodul hat Transistor und Diode schon eingebaut, dann gibt es in Experiment 2.5 nichts mehr zu bauen.' },
+    { teil: 'Neigungsschalter', menge: '1', ab: 'b-2-bau', suche: 'Tilt Switch, Kugelschalter, SW-520D', zweck: 'Buddy merkt, dass er umkippt', produkt: 'im Sortiment' },
+  ],
 };
