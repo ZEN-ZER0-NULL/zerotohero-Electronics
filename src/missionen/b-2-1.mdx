@@ -1,0 +1,118 @@
+---
+id: b-2-1
+abzeichen: Einbahnstraße
+checks:
+  - id: k1
+  - id: k2
+  - id: sperrt
+    hardware: true
+  - id: protokoll
+    hardware: true
+  - id: k3
+spick:
+  - t: "Diode"
+    v: "Lässt Strom nur in eine Richtung durch"
+  - t: "Ring auf der Diode"
+    v: "Kathode (−), kommt an GND"
+  - t: "1N4007"
+    v: "etwa 0,5 bis 0,8 V Durchlassspannung"
+  - t: "Rote LED"
+    v: "etwa 1,8 bis 2 V"
+  - t: "Blaue oder weiße LED"
+    v: "etwa 2,6 bis 3 V"
+  - t: "Diodentest"
+    v: "Zeichen Dreieck mit Balken. Rot an Anode, Schwarz an Kathode"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Protokoll from '../components/Protokoll.astro';
+
+Buddy soll Reflexe bekommen: Er soll auf Dunkelheit und Umkippen reagieren, ganz ohne Programm. Dafür brauchst du Bauteile, die mehr können als ein Widerstand. Das erste ist die **Diode**. Sie wird später verhindern, dass Buddys Relais seinen eigenen Schalter zerstört. Heute lernst du, was sie tut.
+
+**Du brauchst:** Bauplatz, eine Diode 1N4007 (schwarzes Röhrchen mit hellem Ring), eine rote und eine blaue oder weiße LED, einen Widerstand mit 1 kΩ, Multimeter. Buddys Herz darf stecken bleiben, such dir daneben freie Spalten.
+
+## Vorhersage
+
+Eine LED leuchtet nur richtig herum. Eine Diode leuchtet gar nicht. Woran könntest du trotzdem merken, ob sie richtig herum steckt? Und wird an ihr mehr oder weniger Spannung liegen als an der roten LED?
+
+## Theorie
+
+<Karte nr={1} titel="Eine Einbahnstraße für Strom">
+Eine **Diode** lässt Strom nur in eine Richtung durch. In **Durchlassrichtung** fließt er von der **Anode** zur **Kathode**. Andersherum, in **Sperrrichtung**, ist die Straße gesperrt. Du kennst das schon: Eine LED ist eine Diode, die dabei leuchtet. Bei der 1N4007 zeigt der helle **Ring** die Kathode.
+</Karte>
+
+<Schaltbild plan="diode" text="Links der Schaltplan: 3V3, Widerstand 1 kΩ, Diode, GND. Rechts die echte Diode mit Ring. Der Balken im Zeichen ist derselbe wie der Ring auf dem Bauteil." />
+
+<Merke>Der Ring ist die Kathode. Strom fließt nur zum Ring hin.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Richtung" fragen={[
+  { frage: 'Die Diode soll Strom vom 3V3-Pin nach GND durchlassen. Wohin zeigt der Ring?', richtig: 'Zu GND', falsch: ['Zum 3V3-Pin', 'Egal, eine Diode ohne Licht hat keine Richtung'], erklaerung: 'Strom fließt zum Ring hin. Er muss also auf der Seite von GND sitzen.' },
+]} />
+
+<Karte nr={2} titel="Die Durchlassspannung">
+Umsonst ist die Fahrt nicht. An einer leitenden Diode bleibt immer eine kleine Spannung liegen, die **Durchlassspannung**. Bei der 1N4007 sind es bei kleinen Strömen etwa 0,6 V, bei 1 A laut Datenblatt höchstens 1,1 V. LEDs brauchen mehr, und zwar je nach Farbe: Rot etwa 1,9 V, Blau und Weiß etwa 3 V. Anders als beim Widerstand ändert sie sich kaum, wenn mehr Strom fließt. Deshalb braucht auch eine Diode immer etwas, das den Strom begrenzt.
+</Karte>
+
+<Merke>Eine leitende Diode behält etwa 0,6 V für sich. LEDs behalten mehr, je nach Farbe.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Durchlassspannung" fragen={[
+  { frage: 'Diode und 1 kΩ hängen in Reihe an 3,3 V, die Diode leitet. Wie viel liegt am Widerstand?', richtig: 'Etwa 2,7 V', falsch: ['3,3 V', '0,6 V'], erklaerung: 'Maschenregel: 3,3 V − 0,6 V = 2,7 V bleiben für den Widerstand.' },
+  { frage: 'Die Diode steckt falsch herum. Was misst du direkt an ihr?', richtig: 'Fast die vollen 3,3 V, weil der Kreis dort unterbrochen ist', falsch: ['0,6 V, nur mit Minus davor', '0 V'], erklaerung: 'Eine sperrende Diode wirkt wie eine offene Stelle. Dort liegt die ganze Spannung, das kennst du aus Boss 1.' },
+]} />
+
+## Aufbau und Messung
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. 1 kΩ (braun-schwarz-rot) von der roten Schiene in eine freie Spalte stecken.',
+  'Die Diode in dieselbe Spalte, das Ende mit dem <strong>Ring</strong> in die blaue Schiene (GND).',
+  'USB einstecken, Multimeter auf <strong>V⎓</strong>. Rot in die Spalte, Schwarz an GND. Wert notieren.',
+  'USB ziehen, Diode <strong>umdrehen</strong> (Ring zum Widerstand), wieder messen.',
+  'USB ziehen, Diode durch die rote LED ersetzen (kurzes Bein an GND). Messen und notieren.',
+  'Dasselbe mit der blauen oder weißen LED. Sie leuchtet vielleicht nur schwach, das ist normal.',
+]} />
+
+<Bestaetigung id="sperrt" titel="Die Diode sperrt" text="Mit umgedrehter Diode habe ich fast die vollen 3,3 V an ihr gemessen, richtig herum viel weniger." />
+
+<Protokoll id="protokoll" titel="Messprotokoll: Drei Durchlassspannungen" typ="dioden" />
+
+## Der Diodentest
+
+<Karte nr={3} titel="Prüfen ohne Schaltung">
+Dein Multimeter kann Dioden auch allein prüfen. Stell es auf das Zeichen **Dreieck mit Balken** (oft beim Piepser, manchmal mit einer Taste umschalten). Das Gerät schickt einen kleinen Strom durch das Bauteil und zeigt die Durchlassspannung. Rot an die Anode, Schwarz an den Ring: etwa **0,5 bis 0,7 V**. Andersherum zeigt es **OL** oder **1**, also „kein Durchgang“. Zeigt es in beide Richtungen fast 0, ist die Diode kaputt.
+</Karte>
+
+<Merke>Diodentest: eine Richtung etwa 0,6 V, andere Richtung OL. Beides gleich heißt defekt.</Merke>
+
+<Spur fuer="entdecker" titel="Paar-Aufgabe">
+Eine Person hält eine Diode so, dass man den Ring nicht sieht. Die andere findet nur mit dem Diodentest heraus, wo der Ring sitzt. USB und Schaltung braucht ihr dafür nicht.
+</Spur>
+
+<Quiz id="k3" titel="Kurzcheck: Diodentest" fragen={[
+  { frage: 'Der Diodentest zeigt in einer Richtung 0,58 V und in der anderen OL. Was heißt das?', richtig: 'Die Diode ist in Ordnung', falsch: ['Die Diode ist kaputt, sie leitet nur einmal', 'Die Batterie des Multimeters ist leer'], erklaerung: 'Genau so soll es sein: Eine Richtung leitet, die andere sperrt.' },
+  { frage: 'Eine Diode zeigt in beide Richtungen 0,00 V. Was heißt das?', richtig: 'Sie ist durchgebrannt und leitet immer', falsch: ['Sie ist besonders gut', 'Sie steckt falsch herum'], erklaerung: 'Dann ist sie nur noch ein Stück Draht und keine Einbahnstraße mehr.' },
+]} />
+
+## Erklärung
+
+An der 1N4007 liegt weniger Spannung als an jeder LED, etwa 0,6 V. Rot braucht rund dreimal so viel, Blau und Weiß noch mehr. Und falsch herum verrät sich die Diode ganz ohne Licht: Die volle Spannung liegt an ihr, also ist der Kreis dort offen.
+
+## Typische Fehler
+
+| Symptom | Wahrscheinliche Ursache | Lösung |
+| --- | --- | --- |
+| In beiden Richtungen 3,3 V | Ein Bein steckt in der falschen Spalte | Spalten vergleichen |
+| In beiden Richtungen 0 V | Die Beine der Diode stecken in derselben Spalte, oder die Schiene hat keinen Strom | Umstecken, 3V3 gegen GND messen |
+| Diodentest zeigt bei blauer LED OL | Manche Multimeter liefern dafür zu wenig Spannung | Auf dem Steckbrett messen |
+
+<details>
+<summary><strong>Vertiefung: Warum ist die Farbe wichtig?</strong></summary>
+
+Blaues Licht trägt pro Lichtteilchen mehr Energie als rotes. Diese Energie muss jedes Elektron beim Weg durch die LED abgeben, und dafür braucht es mehr Spannung. Weiße LEDs sind meist blaue LEDs mit einer gelb leuchtenden Schicht darüber, deshalb liegen sie bei fast demselben Wert.
+
+Datenblatt zur Diode: [1N4007 von ON Semiconductor (PDF)](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/1N4007_Diode_ON%20Semiconductor.pdf). Bei kleinen Strömen steht der Wert dort nur als Kurve, deine Messung ist also genauer als unser „etwa“.
+</details>

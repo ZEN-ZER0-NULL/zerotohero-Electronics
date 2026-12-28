@@ -1,0 +1,96 @@
+---
+// Schaltpläne für Road to Buddy ab Part 2. Ein Plan pro Name, Zeichen wie in Experiment 0.6.
+// Widerstand liegend/stehend, LED, Diode, Transistor, MOSFET und Masse kommen aus den kleinen Funktionen unten.
+interface Props { plan: keyof typeof PLAENE; text: string; }
+const { plan, text } = Astro.props;
+
+const w = (d: string) => `<path d="${d}"/>`;                                     // Leitung
+const p = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="4.5" class="voll"/>`; // Knoten oder Anschluss
+const t = (x: number, y: number, s: string, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const gnd = (x: number, y: number) => w(`M${x - 18} ${y}H${x + 18}M${x - 12} ${y + 8}H${x + 12}M${x - 6} ${y + 16}H${x + 6}`);
+// Stehende Bauteile belegen y bis y + 60, liegende x bis x + 60. (x, y) ist der obere bzw. linke Anschluss.
+const rs = (x: number, y: number) => w(`M${x} ${y}v10M${x} ${y + 50}v10`) + `<rect x="${x - 11}" y="${y + 10}" width="22" height="40"/>`;
+const rl = (x: number, y: number) => w(`M${x} ${y}h10M${x + 50} ${y}h10`) + `<rect x="${x + 10}" y="${y - 11}" width="40" height="22"/>`;
+const diode = (x: number, y: number) => w(`M${x} ${y}v16M${x - 16} ${y + 16}h32l-16 26zM${x - 16} ${y + 42}h32M${x} ${y + 42}v18`);
+const dioHoch = (x: number, y: number) => w(`M${x} ${y}v18M${x - 16} ${y + 18}h32M${x - 16} ${y + 44}h32l-16 -26zM${x} ${y + 44}v16`);
+const led = (x: number, y: number) => diode(x, y) + w(`M${x + 20} ${y + 24}l14 -8m-6 0h6v6M${x + 22} ${y + 36}l14 -8m-6 0h6v6`);
+const ldr = (x: number, y: number) => rs(x, y) + w(`M${x - 38} ${y + 14}l18 9m-7 1l7 -1l-3 -7M${x - 38} ${y + 28}l18 9m-7 1l7 -1l-3 -7`);
+const ntc = (x: number, y: number) => rs(x, y) + w(`M${x - 22} ${y + 50}h8l28 -40`);
+// NPN: Basis links bei (x, y), Kollektor oben (x + 40, y - 40), Emitter unten (x + 40, y + 40)
+const npn = (x: number, y: number) => w(`M${x} ${y}h18M${x + 40} ${y - 40}v18L${x + 18} ${y - 8}M${x + 18} ${y + 8}L${x + 40} ${y + 22}v18`)
+  + `<path d="M${x + 18} ${y - 20}v40" stroke-width="5"/><path class="voll" d="M${x + 39} ${y + 21}l-13 -2l6 -9z"/><circle cx="${x + 27}" cy="${y}" r="29"/>`;
+// N-Kanal-MOSFET: Gate links bei (x, y), Drain oben (x + 44, y - 40), Source unten (x + 44, y + 40)
+const nmos = (x: number, y: number) => w(`M${x} ${y}h16M${x + 16} ${y - 18}v36M${x + 24} ${y - 22}v12M${x + 24} ${y - 6}v12M${x + 24} ${y + 10}v12M${x + 24} ${y - 16}h20v-24M${x + 24} ${y + 16}h20v24M${x + 24} ${y}h20v16`)
+  + `<path class="voll" d="M${x + 25} ${y}l10 -5v10z"/>`;
+const taster = (x: number, y: number) => w(`M${x} ${y}h14M${x + 46} ${y}h14M${x + 16} ${y - 12}h28M${x + 30} ${y - 12}v-12M${x + 22} ${y - 24}h16`) + `<circle cx="${x + 14}" cy="${y}" r="3" class="voll"/><circle cx="${x + 46}" cy="${y}" r="3" class="voll"/>`;
+const schalter = (x: number, y: number) => w(`M${x} ${y}h14l30 -16M${x + 46} ${y}h14`) + `<circle cx="${x + 14}" cy="${y}" r="3" class="voll"/><circle cx="${x + 46}" cy="${y}" r="3" class="voll"/>`;
+const spule = (x: number, y: number) => w(`M${x} ${y}v12M${x} ${y + 48}v12`) + `<rect x="${x - 24}" y="${y + 12}" width="48" height="36"/>` + w(`M${x - 24} ${y + 48}l48 -36`);
+
+const PLAENE = {
+  diode: { b: 470, h: 240, s: [
+    p(40, 30), t(10, 22, '3V3'), w('M40 30V40'), rs(40, 40), t(60, 76, 'R1 1 kΩ'), diode(40, 100), t(66, 134, 'D1 1N4007'), w('M40 160V190'), gnd(40, 190),
+    // Bauteil mit Ring
+    w('M230 90H270M370 90H410'), '<rect x="270" y="70" width="100" height="40" rx="5"/>', '<rect x="344" y="70" width="12" height="40" class="voll"/>',
+    t(230, 74, 'Anode (+)', 'middle'), t(414, 74, 'Kathode (−)', 'middle'), t(320, 136, 'Der Ring ist die Kathode', 'middle'), w('M250 170h110m-10 -7l10 7l-10 7'), t(306, 196, 'Strom nur in dieser Richtung', 'middle'),
+  ] },
+  sensor: { b: 480, h: 220, s: [
+    p(70, 24), t(30, 18, '3V3'), rs(70, 24), t(90, 60, 'R1 10 kΩ'), p(70, 96), w('M70 84V108H70M70 96H130'), t(136, 101, 'M (messen)'), ldr(70, 108), t(90, 144, 'Fotowiderstand'), gnd(70, 168),
+    p(310, 24), t(270, 18, '3V3'), rs(310, 24), t(330, 60, 'R1 10 kΩ'), p(310, 96), w('M310 84V108M310 96H370'), t(376, 101, 'M (messen)'), ntc(310, 108), t(332, 144, 'Thermistor'), gnd(310, 168),
+  ] },
+  to92: { b: 540, h: 200, s: [
+    '<path d="M50 90V40Q50 24 66 24H134Q150 24 150 40V90Z"/>', t(100, 62, 'S8050', 'middle'), w('M70 90V150M100 90V150M130 90V150'),
+    t(70, 172, 'E', 'middle'), t(100, 172, 'B', 'middle'), t(130, 172, 'C', 'middle'), t(100, 194, 'flache Seite zu dir', 'middle'),
+    npn(350, 85), w('M390 45V25M390 125V145'), t(342, 91, 'B (Basis)', 'end'), t(400, 34, 'C (Kollektor)'), t(400, 148, 'E (Emitter)'), t(380, 194, 'Schaltzeichen: Der Pfeil sitzt am Emitter', 'middle'),
+  ] },
+  transistor: { b: 440, h: 300, s: [
+    p(280, 22), t(240, 18, '3V3'), rs(280, 22), t(300, 58, 'R2 220 Ω'), led(280, 82), t(326, 118, 'LED'), w('M280 142V160'), npn(240, 200), t(292, 178, 'C'), t(292, 236, 'E'), t(226, 190, 'B'), t(320, 206, 'Q1 S8050'), w('M280 240V256'), gnd(280, 256),
+    p(20, 200), t(8, 186, '3V3'), w('M20 200H40'), taster(40, 200), w('M100 200H130'), rl(130, 200), t(160, 232, 'RB 10 kΩ', 'middle'), w('M190 200H240'),
+  ] },
+  verstaerkung: { b: 440, h: 270, s: [
+    p(280, 20), t(240, 18, '3V3'), w('M280 20V30'), '<circle cx="280" cy="48" r="18"/>', t(280, 53, 'mA', 'middle'), t(306, 53, 'Multimeter'), rs(280, 66), t(300, 102, 'R2 220 Ω'), npn(240, 166), t(292, 146, 'C'), t(292, 204, 'E'), t(226, 156, 'B'), w('M280 206V224'), gnd(280, 224),
+    p(60, 166), t(44, 152, '3V3'), w('M60 166H110'), rl(110, 166), t(140, 198, 'RB 100 kΩ', 'middle'), w('M170 166H240'),
+  ] },
+  mosfet: { b: 480, h: 300, s: [
+    p(310, 22), t(270, 18, '3V3'), rs(310, 22), t(330, 58, 'R2 220 Ω'), led(310, 82), t(356, 118, 'LED'), w('M310 142V160'), nmos(266, 200), t(320, 172, 'D'), t(320, 238, 'S'), t(262, 190, 'G', 'end'), t(332, 206, 'Q1 IRLZ44N'), w('M310 240V256'), gnd(310, 256),
+    p(70, 110), t(30, 106, '3V3'), w('M70 110V170'), '<rect x="59" y="170" width="22" height="60"/>', w('M70 230V256'), gnd(70, 256), t(8, 188, 'Poti'), t(2, 210, '10 kΩ'),
+    w('M160 200H84m10 -7l-10 7l10 7'), t(118, 190, 'P', 'middle'), rl(160, 200), t(190, 232, 'RG 10 kΩ', 'middle'), w('M220 200H266'),
+  ] },
+  to220: { b: 300, h: 210, s: [
+    '<rect x="100" y="12" width="100" height="40"/>', '<circle cx="150" cy="32" r="9"/>', '<rect x="100" y="52" width="100" height="66"/>', t(150, 90, 'IRLZ44N', 'middle'), w('M120 118V174M150 118V174M180 118V174'),
+    t(120, 196, 'G', 'middle'), t(150, 196, 'D', 'middle'), t(180, 196, 'S', 'middle'), t(212, 38, 'Metallfahne'),
+  ] },
+  relais: { b: 560, h: 300, s: [
+    p(290, 20), t(262, 18, '5V', 'middle'), w('M290 20V60'), p(290, 40), spule(290, 60), t(258, 96, 'K1 Spule', 'end'), w('M290 40H360V60'), dioHoch(360, 60), t(382, 96, 'D1 1N4007'), w('M360 120V140H290'), p(290, 140), w('M290 120V160'),
+    npn(250, 200), t(302, 176, 'C'), t(302, 236, 'E'), t(238, 190, 'B'), t(330, 206, 'Q1 S8050'), w('M290 240V256'), gnd(290, 256),
+    p(20, 200), t(8, 186, '3V3'), w('M20 200H40'), taster(40, 200), w('M100 200H130'), rl(130, 200), t(160, 232, 'RB 1 kΩ', 'middle'), w('M190 200H250'),
+    // Kontaktseite
+    p(500, 20), t(488, 18, '3V3', 'end'), w('M500 20V44l-20 34'), '<circle cx="500" cy="44" r="3" class="voll"/><circle cx="500" cy="82" r="3" class="voll"/>', t(510, 50, 'COM'), t(510, 88, 'NO'), w('M500 82V100'), rs(500, 100), t(520, 136, '220'), led(500, 160), w('M500 220V256'), gnd(500, 256),
+  ] },
+  logik: { b: 520, h: 280, s: [
+    t(20, 28, 'UND'), p(30, 70), t(16, 56, '3V3'), w('M30 70H40'), taster(40, 70), t(70, 100, 'A', 'middle'), w('M100 70H110'), taster(110, 70), t(140, 100, 'B', 'middle'), w('M170 70H200V84'), rs(200, 84), t(180, 122, '220 Ω', 'end'), led(200, 144), w('M200 204V240'), gnd(200, 240),
+    t(290, 28, 'ODER'), p(300, 90), t(286, 76, '3V3'), w('M300 90H330'), p(330, 90), w('M330 60V120M330 60H340M330 120H340'), taster(340, 60), t(415, 54, 'A'), taster(340, 120), t(415, 136, 'B'), w('M400 60H440V84M400 120H440'), p(440, 90), w('M440 60V126'), p(440, 120), rs(440, 126), t(460, 162, '220 Ω'), led(440, 186), w('M440 246V250'), gnd(440, 250),
+  ] },
+  augen: { b: 490, h: 320, s: [
+    p(80, 40), t(40, 36, '3V3'), rs(80, 40), t(100, 76, 'R1 10 kΩ'), w('M80 100V230'), p(80, 220), t(60, 214, 'M', 'end'), ldr(80, 226), t(100, 262, 'Fotowiderstand'), gnd(80, 286),
+    w('M80 220H130'), rl(130, 220), t(160, 202, 'RB 1 kΩ', 'middle'), w('M190 220H240'), npn(240, 220), t(292, 196, 'C'), t(292, 256, 'E'), t(226, 210, 'B'), t(320, 226, 'Q1 S8050'), w('M280 260V280'), gnd(280, 280),
+    p(280, 20), t(240, 18, '3V3'), w('M280 20V30M280 20H380V30'), rs(280, 30), t(262, 66, '220 Ω', 'end'), led(280, 90), t(262, 126, 'Auge 1', 'end'), rs(380, 30), t(398, 66, '220 Ω'), led(380, 90), t(424, 126, 'Auge 2'), w('M280 150V180M380 150V165H280'), p(280, 165),
+  ] },
+  kippen: { b: 470, h: 300, s: [
+    p(290, 20), t(262, 18, '5V', 'middle'), w('M290 20V60'), p(290, 40), spule(290, 60), t(258, 96, 'K1 Spule', 'end'), w('M290 40H360V60'), dioHoch(360, 60), t(382, 96, 'D1 1N4007'), w('M360 120V140H290'), p(290, 140), w('M290 120V160'),
+    npn(250, 200), t(302, 176, 'C'), t(302, 236, 'E'), t(238, 190, 'B'), t(330, 206, 'Q2 S8050'), w('M290 240V256'), gnd(290, 256),
+    p(20, 200), t(8, 182, '3V3'), w('M20 200H40'), schalter(40, 200), t(70, 232, 'S1', 'middle'), w('M100 200H130'), rl(130, 200), t(160, 232, 'RB2 1 kΩ', 'middle'), w('M190 200H250'),
+  ] },
+} as const;
+const bild = PLAENE[plan];
+---
+<figure class="schaltbild">
+  <svg viewBox={`0 0 ${bild.b} ${bild.h}`} role="img" aria-label={text} style={`max-width:${bild.b * 1.25}px`} set:html={bild.s.join('')} />
+  <figcaption class="leise klein">{text}</figcaption>
+</figure>
+
+<style>
+  .schaltbild { margin: 1.2rem 0; }
+  svg { width: 100%; height: auto; display: block; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
+  svg :global(text) { fill: currentColor; stroke: none; font-size: 15px; }
+  svg :global(.voll) { fill: currentColor; stroke-width: 1; }
+</style>

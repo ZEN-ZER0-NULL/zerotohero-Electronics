@@ -1,7 +1,7 @@
 ---
 // Messprotokoll: mehrere echte Messwerte werden gegeneinander geprüft.
 import Station from './Station.astro';
-interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich' | 'ohm' | 'reihe' | 'knoten' | 'teiler3' | 'led3' | 'farbring'; }
+interface Props { id: string; titel: string; typ: 'led-strom' | 'summe' | 'teiler' | 'kalibrierung' | 'vergleich' | 'ohm' | 'reihe' | 'knoten' | 'teiler3' | 'led3' | 'farbring' | 'dioden' | 'licht' | 'waerme' | 'verstaerkung'; }
 const { id, titel, typ } = Astro.props;
 
 const FELDER = {
@@ -55,6 +55,24 @@ const FELDER = {
     ['r1', 'R1 (oberer Widerstand)', 'Ω'],
     ['r2', 'R2 (unterer Widerstand)', 'Ω'],
     ['u2', 'Gemessene Spannung an R2', 'V'],
+  ],
+  dioden: [
+    ['ud', 'Spannung an der 1N4007 (Ring an GND)', 'V'],
+    ['ur', 'Spannung an der roten LED', 'V'],
+    ['ub', 'Spannung an der blauen oder weißen LED', 'V'],
+  ],
+  licht: [
+    ['hell', 'Spannung in der Mitte, helles Licht', 'V'],
+    ['dunkel', 'Spannung in der Mitte, Hand darüber', 'V'],
+  ],
+  waerme: [
+    ['kalt', 'Spannung in der Mitte, Raumtemperatur', 'V'],
+    ['warm', 'Spannung in der Mitte, nach 30 s zwischen den Fingern', 'V'],
+  ],
+  verstaerkung: [
+    ['rb', 'Gemessener Wert des Basiswiderstands', 'Ω'],
+    ['urb', 'Spannung am Basiswiderstand', 'V'],
+    ['ic', 'Strom in den Kollektor', 'mA'],
   ],
   teiler: [
     ['u', 'Spannung der Batterie', 'V'],
@@ -145,6 +163,33 @@ const FELDER = {
         const abw = Math.abs(summe - v.iges) / v.iges;
         if (abw <= 0.08) return s.bestehen(`${fmt(v.i1, 2)} mA + ${fmt(v.i2, 2)} mA = ${fmt(summe, 2)} mA, fast genau der Gesamtstrom von ${fmt(v.iges, 2)} mA. Knotenregel bestätigt: Was in einen Knoten hineinfließt, fließt auch wieder hinaus.`);
         return s.fehl(`${fmt(v.i1, 2)} mA + ${fmt(v.i2, 2)} mA = ${fmt(summe, 2)} mA, gemessen hast du aber ${fmt(v.iges, 2)} mA gesamt (${fmt(abw * 100, 0)} % Abweichung, erlaubt sind 8 %). Hast du jeden Strom wirklich in Reihe gemessen, mit dem Multimeter im selben mA-Bereich?`);
+      }
+      if (typ === 'dioden') {
+        if (v.ud > 3 || v.ur > 3.1) return s.fehl('Fast die vollen 3,3 V heißen: Das Bauteil sperrt oder hat keinen Kontakt. Steckt es falsch herum? Der Ring der Diode und das kurze Bein der LED gehören an GND.');
+        if (v.ud < 0.45 || v.ud > 0.85) return s.fehl(`${fmt(v.ud)} V passt nicht zu einer 1N4007, erwartet werden etwa 0,5 bis 0,8 V. Misst du direkt an den beiden Beinen der Diode, auf V⎓?`);
+        if (v.ur < 1.5 || v.ur > 2.3) return s.fehl(`${fmt(v.ur)} V passt nicht zu einer roten LED, erwartet werden etwa 1,6 bis 2,2 V. Ist es wirklich eine rote?`);
+        if (v.ub < 2.3 || v.ub > 3.2) return s.fehl(`${fmt(v.ub)} V passt nicht zu einer blauen oder weißen LED, erwartet werden etwa 2,5 bis 3,1 V. Leuchtet sie schwach? Dann steckt sie richtig herum, miss noch einmal direkt an den Beinen.`);
+        return s.bestehen(`Diode ${fmt(v.ud)} V, rote LED ${fmt(v.ur)} V, blaue oder weiße LED ${fmt(v.ub)} V. Jedes Bauteil hat seine eigene Durchlassspannung.`);
+      }
+      if (typ === 'licht') {
+        if (v.hell > 3.4 || v.dunkel > 3.4 || v.hell < 0 || v.dunkel < 0) return s.fehl('Die Mitte des Teilers kann nur zwischen 0 und etwa 3,3 V liegen. Steckt der Teiler an der 3,3-V-Schiene, und ist Schwarz an GND?');
+        if (v.dunkel < v.hell) return s.fehl('Bei dir sinkt die Spannung im Dunkeln. Dann sitzt der Fotowiderstand oben und der 10-kΩ-Widerstand unten. Tausch die beiden.');
+        if (v.dunkel - v.hell < 0.3) return s.fehl(`Der Unterschied ist nur ${fmt(v.dunkel - v.hell)} V. Leuchte für „hell“ mit der Handylampe direkt auf den Sensor und deck ihn für „dunkel“ ganz ab.`);
+        return s.bestehen(`Hell ${fmt(v.hell)} V, dunkel ${fmt(v.dunkel)} V. Der Unterschied von ${fmt(v.dunkel - v.hell)} V ist Buddys erstes „Sehen“.`);
+      }
+      if (typ === 'waerme') {
+        if (v.kalt > 3.2 || v.kalt < 0.1) return s.fehl('Fast 0 V oder fast 3,3 V heißen: Ein Teil hat keinen Kontakt. Prüfe, ob beide Bauteile in derselben Spalte enden.');
+        if (v.warm > v.kalt) return s.fehl('Bei dir steigt die Spannung mit der Wärme. Dann sitzt der Thermistor oben im Teiler. Tausch ihn mit dem 10-kΩ-Widerstand.');
+        if (v.kalt - v.warm < 0.05) return s.fehl('Kaum ein Unterschied. Halte den Kopf des Thermistors länger zwischen zwei Fingern, ohne die blanken Beine zu berühren.');
+        return s.bestehen(`Vorher ${fmt(v.kalt)} V, warm ${fmt(v.warm)} V. Wärme macht den Widerstand kleiner, deshalb sinkt die Spannung.`);
+      }
+      if (typ === 'verstaerkung') {
+        if (v.rb < 50000 || v.rb > 200000) return s.fehl('Der Basiswiderstand soll 100 kΩ haben (braun-schwarz-gelb). Trag den Wert in Ω ein, also etwa 100000.');
+        if (v.urb < 1.5 || v.urb > 3) return s.fehl(`${fmt(v.urb)} V am Basiswiderstand passen nicht, erwartet werden etwa 2,3 bis 2,7 V. Sitzt der Emitter an GND und der Widerstand zwischen 3,3 V und Basis?`);
+        const ib = (v.urb / v.rb) * 1000, b = v.ic / ib;
+        if (b < 40) return s.fehl(`Nur ${fmt(b, 0)}-fache Verstärkung. Typisch dafür: Kollektor und Emitter sind vertauscht. Prüfe die Pinbelegung im Datenblatt deines Transistors.`);
+        if (b > 600) return s.fehl(`${fmt(b, 0)}-fach ist zu viel für diesen Transistor. Hast du den Strom in µA statt in mA eingetragen?`);
+        return s.bestehen(`Basisstrom ${fmt(v.urb)} V / ${fmt(v.rb, 0)} Ω = ${fmt(ib * 1000, 1)} µA, Kollektorstrom ${fmt(v.ic)} mA. Das ist rund ${fmt(b, 0)}-mal so viel.`);
       }
       if (typ === 'teiler' || typ === 'teiler3') {
         const erwartet = (v.u * v.r2) / (v.r1 + v.r2);

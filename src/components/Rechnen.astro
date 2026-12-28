@@ -30,7 +30,7 @@ const { id, titel = 'Rechenaufgaben', typ, anzahl = 3 } = Astro.props;
   };
   const ohm = (r: number) => (r >= 1000 ? `${fmt(r / 1000, 2)} kΩ` : `${fmt(r, 1)} Ω`);
 
-  interface Aufgabe { text: string; frage: string; einheit: string; loesung: number; weg: string; }
+  interface Aufgabe { text: string; frage: string; einheit: string; loesung: number; weg: string; genau?: boolean; }
 
   const ARTEN: Record<string, () => Aufgabe> = {
     // ---------- Road to Buddy ----------
@@ -82,6 +82,33 @@ const { id, titel = 'Rechenaufgaben', typ, anzahl = 3 } = Astro.props;
       const t = (r * c) / 1e6;
       return { text: `Ein Kondensator mit ${c} µF entlädt sich über ${ohm(r)}.`, frage: 'Zeitkonstante τ = R × C =', einheit: 's', loesung: t,
         weg: `τ = R × C = ${fmt(r)} Ω × ${fmt(c / 1e6, 6)} F = ${fmt(t, 3)} s. Nach τ ist noch gut ein Drittel (etwa 37 %) der Anfangsspannung übrig, nach 5 τ fast nichts mehr.` };
+    },
+    basis() {
+      const rb = pick([1000, 2200, 4700, 10000, 22000]), hfe = pick([100, 120, 150, 200]);
+      const ib = (2.6 / rb) * 1000;
+      if (Math.random() < 0.5) return { text: `Die Basis eines NPN-Transistors hängt über ${ohm(rb)} an 3,3 V. Zwischen Basis und Emitter liegen 0,7 V.`, frage: 'Basisstrom I_B =', einheit: 'mA', loesung: ib,
+        weg: `Am Basiswiderstand liegt der Rest: 3,3 V − 0,7 V = 2,6 V. I_B = 2,6 V / ${fmt(rb)} Ω = ${fmt(ib / 1000, 6)} A = ${fmt(ib, 3)} mA.` };
+      return { text: `In die Basis fließen ${fmt(ib, 2)} mA. Der Transistor verstärkt ${hfe}-fach.`, frage: 'Höchstens möglicher Kollektorstrom I_C =', einheit: 'mA', loesung: Number(ib.toFixed(2)) * hfe,
+        weg: `I_C = Verstärkung × I_B = ${hfe} × ${fmt(ib, 2)} mA = ${fmt(Number(ib.toFixed(2)) * hfe, 1)} mA. Mehr als das lässt er nicht durch. Braucht die Last weniger, fließt auch nur das Wenige.` };
+    },
+    lichtteiler() {
+      const hell = Math.random() < 0.5, r2 = hell ? pick([500, 1000, 1500, 2000]) : pick([20000, 50000, 100000]);
+      const u = (3.3 * r2) / (10000 + r2);
+      return { text: `Ein Fotowiderstand hängt unten im Spannungsteiler, oben sitzen 10 kΩ, die Quelle hat 3,3 V. ${hell ? 'Im Hellen' : 'Im Dunkeln'} hat er ${ohm(r2)}.`, frage: 'Spannung in der Mitte =', einheit: 'V', loesung: u,
+        weg: `U2 = U × R2 / (R1 + R2) = 3,3 V × ${fmt(r2)} / ${fmt(10000 + r2)} = ${fmt(u, 3)} V.` };
+    },
+    binaer() {
+      const n = 1 + Math.floor(Math.random() * 15), bits = n.toString(2).padStart(4, '0');
+      const summe = [8, 4, 2, 1].filter((x) => n & x).join(' + ');
+      if (Math.random() < 0.5) return { text: `Auf den vier LEDs steht ${bits} (1 = an, 0 = aus).`, frage: 'Als normale Zahl:', einheit: '', loesung: n, genau: true,
+        weg: `Die Stellen sind 8, 4, 2, 1 wert. Bei ${bits} zählen: ${summe} = ${n}.` };
+      return { text: `Zeig die Zahl ${n} mit vier LEDs an.`, frage: 'Binär (vier Stellen aus 0 und 1):', einheit: '', loesung: Number(bits), genau: true,
+        weg: `Zerlege ${n} in 8, 4, 2 und 1: ${n} = ${summe}. Diese Stellen bekommen eine 1, die anderen eine 0: ${bits}.` };
+    },
+    hex() {
+      const a = 1 + Math.floor(Math.random() * 15), b = Math.floor(Math.random() * 16), h = (n: number) => n.toString(16).toUpperCase();
+      return { text: `Ein Sensor hat die Adresse 0x${h(a)}${h(b)}.`, frage: 'Als normale Zahl:', einheit: '', loesung: a * 16 + b, genau: true,
+        weg: `Die linke Stelle zählt 16er, die rechte 1er. ${h(a)} = ${a}, ${h(b)} = ${b}. ${a} × 16 + ${b} = ${a * 16 + b}.` };
     },
     vorwiderstand() {
       const led = pick([{ farbe: 'rote', uf: 1.8 }, { farbe: 'gelbe', uf: 2.0 }, { farbe: 'blaue', uf: 3.0 }]);
@@ -268,17 +295,17 @@ const { id, titel = 'Rechenaufgaben', typ, anzahl = 3 } = Astro.props;
       e.preventDefault();
       const w = zahl(input.value);
       if (Number.isNaN(w)) return s.melden('Bitte eine Zahl eingeben.', 'warnung');
-      const ok = Math.abs(w - a.loesung) <= Math.abs(a.loesung) * 0.02;
+      const ok = a.genau ? w === a.loesung : Math.abs(w - a.loesung) <= Math.abs(a.loesung) * 0.02;
       if (ok && !gezeigt) {
         n++;
         if (n >= anzahl) { s.bestehen(`Alle ${anzahl} Aufgaben richtig.`); n = 0; }
-        else s.melden(`Richtig: ${fmt(a.loesung, 2)} ${a.einheit}. Nächste Aufgabe.`, 'gut');
+        else s.melden(`Richtig${a.genau ? '' : `: ${fmt(a.loesung, 2)} ${a.einheit}`}. Nächste Aufgabe.`, 'gut');
         neu();
       } else if (ok && gezeigt) {
         s.melden('Richtig gerechnet. Weil du den Lösungsweg gesehen hast, kommt jetzt eine neue Aufgabe derselben Art.', 'warnung');
         neu();
       } else {
-        s.fehl(`Das stimmt noch nicht (erlaubt sind 2 % Abweichung). Prüfe die Einheiten: mA und A, kΩ und Ω.`);
+        s.fehl(a.genau ? 'Das stimmt noch nicht. Schreib dir den Wert jeder Stelle auf und zähl zusammen.' : `Das stimmt noch nicht (erlaubt sind 2 % Abweichung). Prüfe die Einheiten: mA und A, kΩ und Ω.`);
       }
     });
   });
