@@ -1,12 +1,9 @@
 ---
 import Basis from '../layouts/Basis.astro';
-import Klingel from '../components/Klingel.astro';
-import Roboter from '../components/Roboter.astro';
 import Buddy from '../components/Buddy.astro';
 import { KAMPAGNEN, ERWEITERUNGEN } from '../data/kampagne';
 import { SEITE, url } from '../config';
-const haupt = KAMPAGNEN.find((k) => !k.alt)!;
-const alte = KAMPAGNEN.filter((k) => k.alt);
+const haupt = KAMPAGNEN[0];
 ---
 <Basis>
   <section class="huelle held">
@@ -54,24 +51,6 @@ const alte = KAMPAGNEN.filter((k) => k.alt);
         </li>
       ))}
     </ul>
-
-    <h2 class="alt-titel">Alte Kurse</h2>
-    <p class="leise">Die ersten beiden Kurse bleiben spielbar. Viele Inhalte daraus stecken jetzt in Road to Buddy und seinen Erweiterungen.</p>
-    <div class="raster">
-      {alte.map((k) => (
-        <a class="kk" href={url(`kampagne/${k.id}`)} data-kk={k.id}>
-          <div class="kk-bild">{k.id === 'klingel' ? <Klingel legende={false} /> : <Roboter legende={false} />}</div>
-          <div class="kk-text">
-            <p class="kk-nr">Alter Kurs</p>
-            <h3>{k.titel}</h3>
-            <p class="kk-kurz">{k.kurz}</p>
-            <p class="leise klein" data-kk-stand></p>
-            <div class="balken klein-balken"><span data-kk-balken></span></div>
-            <span class="knopf zweit klein kk-knopf" data-kk-knopf>Kurs ansehen</span>
-          </div>
-        </a>
-      ))}
-    </div>
   </section>
 
   <section class="huelle willkommen">
@@ -99,15 +78,14 @@ const alte = KAMPAGNEN.filter((k) => k.alt);
     (document.querySelector('[data-kw-balken]') as HTMLElement).style.width = `${Math.round(anteil * 100)}%`;
     const weiter = document.querySelector<HTMLAnchorElement>('[data-kw-weiter]')!;
     if (Object.keys(z.missionen).length > 0) {
-      // Weiter in dem Kurs, in dem zuletzt etwas geschafft wurde. Ist er fertig, in der Hauptkampagne, dann in den alten Kursen.
+      // Weiter in dem Kurs, in dem zuletzt etwas geschafft wurde. Ist er fertig oder archiviert, in der Hauptkampagne.
       const zuletzt = Object.entries(z.missionen).sort((a, b) => (b[1].am ?? '').localeCompare(a[1].am ?? ''))[0]?.[0] ?? '';
       const kursVon = (id: string) => KAMPAGNEN.find((k) => missionenVon(k).some((m) => m.id === id))?.id;
       const offen = (kid: string) => { const m = aktuelleMission(kid); return m.bereit && !z.missionen[m.id] ? m : undefined; };
       const reihe = [kursVon(zuletzt), ...KAMPAGNEN.map((k) => k.id)].filter(Boolean) as string[];
       const kid = reihe.find((k) => offen(k));
       const m = kid ? offen(kid)! : undefined;
-      const k = KAMPAGNEN.find((x) => x.id === kid);
-      weiter.textContent = m ? `Weiter mit ${k?.alt ? `${k.titel}, ` : ''}${m.nr}: ${m.titel}` : 'Fortschritt ansehen';
+      weiter.textContent = m ? `Weiter mit ${m.nr}: ${m.titel}` : 'Fortschritt ansehen';
       weiter.href = m ? url(`mission/${m.id}`) : url('fortschritt');
       const buddyFertig = missionenVon(KAMPAGNEN[0]).every((x) => z.missionen[x.id]);
       document.querySelector('[data-kw-weiter-info]')!.textContent = buddyFertig
@@ -123,7 +101,7 @@ const alte = KAMPAGNEN.filter((k) => k.alt);
       el.querySelector('[data-kk-stand]')!.textContent = n === 0 ? `${l.length} Missionen spielbar` : `${n} von ${l.length} Missionen geschafft`;
       (el.querySelector('[data-kk-balken]') as HTMLElement).style.width = `${Math.round((n / Math.max(1, l.length)) * 100)}%`;
       const m = aktuelleMission(k.id);
-      el.querySelector('[data-kk-knopf]')!.textContent = n === 0 ? (k.alt ? 'Kurs ansehen' : 'Kampagne ansehen') : m.bereit && !z.missionen[m.id] ? `Weiter mit ${m.nr}` : (k.alt ? 'Kurs ansehen' : 'Kampagne ansehen');
+      el.querySelector('[data-kk-knopf]')!.textContent = n > 0 && m.bereit && !z.missionen[m.id] ? `Weiter mit ${m.nr}` : 'Kampagne ansehen';
     });
   }
   zeigen();
@@ -142,7 +120,6 @@ const alte = KAMPAGNEN.filter((k) => k.alt);
   .balken span { display: block; height: 100%; width: 0; background: var(--akzent); transition: width 0.6s; }
   .klein-balken { height: 6px; margin: 0.3rem 0 1rem; }
   .kampagnen { padding-top: 1rem; }
-  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.4rem; margin-top: 1.2rem; }
   .kk { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: center; padding: 1.2rem; border-radius: var(--radius); background: var(--flaeche-leicht); border: 1px solid var(--flaeche); color: var(--text); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
   .kk:hover, .kk:focus-visible { border-color: var(--akzent); }
   @media (max-width: 520px) { .kk { grid-template-columns: 1fr; } .kk-bild :global(svg) { max-width: 14rem; } }
@@ -152,7 +129,6 @@ const alte = KAMPAGNEN.filter((k) => k.alt);
   .kk-kurz { margin: 0 0 0.6rem; }
   .kk-knopf { pointer-events: none; }
   .geplant-titel { margin-top: 2.2rem; }
-  .alt-titel { margin-top: 3rem; }
   .kk.gross { margin-top: 1.2rem; max-width: 52rem; }
   .kk.gross .kk-bild :global(svg) { max-width: 18rem; }
   .geplant { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.9rem; }

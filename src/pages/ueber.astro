@@ -1,6 +1,6 @@
 ---
 import Basis from '../layouts/Basis.astro';
-import { SEITE, url } from '../config';
+import { ARCHIV, SEITE, url } from '../config';
 ---
 <Basis titel="Über das Projekt">
   <section class="huelle text seite">
@@ -9,15 +9,15 @@ import { SEITE, url } from '../config';
     <p>{SEITE.mission}</p>
     <p>
       Der Kurs ist kostenlos und für alle, die bei null anfangen. Statt Kapitel für Kapitel Theorie zu pauken, baust du
-      echte Geräte. Die erste Kampagne ist eine smarte Türklingel. Jedes Thema kommt genau dann, wenn die Klingel es braucht.
+      Buddy, einen kleinen Roboter für den Schreibtisch. Jedes Thema kommt genau dann, wenn Buddy es braucht.
     </p>
     <p>Willkommen und viel Spaß beim Lernen.</p>
 
     <h2>So funktioniert der Kurs</h2>
     <ul>
       <li><strong>Missionen</strong> sind kurz und enden mit einer Prüfung: Quiz, Rechenaufgabe, Simulator oder ein echter Messwert.</li>
-      <li><strong>Bosskämpfe</strong> am Ende eines Akts sind Fehlersuchen. Systematisch messen statt raten ist die wichtigste Fähigkeit in der Elektronik.</li>
-      <li><strong>Ohne Hardware</strong> kommst du im Simulator weiter. Das Teil der Klingel wird dann grau statt farbig.</li>
+      <li><strong>Bosskämpfe</strong> am Ende eines Parts sind Fehlersuchen. Systematisch messen statt raten ist die wichtigste Fähigkeit in der Elektronik.</li>
+      <li><strong>Ohne Hardware</strong> kommst du im Simulator weiter. Das Teil von Buddy wird dann grau statt farbig.</li>
       <li><strong>Prüfungen laufen im Browser.</strong> Sie helfen dir, Fehler zu erkennen, und sind kein amtliches Zertifikat.</li>
     </ul>
 
@@ -31,7 +31,13 @@ import { SEITE, url } from '../config';
     <h2>Sicherheit</h2>
     <p>
       Der Kurs arbeitet ausschließlich mit Kleinspannung aus Batterien, USB und Akkus. Netzspannung (230 V) ist tabu.
-      Die Sicherheitsregeln stehen in <a href={url('mission/m-0-2')}>Mission 0.2</a>.
+      Die Sicherheitsregeln stehen in <a href={url('mission/b-0-1')}>Experiment 0.1</a>.
+    </p>
+
+    <h2>Archivierte Kurse</h2>
+    <p>
+      Die ersten beiden Kurse, die smarte Türklingel und der Fahrroboter, sind nicht mehr Teil dieser Seite. Ihre Texte und
+      Programme liegen weiter <a href={ARCHIV}>im Archiv auf GitHub</a>.
     </p>
 
     <h2>Lizenz und Mitmachen</h2>

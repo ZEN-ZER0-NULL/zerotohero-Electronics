@@ -1,5 +1,5 @@
 ---
-// Die Kampagne als Leiterbahn: jeder Akt ein Lötpad, jede Mission ein kleines Pad.
+// Die Kampagne als Leiterbahn: jeder Part ein Lötpad, jede Mission ein kleines Pad.
 import { KAMPAGNEN } from '../data/kampagne';
 import { url } from '../config';
 interface Props { kampagne?: string; }
@@ -12,7 +12,7 @@ const k = KAMPAGNEN.find((x) => x.id === kid)!;
       <span class="pad" aria-hidden="true"></span>
       <details data-akt-details>
         <summary>
-          <span class="akt-titel">{kid === 'buddy' ? 'Part' : 'Akt'} {a.nr}: {a.titel}</span>
+          <span class="akt-titel">Part {a.nr}: {a.titel}</span>
           <span class="akt-teil">baut: {a.teilName}</span>
           <span class="akt-stand" data-akt-stand></span>
         </summary>

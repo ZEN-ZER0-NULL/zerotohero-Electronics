@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml"><img src="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml/badge.svg" alt="Veröffentlichung"></a>
-  <img src="https://img.shields.io/badge/spielbar-2_Kampagnen-a6e3a1?labelColor=2a2a2a" alt="Spielbar: zwei Kampagnen">
+  <img src="https://img.shields.io/badge/spielbar-Part_0_und_1-a6e3a1?labelColor=2a2a2a" alt="Spielbar: Part 0 und 1">
   <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-cba6f7?labelColor=2a2a2a" alt="Kostenlos, ohne Anmeldung">
   <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-a0a0a0?labelColor=2a2a2a" alt="Inhalte: CC BY-SA 4.0">
   <img src="https://img.shields.io/badge/Code-MIT-a0a0a0?labelColor=2a2a2a" alt="Code: MIT">
@@ -24,9 +24,9 @@
 
 Willkommen und viel Spaß beim Lernen.
 
-## Kampagne 1: Die smarte Türklingel
+## Road to Buddy
 
-> Am Ende hängt an deiner Tür eine selbst gebaute Klingel: Ein **ESP32-CAM** mit **18650-Akku** wacht auf Knopfdruck aus dem Tiefschlaf auf, macht ein Foto und schickt es an **Telegram** oder **Discord**. Ganz ohne Kabel.
+> Am Ende steht **Buddy** auf deinem Schreibtisch, ein kleiner Roboter mit **ESP32**: Er schaut dich an, reagiert auf Berührung, läuft am Akku, redet mit deinem Handy und erkennt Gesten mit einer KI, die ohne Internet auf ihm selbst läuft.
 
 Der Weg dorthin beginnt mit einer einzelnen LED.
 
@@ -34,63 +34,42 @@ Der Weg dorthin beginnt mit einer einzelnen LED.
 
 | | |
 | --- | --- |
-| **Neun Akte, neun Teile** | Jeder Akt baut ein Teil der Klingel. Auf der Startseite füllt sie sich Teil für Teil. |
+| **Elf Parts, ein Roboter** | Jeder Part baut ein Teil von Buddy. Auf der Startseite füllt er sich Teil für Teil. |
+| **Zwei Spuren** | Entdecker bekommen fertigen Code und schätzen, Konstrukteure rechnen und programmieren selbst. Beide bauen denselben Buddy. |
 | **Kleine Schritte** | Eine Erklärung, ein Merksatz, eine kurze Frage. Ein Spickzettel steht immer daneben. |
 | **Echte Prüfungen** | Quiz, Rechenaufgabe, Simulator oder ein Messwert von deinem eigenen Aufbau. |
-| **Bosskämpfe** | Am Ende jedes Akts wartet eine Fehlersuche: Etwas funktioniert nicht, und du findest heraus, warum. |
+| **Bosskämpfe** | Am Ende jedes Parts wartet eine Fehlersuche: Etwas funktioniert nicht, und du findest heraus, warum. |
 | **Auch ohne Hardware** | Wer die Bauteile noch nicht hat, kommt im Simulator weiter und holt die echten Prüfungen später nach. |
 | **Anpassbar** | Schriftgröße, Zeilenabstand, Bewegung und ein Fokusmodus lassen sich einstellen. |
 | **Kein Konto, kein Tracking** | Der Fortschritt bleibt in deinem Browser und lässt sich als Code sichern oder übertragen. |
 
 ## Lehrplan
 
-| Akt | Teil | Du lernst | Stand |
+| Part | Buddy bekommt | Du lernst | Stand |
 | :---: | --- | --- | :---: |
-| 0 | Grundplatte | Sicherheit, Steckbrett, Multimeter | ✅ |
-| 1 | Knopf | Stromkreis, Spannung, Strom, Masse, Ohmsches Gesetz, Reihe und parallel, Spannungsteiler, Leistung, Taster. Ergebnis: Klingel v0, die summt | ✅ |
-| 2 | Gehirn | Mikrocontroller (ESP32), erste Programme, Eingänge, Entprellen, Interrupts, Datenblätter finden und lesen | ✅ |
-| 3 | Stimme | WLAN, HTTP und APIs, Verschlüsselung, Zugangsdaten, Nachricht an Discord oder Telegram | ✅ |
-| 4 | Auge | Kamera, Pixel und Bytes, Foto verschicken, Transistor und PWM. Ergebnis: Klingel v1, die ein Foto schickt | ✅ |
-| 5 | Herz | Li-Ion-Akku und Sicherheit, erste Lötstellen, Laden, Spannungswandler, Kondensatoren. Ergebnis: Die Klingel läuft am Akku | ✅ |
-| 6 | Schlaf | Energiebudget, Strom messen, Tiefschlaf, Akkustand | ✅ |
-| 7 | Schalter | MOSFET, Selbsthalteschaltung, Ruhestrom fast null | ✅ |
-| 8 | Gehäuse | Löten, Lochraster, Gehäuse, Montage | ✅ |
+| 0 | Bauplatz | Sicherheit, Bauteile, Einheiten, Steckbrett, Multimeter, Schaltpläne | ✅ |
+| 1 | Herz | Stromkreis, Ohmsches Gesetz, Reihe und parallel, Spannungsteiler, Taster, Kondensator | ✅ |
+| 2 | Nervensystem | Diode, Sensorwiderstände, Transistor, MOSFET, Relais, Logik | 🔧 |
+| 3 | Gehirn | ESP32 programmieren, Ausgänge, Eingänge, Entprellen | 🔧 |
+| 4 | Gesicht | PWM, Farben, Schieberegister, LED-Matrix, Pegelwandler | 🔧 |
+| 5 | Sinne | ADC, Touch, UART, I²C, SPI, Ultraschall | 🔧 |
+| 6 | Kopf | Servo, Motoren, Stromspitzen, Töne, Zustandsautomat | 🔧 |
+| 7 | Akku und Schlaf | Löten, Li-Ion, Laden, Spannungsregler, Tiefschlaf | 🔧 |
+| 8 | Funk | WLAN, Webserver, MQTT, Uhrzeit, Updates, Sicherheit | 🔧 |
+| 9 | KI | Daten sammeln, trainieren, TinyML, Datenschutz | 🔧 |
+| 10 | Gehäuse | Strombudget, Lochraster, Gehäuse, eigene Erweiterung | 🔧 |
 
-✅ spielbar
+✅ spielbar · 🔧 in Arbeit
 
-## Kampagne 2: Der Fahrroboter
-
-> Ein Roboter auf zwei Rädern mit **ESP32** und Motortreiber **DRV8833**: Er folgt einer Linie, hält vor Hindernissen und lässt sich per Handy steuern. Hier lernst du Motoren, Sensoren und Regelung.
-
-| Akt | Teil | Du lernst | Stand |
-| :---: | --- | --- | :---: |
-| 0 | Werkbank | Ziel, Sicherheit mit bewegten Teilen | ✅ |
-| 1 | Motor | Gleichstrommotor, Anlaufstrom, H-Brücke, Datenblatt des Treibers, DRV8833 und PWM am ESP32 | ✅ |
-| 2 | Fahrwerk | Chassis, eine Versorgung für alles, Belastungstest, Anfahrrampen, Lenken | ✅ |
-| 3 | Augen | Infrarot-Reflexsensor, Kalibrieren und Hysterese, Ultraschall, Anhalteweg | ✅ |
-| 4 | Regler | Regelkreis, Zweipunktregler, P, PID mit Simulator, Einstellen am echten Roboter | ✅ |
-| 5 | Tacho | Encoder und Interrupts, Geschwindigkeit, Odometrie, Drehzahlregelung, Bosskampf | ✅ |
-| 6 | Funk | Eigenes WLAN und Webserver, Fernsteuerung, Notaus, Finale-Parcours | ✅ |
-
-✅ spielbar
-
-Neu dazu kommen ein 2WD-Fahrgestell mit zwei Getriebemotoren, ein DRV8833-Modul, zwei Liniensensoren (TCRT5000), ein Ultraschallsensor für 3,3 V (HC-SR04P) und zwei Gabellichtschranken als Encoder. ESP32-DevKit, Multimeter und die Akku-Versorgung kommen aus Kampagne 1. Am besten spielst du Kampagne 1 vorher komplett. Mission 0.1 von Kampagne 2 zeigt genau, welche Missionen aus Kampagne 1 du für welchen Akt brauchst.
+Der ausführliche Plan steht im [Lehrplan](docs/lehrplan-buddy-entwurf.md).
 
 ## Was du brauchst
 
-| Ab Akt | Teile |
-| :---: | --- |
-| 0 | Steckbrett MB102 (830 Kontakte), Steckbrücken, Digitalmultimeter mit Durchgangsprüfer und mA-Bereich |
-| 1 | Batteriehalter 2 × AA mit Schalter und 2 AA-Batterien, Widerstandssortiment (220 Ω, 1 kΩ, 2,2 kΩ, 10 kΩ), LEDs 5 mm, Taster 6 × 6 mm, aktiver Summer |
-| 2 | ESP32-DevKit (ESP-WROOM-32) und ein USB-Datenkabel |
-| 3 | nichts Neues, nur ein 2,4-GHz-WLAN und Discord oder Telegram |
-| 4 | ESP32-CAM mit Kamera OV2640 und Programmierplatine ESP32-CAM-MB |
-| 5 | 18650-Akku mit Halter, Lademodul TP4056 mit Schutzschaltung DW01, Buck-Boost-Wandler 3,3 V (TPS63070), Elko 1000 µF, Lötstation, Schutzbrille, Seitenschneider, USB-Netzteil 5 V |
-| 6 | nichts Neues: zwei 10-kΩ-Widerstände und ein Taster aus Akt 1 |
-| 7 | Schaltmodul Pololu Mini Pushbutton Power Switch LV (Artikel 2808). Der MOSFET steckt im Modul, ein Einzelteil brauchst du nicht. Dazu ein 10-kΩ-Widerstand aus Akt 1 |
-| 8 | Übungsplatine zum Löten, Lochrasterplatine 2,54 mm, Buchsenleisten 2,54 mm, Schaltdraht, Gehäuse aus Kunststoff mit IP65, wasserdichter Drucktaster 16 mm (tastend), klare Scheibe mit Silikon, Abstandshalter oder Schaumklebeband, Montagematerial |
+Für Part 0 und 1: ein ESP32-DevKit (38 Pin) mit USB-Datenkabel, zwei Steckbretter, Steckbrücken, ein Digitalmultimeter, eine 9-V-Batterie mit Clip, ein Widerstandssortiment, LEDs, Taster und Elkos mit 10 µF und 100 µF. Die Liste mit Mengen und Suchbegriffen steht im Kurs auf der Seite **Einkaufsliste** und wächst mit jedem Part.
 
-Die komplette Liste steht im Kurs auf der Seite **Einkaufsliste**, sortiert nach Akten. Dort stehen zu jedem Teil Menge, die Mission, ab der du es brauchst, übliche Suchbegriffe und, wo vorhanden, ein Link zu Roboter-Bausatz.de. Eine Suche filtert die Liste nach Teilnamen.
+## Archivierte Kurse
+
+Die ersten beiden Kurse, **Die smarte Türklingel** und **Der Fahrroboter**, sind nicht mehr Teil der Seite. Alle Missionen und Sketches bleiben in der Git-Historie: [zum Archiv](docs/archiv.md).
 
 ## Mitmachen
 
@@ -99,10 +78,7 @@ Fehler gefunden, eine Erklärung unverständlich oder Lust, eine Mission zu schr
 Am meisten hilft gerade:
 
 - [ ] **Testen mit echter Hardware.** Einige Messbereiche sind vorläufig und brauchen Werte von echten Aufbauten.
-- [ ] **Feedback zu Akt 2 bis 8.** Die Sketches sind syntaktisch geprüft, aber noch nicht auf jedem Board getestet.
 - [ ] **Feedback von Einsteigern.** Wo bist du hängen geblieben?
-- [ ] **Feedback zu Kampagne 2.** Vor allem: Welche DRV8833-Module und Fahrgestelle habt ihr, und wie sind ihre Pins beschriftet?
-- [ ] **Ideen für die Kampagnen danach.** Geplant sind Wetterstation, Roboterarm und ein lernender Roboterarm.
 
 ## Entstehung
 
@@ -149,7 +125,7 @@ Die Seite läuft dann unter http://localhost:4321.
 <details>
 <summary><strong>Technik</strong></summary>
 
-Statische Seite mit [Astro](https://astro.build) und MDX, ohne Server und ohne externe Dienste. Jede Mission ist eine MDX-Datei in `src/missionen/`, die Prüfungen sind wiederverwendbare Komponenten in `src/components/`. Die Firmware für jede Mission liegt in `firmware/`. Die Seite wird über GitHub Actions automatisch auf GitHub Pages veröffentlicht.
+Statische Seite mit [Astro](https://astro.build) und MDX, ohne Server und ohne externe Dienste. Jede Mission ist eine MDX-Datei in `src/missionen/`, die Prüfungen sind wiederverwendbare Komponenten in `src/components/`. Die Firmware liegt ab Part 3 in `firmware/`. Die Seite wird über GitHub Actions automatisch auf GitHub Pages veröffentlicht.
 </details>
 
 <details>

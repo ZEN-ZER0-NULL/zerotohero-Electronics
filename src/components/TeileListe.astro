@@ -1,21 +1,20 @@
 ---
-// Zeigt die Einkaufsliste für einen oder mehrere Akte.
-import { TEILE, TEILE_ROBOTER, TEILE_BUDDY } from '../data/teile';
+// Zeigt die Einkaufsliste für einen oder mehrere Parts.
+import { TEILE_BUDDY } from '../data/teile';
 import { KAMPAGNEN } from '../data/kampagne';
 import { url } from '../config';
 interface Props { akte: number[]; titel?: boolean; kampagne?: string; }
-const { akte, titel = true, kampagne = 'klingel' } = Astro.props;
-const LISTE = kampagne === 'roboter' ? TEILE_ROBOTER : kampagne === 'buddy' ? TEILE_BUDDY : TEILE;
-const wort = kampagne === 'buddy' ? 'Part' : 'Akt';
+const { akte, titel = true, kampagne = 'buddy' } = Astro.props;
+const LISTE = TEILE_BUDDY;
 const AKTE = KAMPAGNEN.find((k) => k.id === kampagne)!.akte;
 const MISSIONEN = AKTE.flatMap((a) => a.missionen);
 const missionNr = (id?: string) => MISSIONEN.find((m) => m.id === id)?.nr;
 ---
 {akte.filter((a) => LISTE[a]).map((a) => (
   <section class="teile" data-teile-akt>
-    {titel && <h3>{wort} {a}: {AKTE[a].titel}</h3>}
+    {titel && <h3>Part {a}: {AKTE[a].titel}</h3>}
     <table>
-      <thead><tr><th>Teil</th><th>Wofür</th><th>{kampagne === 'buddy' ? 'Woher' : 'Bei Roboter-Bausatz.de'}</th></tr></thead>
+      <thead><tr><th>Teil</th><th>Wofür</th><th>Woher</th></tr></thead>
       <tbody>
         {LISTE[a].map((t) => (
           <tr data-teil>

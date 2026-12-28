@@ -2,11 +2,11 @@
 
 Stand: 6. Dezember 2026 · Status: **freigegeben**, Vorwissen-Prüfung eingearbeitet. Part 0 und 1 werden ausgeschrieben, die übrigen Parts folgen.
 
-Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Projekt“ für die Türklingel. **Road to Buddy ist ab jetzt die eine Hauptkampagne.** Türklingel und Fahrroboter bleiben spielbar, wandern aber in einen Bereich „Alte Kurse“ (entschieden von Zen, 6. Dezember 2026). Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (Abschnitt 10).
+Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Projekt“ für die Türklingel. **Road to Buddy ist ab jetzt die eine Hauptkampagne.** Türklingel und Fahrroboter sind nicht mehr Teil der Seite. Sie liegen archiviert in der Git-Historie, siehe [Archiv](archiv.md) (entschieden von Zen, 28. Dezember 2026). Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (Abschnitt 10).
 
 ## Kurzfassung
 
-- **Eine Hauptkampagne, Road to Buddy:** Türklingel und Fahrroboter wandern unter „Alte Kurse“. Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (fahren, mehr Sinne, Sprache, Kamera, Smart Home).
+- **Eine Hauptkampagne, Road to Buddy:** Türklingel und Fahrroboter sind archiviert (siehe [Archiv](archiv.md)). Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (fahren, mehr Sinne, Sprache, Kamera, Smart Home).
 - **Ein bleibendes Endprojekt:** Buddy, ein KI-Begleiter-Roboter für den Schreibtisch. Er hat Augen aus einer LED-Matrix, einen Kopf auf einem Servo, Sinne, einen Akku, eine Verbindung zum Handy und eine kleine KI, die offline auf dem Gerät läuft.
 - **Elf Parts (0 bis 10).** Jeder Part baut ein Körperteil oder ein Modul von Buddy. Nach Part 4 kann Buddy blinzeln, nach Part 6 schaut er dich an, nach Part 9 erkennt er Gesten.
 - **Wirklich bei null:** Der Plan wurde Schritt für Schritt aus Sicht einer Person ohne jedes Vorwissen geprüft. Gefundene Lücken und wo sie geschlossen werden, stehen in Abschnitt 6.
@@ -463,7 +463,7 @@ Hinweis BSS138-Pegelwandler: Die Flanken sind langsamer, den SPI-Takt der Matrix
 | 10 | 5 | B 10 | Boss 10 |
 | **Summe** | **Start + 65** | **11** | **11** |
 
-Insgesamt 88 Missionen. Viele bestehende Missionen der Türklingel-Kampagne (Sicherheit, Steckbrett, Multimeter, Stromkreis, Ohm, Datenblatt, Programmieren, Entprellen, PWM, Li-Ion, Tiefschlaf, MOSFET, Löten) dienen als Vorlage und werden für Buddy angepasst.
+Insgesamt 88 Missionen. Viele bestehende Missionen der Türklingel-Kampagne (Sicherheit, Steckbrett, Multimeter, Stromkreis, Ohm, Datenblatt, Programmieren, Entprellen, PWM, Li-Ion, Tiefschlaf, MOSFET, Löten) dienen als Vorlage (siehe [Archiv](archiv.md)) und werden für Buddy angepasst.
 
 ## 10. Erweiterungs-Parts nach dem Finale
 
@@ -477,14 +477,14 @@ Road to Buddy endet nicht mit Part 10. Buddy ist so gebaut, dass er weiter wachs
 | **X4: Buddy sieht** | erkennt Gesichter oder Gegenstände | Kamera, Bilddaten, Bildklassifikation auf dem Gerät, Datenschutz bei Bildern | Türklingel-Kampagne (Auge) | „ESP32-S3 Kamera“ oder „ESP32-CAM“ |
 | **X5: Buddy und das Zuhause** | meldet Raumklima, schaltet über MQTT andere Geräte | Smart-Home-Anbindung, Automationen, Sicherheit im Heimnetz | Part 8 | keine Pflicht |
 
-Die Inhalte von X1 und X4 existieren zu großen Teilen schon in den alten Kursen. Sie werden dort nicht gelöscht, sondern für Buddy umetikettiert, wenn die Erweiterung geschrieben wird.
+Die Inhalte von X1 und X4 existieren zu großen Teilen schon in den archivierten Kursen (siehe [Archiv](archiv.md)). Sie werden von dort übernommen und für Buddy angepasst, wenn die Erweiterung geschrieben wird.
 
 Die Auswahl der Zusatzsensoren in X2 ist ein Vorschlag. Teile und 3,3-V-Tauglichkeit werden erst beim Schreiben geprüft. [Trainingswissen, nicht geprüft]
 
 ## 11. Technische Folgen (nach Freigabe)
 
 - Road to Buddy wird die Hauptkampagne auf der Startseite, mit eigener Fortschrittsgrafik: Buddy füllt sich Part für Part, wie bisher die Klingel. Erweiterungs-Parts erscheinen nach dem Finale als zusätzliche Module an Buddy.
-- Türklingel und Fahrroboter wandern in einen Bereich „Alte Kurse“. Ihre Missionen, IDs und der gespeicherte Fortschritt bleiben erhalten.
+- Türklingel und Fahrroboter sind archiviert (siehe [Archiv](archiv.md)). Ihre IDs `m-*` und `r-*` werden nicht neu vergeben, schon gesammelte XP bleiben erhalten.
 - Missions-IDs ändern sich nie (der gespeicherte Fortschritt hängt daran). Übernommene Missionen behalten ihre alte ID.
 - Schalter für die Spur (Entdecker / Konstrukteur) in den Einstellungen, Missionen bekommen Spur-Abschnitte.
 - Firmware je Part im Ordner `firmware/buddy-part-N`, Entdecker-Code mit markierten Stellschrauben.
