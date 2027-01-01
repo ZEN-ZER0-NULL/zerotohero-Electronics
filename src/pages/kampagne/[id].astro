@@ -1,7 +1,5 @@
 ---
 import Basis from '../../layouts/Basis.astro';
-import Klingel from '../../components/Klingel.astro';
-import Roboter from '../../components/Roboter.astro';
 import Buddy from '../../components/Buddy.astro';
 import KampagnenKarte from '../../components/KampagnenKarte.astro';
 import { KAMPAGNEN, kampagnenName, missionenVon } from '../../data/kampagne';
@@ -19,7 +17,7 @@ const akteBereit = k.akte.filter((a) => a.missionen.every((m) => m.bereit)).leng
 <Basis titel={kampagnenName(k)} beschreibung={k.kurz}>
   <section class="huelle held" data-kw-kampagne={k.id}>
     <div class="held-text">
-      <p class="leise klein"><a href={url('')}>Alle Kurse</a> / {k.alt ? 'Alter Kurs' : 'Hauptkampagne'}</p>
+      <p class="leise klein"><a href={url('')}>Alle Kurse</a> / Hauptkampagne</p>
       <h1>{k.ueberschrift}</h1>
       <p class="einstieg">{k.einstieg}</p>
       <div class="weiter">
@@ -28,16 +26,16 @@ const akteBereit = k.akte.filter((a) => a.missionen.every((m) => m.bereit)).leng
       </div>
       {k.voraussetzung && <p class="leise klein vor">Hilfreiches Vorwissen: {k.voraussetzung}</p>}
     </div>
-    {k.id === 'buddy' ? <Buddy /> : k.id === 'klingel' ? <Klingel /> : <Roboter />}
+    <Buddy />
   </section>
 
   <section class="huelle karte-bereich">
     <div class="text">
       <h2>{kampagnenName(k)}</h2>
       <p class="leise">
-        {k.akte.length} {k.id === 'buddy' ? 'Parts' : 'Akte'}, jeder baut ein Teil. Jede Mission endet mit einer Prüfung: einem Quiz, einer Rechnung oder einem
+        {k.akte.length} Parts, jeder baut ein Teil. Jede Mission endet mit einer Prüfung: einem Quiz, einer Rechnung oder einem
         echten Messwert. Ohne Hardware kommst du im Simulator weiter, das Teil leuchtet dann grau statt farbig.
-        {akteBereit < k.akte.length && ` Spielbar sind ${akteBereit} von ${k.akte.length} ${k.id === 'buddy' ? 'Parts' : 'Akten'}, die übrigen entstehen gerade.`}
+        {akteBereit < k.akte.length && ` Spielbar sind ${akteBereit} von ${k.akte.length} Parts, die übrigen entstehen gerade.`}
       </p>
     </div>
     <KampagnenKarte kampagne={k.id} />

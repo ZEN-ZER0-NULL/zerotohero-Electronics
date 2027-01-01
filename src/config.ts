@@ -6,6 +6,9 @@ export const SEITE = {
   repo: 'https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics', // Link zum GitHub-Repository
 };
 
+// Übersicht der archivierten Kurse (Türklingel, Fahrroboter).
+export const ARCHIV = `${SEITE.repo}/blob/main/docs/archiv.md`;
+
 /** Pfad relativ zur Basis der Seite (wichtig für GitHub Pages unter /repo-name/). */
 export function url(pfad = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
