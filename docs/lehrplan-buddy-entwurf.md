@@ -1,6 +1,6 @@
 # Entwurf: Road to Buddy, von null Wissen zum eigenen IoT-Projekt
 
-Stand: 6. Dezember 2026 · Status: **freigegeben**, Vorwissen-Prüfung eingearbeitet. Part 0 und 1 werden ausgeschrieben, die übrigen Parts folgen.
+Stand: 6. Dezember 2026 · Status: **freigegeben**, Vorwissen-Prüfung eingearbeitet. Part 0 bis 2 sind ausgeschrieben (Part 2 am 28. Dezember 2026, noch nicht mit echter Hardware getestet), die übrigen Parts folgen.
 
 Dieser Entwurf ersetzt den Strukturentwurf „Experimente zuerst, dann Mini-Projekt“ für die Türklingel. **Road to Buddy ist ab jetzt die eine Hauptkampagne.** Türklingel und Fahrroboter sind nicht mehr Teil der Seite. Sie liegen archiviert in der Git-Historie, siehe [Archiv](archiv.md) (entschieden von Zen, 28. Dezember 2026). Nach dem Finale wächst Buddy über Erweiterungs-Parts weiter (Abschnitt 10).
 
@@ -130,13 +130,13 @@ Legende Hardware: Steckbrett, Steckbrücken, USB-Kabel, Multimeter und ESP32 sin
 | E 2.1 | Diode: Einbahnstraße | Durchlassspannung der 1N4007 und der LEDs (rot bis weiß) messen und vergleichen. Diodentest am Multimeter |
 | E 2.2 | Sensoren als Widerstand | Fotowiderstand und Thermistor im Spannungsteiler: Spannung bei Hand drüber, bei Finger drauf |
 | E 2.3 | Transistor als Schalter | Erstes Datenblatt: Welches Bein ist E, B, C? S8050: kleiner Basisstrom schaltet großen Kollektorstrom. Verstärkung messen |
-| E 2.4 | MOSFET als Schalter | Logic-Level-MOSFET: Gate-Spannung gegen Schaltzustand, Gate braucht fast keinen Strom |
+| E 2.4 | MOSFET als Schalter | Logic-Level-MOSFET: Gate-Spannung mit einem Poti einstellen, gegen Schaltzustand messen, Gate braucht fast keinen Strom |
 | E 2.5 | Relais und Freilaufdiode | Der 5-V-Pin des ESP32 als zweite Quelle. Relais über Transistor. Warum die Diode? Erklärung über Induktion, Aufbau nur mit Diode |
 | E 2.6 | Binär, Hex und Logik | UND und ODER mit zwei Tastern und einer LED. Wahrheitstabelle, Zählen in Binär mit 4 LEDs, Hexadezimal als Kurzschrift (wird für I²C-Adressen gebraucht) |
 
 **Baustein B 2: Reflex.** Fotowiderstand im Teiler steuert über einen Transistor beide Augen-LEDs. Neigungsschalter plus Transistor schaltet das Relais. Abnahmetest: Augen an unter einer Hand, aus im Licht. Klick beim Kippen.
 **Boss 2:** Die Augen leuchten immer. Teiler falsch herum, Basiswiderstand fehlt, oder Transistor verkehrt eingesetzt (E, B, C vertauscht)?
-**Hardware:** 1N4007 (B), Fotowiderstand (B), Thermistor (B), S8050 oder PN2222 (B), 5-V-Relais (B, Spule an 5 V), Neigungsschalter (B), IRLZ44N oder D4184-Modul (K).
+**Hardware:** 1N4007 (B), Fotowiderstand (B), Thermistor (B), S8050 oder PN2222 (B), 5-V-Relais (B, Spule an 5 V), Neigungsschalter (B), Potentiometer 10 kΩ (B), IRLZ44N als Einzelteil (K, ein D4184-Modul reicht nur für Part 6).
 **Hinweis:** Fehlt der MOSFET noch, kann E 2.4 nach Part 6 nachgeholt werden. B 2 braucht ihn nicht.
 
 ---
@@ -414,7 +414,7 @@ Die Angaben gelten für die Chips laut üblichen Datenblättern. Module verschie
 | 5-V-Relais, Neigungsschalter | 2 |
 | 74HC595, 7-Segment 1-stellig | 2, 4 |
 | MAX7219-Matrix | 4 |
-| Potentiometer 10 kΩ | 5, 6 |
+| Potentiometer 10 kΩ | 2, 5, 6 |
 | GY-521, RC522 mit Karten, HC-SR04, HC-SR501 | 5, 9 |
 | Servo SG90, Schrittmotor mit ULN2003, DC-Motor mit Flügel, passiver Summer | 6 |
 | Netzteilmodul fürs Steckbrett, 9-V-Netzteil | 6 |

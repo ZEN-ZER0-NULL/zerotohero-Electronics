@@ -64,6 +64,7 @@ Text der Mission …
 | `Rechnen` | Rechenaufgaben mit Zufallswerten: `vorwiderstand`, `strom`, `reihe`, `parallel`, `teiler`, `leistung` |
 | `Protokoll` | Mehrere echte Messwerte werden gegeneinander geprüft: `led-strom`, `summe`, `teiler` |
 | `Messplatz` | Klickbarer Schaltplan mit virtuellem Multimeter, für Messaufgaben oder Fehlersuche |
+| `Schaltbild` | Fertige Schaltpläne für Road to Buddy (`plan="transistor"` usw.), neue Pläne in der Datei selbst ergänzen |
 | `KreisSim` | Mini-Simulator für den ersten Stromkreis |
 | `Steckbrett` | Trainer: Welche Löcher sind verbunden? |
 | `Multimeter` | Trainer: Messart und Buchse wählen |

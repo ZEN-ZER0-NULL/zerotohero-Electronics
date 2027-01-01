@@ -1,0 +1,63 @@
+---
+id: b-2-boss
+abzeichen: Nervenarzt
+checks:
+  - id: methode
+  - id: augen
+  - id: relais
+spick:
+  - t: "Reihenfolge"
+    v: "Quelle → Sensor (Punkt M) → Basis → Kollektor → Last"
+  - t: "Intakt, hell"
+    v: "M unter 0,6 V, Augen aus"
+  - t: "Intakt, dunkel"
+    v: "Basis etwa 0,7 V, Kollektor fast 0 V, Augen an"
+  - t: "Transistor sperrt"
+    v: "Basis unter 0,6 V, kein Strom im Kollektor"
+  - t: "Relais angezogen"
+    v: "An der Spule fast 5 V"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Logdiagnose from '../components/Logdiagnose.astro';
+
+Buddys Augen leuchten immer, auch in der prallen Sonne. Und das Relais schweigt. Jetzt stecken mehr Bauteile in der Schaltung als in Part 1, und wildes Umstecken hilft noch weniger. Du gehst dem Signal nach, Schritt für Schritt, wie eine Nervenärztin oder ein Nervenarzt.
+
+## Die Methode
+
+<Karte nr={1} titel="Dem Signal folgen">
+Ein Reflex ist eine Kette: **Sensor → Schwelle → Schalter → Wirkung**. Miss an jeder Station gegen GND und frag: Ist es hier noch richtig? Stimmt der Punkt M, aber die Basis nicht, liegt der Fehler dazwischen. Stimmt die Basis, aber der Kollektor nicht, ist es der Transistor. So halbierst du mit jeder Messung die Zahl der Verdächtigen.
+</Karte>
+
+<Merke>Miss entlang der Kette. Der Fehler sitzt zwischen dem letzten richtigen und dem ersten falschen Wert.</Merke>
+
+<Quiz id="methode" titel="Aufwärmen: Wo suchst du?" fragen={[
+  { frage: 'Dunkel: M hat 2,9 V, die Basis 0,0 V, die Augen sind aus. Wo sitzt der Fehler?', richtig: 'Zwischen M und Basis, am Basiswiderstand', falsch: ['Am Fotowiderstand', 'An den LEDs'], erklaerung: 'M ist richtig, die Basis nicht. Der Fehler liegt dazwischen.' },
+  { frage: 'Dunkel: Die Basis hat 0,7 V, der Kollektor fast 0 V, trotzdem bleiben beide Augen dunkel. Was ist sicher in Ordnung?', richtig: 'Sensor, Basiswiderstand und Transistor', falsch: ['Die LEDs', 'Nichts, man muss alles tauschen'], erklaerung: 'Bis zum Kollektor stimmt alles. Es bleibt der Weg von 3V3 über Widerstände und LEDs.' },
+]} />
+
+## Runde 1: Die Augen
+
+<Logdiagnose id="augen" titel="Bosskampf Runde 1: Die Augen spinnen" anzahl={4} faelle={[
+  { symptom: 'Die Augen leuchten im Hellen und gehen im Dunkeln aus.', log: 'Hell:   M = 2,1 V\nDunkel: M = 0,3 V\nBasis folgt M, Transistor schaltet', richtig: 'Der Teiler ist falsch herum: Fotowiderstand oben, 10 kΩ unten', falsch: ['Der Transistor ist kaputt', 'Die LEDs sind verpolt'], erklaerung: 'Im Dunkeln soll M steigen, hier sinkt es. Fotowiderstand und 10 kΩ tauschen.' },
+  { symptom: 'Die Augen leuchten immer.', log: 'Hell:   M = 1,5 V, Basis = 0,7 V\nDunkel: M = 1,9 V, Basis = 0,7 V\nR1: braun-schwarz-rot', richtig: 'R1 hat 1 kΩ statt 10 kΩ, M sinkt auch im Hellen nicht unter 0,6 V', falsch: ['Der Fotowiderstand hat keinen Kontakt', 'Der Basiswiderstand fehlt'], erklaerung: 'M ändert sich mit dem Licht, der Sensor lebt also. Aber R1 ist zu klein, deshalb bleibt M immer über der Schwelle.' },
+  { symptom: 'Die Augen leuchten immer, Licht ändert gar nichts.', log: 'Hell:   M = 0,9 V, Basis = 0,7 V\nDunkel: M = 0,9 V, Basis = 0,7 V\nR1: braun-schwarz-orange', richtig: 'Der Fotowiderstand hat keinen Kontakt', falsch: ['R1 ist zu klein', 'Der Teiler ist falsch herum'], erklaerung: 'M reagiert überhaupt nicht auf Licht. Ohne Fotowiderstand fließt der Strom aus R1 immer in die Basis.' },
+  { symptom: 'Die Augen leuchten immer.', log: 'Hell: M = 0,3 V, Basis = 0,3 V\nKollektor gegen GND: 0,00 V\nTransistor frisch umgesteckt', richtig: 'Kollektor und Emitter stecken in derselben Spalte, der Transistor ist überbrückt', falsch: ['Der Fotowiderstand ist verpolt', 'R1 ist zu groß'], erklaerung: 'Die Basis sagt „aus“, trotzdem liegt der Kollektor genau auf GND. Der Strom fließt am Transistor vorbei. Einen verpolten Fotowiderstand gibt es nicht.' },
+  { symptom: 'Die Augen bleiben immer dunkel.', log: 'Dunkel: M = 2,9 V\nBasis = 0,0 V\nKollektor = 1,8 V', richtig: 'Der Basiswiderstand hat keinen Kontakt', falsch: ['Es ist nicht dunkel genug', 'Die LEDs sind kaputt'], erklaerung: 'M ist hoch genug, aber an der Basis kommt nichts an. Der Fehler liegt dazwischen.' },
+  { symptom: 'Im Dunkeln glimmen beide Augen nur schwach.', log: 'Basis = 0,7 V\nKollektor gegen GND: 1,5 V statt fast 0 V\nAufdruck: P2N2222A, eingebaut wie ein S8050', richtig: 'Kollektor und Emitter sind vertauscht, dieser Typ hat eine andere Pinbelegung', falsch: ['Der 3V3-Pin liefert zu wenig Spannung', 'Der Fotowiderstand ist zu groß'], erklaerung: 'Verkehrt herum verstärkt ein Transistor kaum noch. Beim P2N2222A sind C und E gegenüber dem S8050 vertauscht.' },
+  { symptom: 'Im Dunkeln leuchtet nur ein Auge.', log: 'Kollektor = 0,1 V\nAuge 1: 1,9 V an der LED\nAuge 2: 3,2 V an der LED', richtig: 'Auge 2 ist verpolt oder defekt', falsch: ['Der Transistor schafft nur eine LED', 'R1 ist zu groß'], erklaerung: 'Die volle Spannung an einem Bauteil heißt: Dort ist der Kreis offen. Das kennst du aus Boss 1.' },
+]} />
+
+## Runde 2: Das Relais
+
+<Logdiagnose id="relais" titel="Bosskampf Runde 2: Es klickt nicht" anzahl={3} faelle={[
+  { symptom: 'Beim Kippen klickt nichts, und Q2 wird heiß.', log: 'Basis Q2 = 0,8 V\nSpannung an der Spule: 0,9 V\nDiode: Ring zeigt zum Kollektor', richtig: 'Die Freilaufdiode ist verpolt und schließt die Spule kurz', falsch: ['Die Spule ist zu stark', 'Der Neigungsschalter klemmt'], erklaerung: 'An der Spule bleibt nur die Durchlassspannung der Diode. Sofort USB ziehen, Diode umdrehen und den Transistor danach prüfen.' },
+  { symptom: 'Beim Kippen klickt nichts, alles bleibt kühl.', log: 'Basis Q2 = 0,7 V\nKollektor Q2 = 0,1 V\nSpannung an der Spule: 3,2 V', richtig: 'Die Spule hängt an 3V3 statt am 5V-Pin', falsch: ['Der Transistor ist kaputt', 'Die Freilaufdiode fehlt'], erklaerung: 'Der Transistor schaltet richtig. Aber 3,2 V reichen einem 5-V-Relais nicht sicher zum Anziehen.' },
+  { symptom: 'Beim Kippen klickt nichts.', log: 'Vor dem Neigungsschalter: 3,3 V\nHinter dem Neigungsschalter, gekippt: 0,0 V\nPiepser am Schalter, andersherum gekippt: piept', richtig: 'Der Neigungsschalter sitzt falsch herum und öffnet beim Kippen', falsch: ['Die 5 V fehlen', 'Der Basiswiderstand ist zu groß'], erklaerung: 'Der Schalter funktioniert, aber in der anderen Lage. Umdrehen genügt.' },
+  { symptom: 'Das Relais klickte einmal. Seitdem ist es dauernd angezogen.', log: 'Basis Q2, nicht gekippt: 0,0 V\nKollektor Q2 gegen GND: 0,0 V\nDiode an der Spule: nicht vorhanden', richtig: 'Ohne Freilaufdiode hat die Spannungsspitze den Transistor zerstört', falsch: ['Das Relais ist festgeklebt', 'Der Neigungsschalter hängt'], erklaerung: 'Die Basis sagt „aus“, der Transistor leitet trotzdem. Er ist durchgebrannt. Transistor tauschen und diesmal die Diode einbauen.' },
+]} />
+
+## Was du mitnimmst
+
+Du kannst jetzt eine Schaltung mit mehreren Stufen prüfen, ohne zu raten. Buddy hat ein Herz und Reflexe, aber er kann noch nichts lernen, zählen oder entscheiden. Dafür braucht er ein **Gehirn**. In Part 3 schreibst du dein erstes Programm für das ESP32, das die ganze Zeit schon auf deinem Steckbrett sitzt.

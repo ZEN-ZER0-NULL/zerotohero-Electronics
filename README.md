@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml"><img src="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml/badge.svg" alt="Veröffentlichung"></a>
-  <img src="https://img.shields.io/badge/spielbar-Part_0_und_1-a6e3a1?labelColor=2a2a2a" alt="Spielbar: Part 0 und 1">
+  <img src="https://img.shields.io/badge/spielbar-Part_0_bis_2-a6e3a1?labelColor=2a2a2a" alt="Spielbar: Part 0 bis 2">
   <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-cba6f7?labelColor=2a2a2a" alt="Kostenlos, ohne Anmeldung">
   <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-a0a0a0?labelColor=2a2a2a" alt="Inhalte: CC BY-SA 4.0">
   <img src="https://img.shields.io/badge/Code-MIT-a0a0a0?labelColor=2a2a2a" alt="Code: MIT">
@@ -49,7 +49,7 @@ Der Weg dorthin beginnt mit einer einzelnen LED.
 | :---: | --- | --- | :---: |
 | 0 | Bauplatz | Sicherheit, Bauteile, Einheiten, Steckbrett, Multimeter, Schaltpläne | ✅ |
 | 1 | Herz | Stromkreis, Ohmsches Gesetz, Reihe und parallel, Spannungsteiler, Taster, Kondensator | ✅ |
-| 2 | Nervensystem | Diode, Sensorwiderstände, Transistor, MOSFET, Relais, Logik | 🔧 |
+| 2 | Nervensystem | Diode, Sensorwiderstände, Transistor, MOSFET, Relais, Logik | ✅ |
 | 3 | Gehirn | ESP32 programmieren, Ausgänge, Eingänge, Entprellen | 🔧 |
 | 4 | Gesicht | PWM, Farben, Schieberegister, LED-Matrix, Pegelwandler | 🔧 |
 | 5 | Sinne | ADC, Touch, UART, I²C, SPI, Ultraschall | 🔧 |
@@ -65,7 +65,7 @@ Der ausführliche Plan steht im [Lehrplan](docs/lehrplan-buddy-entwurf.md).
 
 ## Was du brauchst
 
-Für Part 0 und 1: ein ESP32-DevKit (38 Pin) mit USB-Datenkabel, zwei Steckbretter, Steckbrücken, ein Digitalmultimeter, eine 9-V-Batterie mit Clip, ein Widerstandssortiment, LEDs, Taster und Elkos mit 10 µF und 100 µF. Die Liste mit Mengen und Suchbegriffen steht im Kurs auf der Seite **Einkaufsliste** und wächst mit jedem Part.
+Für Part 0 und 1: ein ESP32-DevKit (38 Pin) mit USB-Datenkabel, zwei Steckbretter, Steckbrücken, ein Digitalmultimeter, eine 9-V-Batterie mit Clip, ein Widerstandssortiment, LEDs, Taster und Elkos mit 10 µF und 100 µF. Für Part 2 kommen Dioden, Sensorwiderstände, Transistoren, ein MOSFET und ein Relais dazu. Die Liste mit Mengen und Suchbegriffen steht im Kurs auf der Seite **Einkaufsliste** und wächst mit jedem Part.
 
 ## Archivierte Kurse
 

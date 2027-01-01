@@ -1,0 +1,149 @@
+---
+id: b-2-3
+abzeichen: Kleiner Strom, große Wirkung
+checks:
+  - id: k1
+  - id: k2
+  - id: beine
+    hardware: true
+  - id: schaltet
+    hardware: true
+  - id: rechnen
+    spur: konstrukteur
+  - id: verstaerkung
+    hardware: true
+spick:
+  - t: "Anschlüsse"
+    v: "B = Basis (Steuerung), C = Kollektor (Strom rein), E = Emitter (Strom raus, an GND)"
+  - t: "S8050, flache Seite zu dir"
+    v: "links E, Mitte B, rechts C. Im Datenblatt prüfen!"
+  - t: "Basis–Emitter"
+    v: "leitet ab etwa 0,6 bis 0,7 V"
+  - t: "Basiswiderstand"
+    v: "Pflicht. Ohne ihn geht der Transistor kaputt"
+  - t: "Verstärkung"
+    v: "I<sub>C</sub> = Verstärkung × I<sub>B</sub>, oft 100- bis 300-fach"
+---
+import Merke from '../components/Merke.astro';
+import Karte from '../components/Karte.astro';
+import Quiz from '../components/Quiz.astro';
+import Checkliste from '../components/Checkliste.astro';
+import Hinweis from '../components/Hinweis.astro';
+import Spur from '../components/Spur.astro';
+import Schaltbild from '../components/Schaltbild.astro';
+import Bestaetigung from '../components/Bestaetigung.astro';
+import Rechnen from '../components/Rechnen.astro';
+import Protokoll from '../components/Protokoll.astro';
+
+Buddys Lichtsensor liefert eine Spannung, aber kaum Strom. Für zwei Augen-LEDs reicht das nicht. Buddy braucht ein Bauteil, das einen **kleinen** Strom bemerkt und damit einen **großen** schaltet: einen **Transistor**. In einem Computerchip stecken Milliarden davon. Du fängst mit einem an.
+
+**Du brauchst:** Bauplatz, einen NPN-Transistor S8050 (oder PN2222), rote LED, Taster, Widerstände mit 220 Ω, 10 kΩ und 100 kΩ (braun-schwarz-gelb), Multimeter.
+
+## Vorhersage
+
+Durch die LED fließen gleich etwa 6 mA. Was glaubst du, wie viel Strom der Transistor an seinem Steuereingang braucht, um das zu schalten: genauso viel, die Hälfte oder viel weniger?
+
+## Theorie
+
+<Karte nr={1} titel="Ein Ventil für Strom">
+Ein **NPN-Transistor** hat drei Beine. Vom **Kollektor (C)** zum **Emitter (E)** führt der Weg für den großen Strom. Die **Basis (B)** ist das Ventil: Fließt ein kleiner Strom in die Basis und zum Emitter hinaus, öffnet sich der große Weg. Fließt keiner, ist er zu. Der Weg Basis–Emitter verhält sich dabei wie die Diode aus Experiment 2.1: Er leitet ab etwa **0,6 bis 0,7 V**. Darunter passiert nichts. Da ist sie, die Grenze, die Buddy noch fehlte.
+</Karte>
+
+<Merke>Kleiner Strom in die Basis öffnet den großen Weg vom Kollektor zum Emitter. Unter etwa 0,6 V bleibt er zu.</Merke>
+
+<Quiz id="k1" titel="Kurzcheck: Transistor" fragen={[
+  { frage: 'An der Basis liegen 0,3 V. Leuchtet die LED am Kollektor?', richtig: 'Nein, unter etwa 0,6 V fließt kein Basisstrom', falsch: ['Ja, aber schwächer', 'Ja, der Strom kommt ja vom 3V3-Pin'], erklaerung: 'Basis und Emitter verhalten sich wie eine Diode. Unterhalb ihrer Durchlassspannung bleibt der Transistor zu.' },
+  { frage: 'Woher kommt der Strom, der die LED zum Leuchten bringt?', richtig: 'Aus dem 3V3-Pin, der Transistor gibt nur den Weg frei', falsch: ['Aus der Basis', 'Der Transistor erzeugt ihn'], erklaerung: 'Der Transistor ist ein Ventil, keine Quelle.' },
+]} />
+
+<Karte nr={2} titel="Der Basiswiderstand ist Pflicht">
+Basis und Emitter sind innen eine Diode. Und eine Diode begrenzt den Strom nicht selbst. Hängst du die Basis direkt an 3,3 V, fließt viel zu viel, und der Transistor stirbt. Deshalb kommt vor die Basis immer ein **Basiswiderstand**. Bei 10 kΩ bleiben für ihn 3,3 V − 0,7 V = 2,6 V, also fließen nur 0,26 mA. Verstärkt der Transistor 100-fach, könnte er damit bis zu 26 mA schalten. Die LED braucht nur 6 mA. Das reicht mit Reserve.
+</Karte>
+
+<Merke>Nie ohne Basiswiderstand. Er begrenzt den Strom, wie der Vorwiderstand bei der LED.</Merke>
+
+<Quiz id="k2" titel="Kurzcheck: Basiswiderstand" fragen={[
+  { frage: 'Warum darf die Basis nicht direkt an 3,3 V?', richtig: 'Basis–Emitter ist wie eine Diode, ohne Widerstand fließt zu viel Strom', falsch: ['Weil die LED dann zu hell wird', 'Sie darf, der Widerstand spart nur Energie'], erklaerung: 'Dioden begrenzen den Strom nicht selbst. Das muss der Widerstand tun.' },
+]} />
+
+## Dein erstes Datenblatt
+
+<Karte nr={3} titel="Welches Bein ist welches?">
+Alle kleinen Transistoren sehen gleich aus: schwarz, eine flache Seite, drei Beine. Welches Bein B, C oder E ist, steht nur im **Datenblatt**, einem Dokument des Herstellers. Such im Internet nach dem **Aufdruck** plus „datasheet“, zum Beispiel „S8050 TO-92 datasheet“. TO-92 heißt die Gehäuseform. Du suchst darin nur eine Sache: die Zeichnung mit den Nummern 1, 2, 3 und daneben **Emitter, Base, Collector**. Den Rest darfst du ignorieren.
+</Karte>
+
+<Schaltbild plan="to92" text="S8050 mit der flachen Seite zu dir, Beine nach unten: links Emitter, Mitte Basis, rechts Kollektor. Rechts daneben das Schaltzeichen." />
+
+<Hinweis art="sicherheit" titel="Fast gleicher Name, andere Beine">
+Der **PN2222** von onsemi hat dieselbe Reihenfolge wie der S8050: E, B, C. Beim **P2N2222A** vom selben Hersteller ist sie laut Datenblatt genau umgekehrt: C, B, E. Ein Buchstabe Unterschied! Lies deshalb immer den Aufdruck und das passende Datenblatt.
+</Hinweis>
+
+<Checkliste id="beine-messen" punkte={[
+  'Aufdruck lesen (Handykamera als Lupe hilft) und das Datenblatt dazu suchen.',
+  'Gegenprobe mit dem Diodentest, ohne Schaltung: Rot an das mittlere Bein, Schwarz nacheinander an die beiden äußeren. Beide Male solltest du etwa 0,6 bis 0,7 V sehen. Dann ist die Mitte die Basis.',
+  'Rot an ein äußeres Bein, Schwarz an die Mitte: OL. Es ist wirklich ein NPN-Transistor.',
+]} />
+
+<Bestaetigung id="beine" titel="Pinbelegung gefunden" text="Ich habe im Datenblatt meines Transistors nachgesehen, welches Bein E, B und C ist, und mit dem Diodentest bestätigt, dass die Basis in der Mitte liegt." />
+
+## Aufbau: Der Transistor schaltet
+
+<Schaltbild plan="transistor" text="Der Taster schickt einen kleinen Strom über RB in die Basis. Der große Strom fließt von 3V3 über R2, LED und Transistor nach GND." />
+
+<Checkliste id="aufbau" punkte={[
+  'USB ziehen. Den Transistor so stecken, dass jedes Bein in einer <strong>eigenen Spalte</strong> sitzt, flache Seite zu dir.',
+  'Emitter mit einer Steckbrücke an GND.',
+  'Von der roten Schiene: 220 Ω in eine freie Spalte, dort das lange Bein der LED, das kurze Bein in die Spalte des Kollektors.',
+  'Taster über die Mittelrinne, ein Bein an die rote Schiene. Vom gegenüberliegenden Bein 10 kΩ zur Spalte der Basis.',
+  'Mit dem Plan vergleichen, USB einstecken, drücken. Die LED leuchtet.',
+  'Zum Staunen: Steck in die beiden Tasterspalten je eine Steckbrücke und berühre ihre freien Enden mit einem feuchten <strong>Finger</strong>. Der winzige Strom durch deine Haut reicht oft, dass die LED glimmt. Bei 3,3 V ist das harmlos.',
+]} />
+
+<Bestaetigung id="schaltet" titel="Der Transistor schaltet" text="Die LED leuchtet nur, solange ich den Taster drücke, obwohl durch den Taster fast kein Strom fließt." />
+
+<Spur fuer="konstrukteur" titel="Rechenaufgaben">
+
+Achtung bei der zweiten Art: Verstärkung mal Basisstrom ist die **Obergrenze**.
+
+<Rechnen id="rechnen" titel="Rechenaufgaben: Basisstrom und Verstärkung" typ="basis" anzahl={3} />
+
+</Spur>
+
+## Messung: Wie stark verstärkt er?
+
+Jetzt wird es genau. Du nimmst die LED heraus und gibst der Basis absichtlich sehr wenig Strom, über 100 kΩ. Dann misst du, wie viel mehr durch den Kollektor fließt.
+
+<Schaltbild plan="verstaerkung" text="Das Multimeter sitzt in Reihe zwischen 3V3 und R2 und misst den Kollektorstrom. RB liegt direkt an 3V3." />
+
+<Checkliste id="messen" punkte={[
+  '100 kΩ (braun-schwarz-gelb) ausgebaut auf Ω messen und notieren.',
+  'USB ziehen. LED und Taster entfernen. 100 kΩ von der roten Schiene direkt zur Basis, 220 Ω an den Kollektor. Das andere Ende von 220 Ω bleibt in einer freien Spalte.',
+  'Multimeter auf <strong>mA⎓</strong>. Rot an die rote Schiene, Schwarz in die freie Spalte von 220 Ω. USB einstecken, Strom ablesen.',
+  'USB ziehen. Multimeter zurück auf <strong>V⎓</strong>. Eine Steckbrücke ersetzt jetzt das Multimeter.',
+  'USB einstecken. Spannung direkt an den beiden Beinen des 100-kΩ-Widerstands messen.',
+]} />
+
+<Protokoll id="verstaerkung" titel="Messprotokoll: Stromverstärkung" typ="verstaerkung" />
+
+## Erklärung
+
+Der Steuerstrom ist **viel** kleiner: beim Schalten rund 0,26 mA gegen 6 mA, beim Messen nur etwa 0,03 mA gegen mehrere mA. Das Verhältnis heißt **Stromverstärkung**, im Datenblatt steht sie als **h<sub>FE</sub>**. Für den S8050 nennt ein Hersteller 85 bis 300, je nach Exemplar. Weil sie so stark schwankt, plant man mit Reserve und nie mit einem festen Wert.
+
+## Typische Fehler
+
+| Symptom | Wahrscheinliche Ursache | Lösung |
+| --- | --- | --- |
+| LED leuchtet immer | Kollektor und Emitter stecken in derselben Spalte, oder der Taster ist verdreht | Beine in drei Spalten, Taster um 90° drehen |
+| LED bleibt dunkel | Basis nicht angeschlossen, LED verpolt | Basis gegen GND messen: gedrückt etwa 0,7 V |
+| LED nur schwach, Verstärkung unter 40 | Kollektor und Emitter vertauscht | Datenblatt prüfen, Transistor umdrehen |
+| An der Basis 3,3 V | Emitter hat keinen Kontakt zu GND, oder der Transistor ist kaputt | Brücke prüfen, sonst tauschen |
+
+<details>
+<summary><strong>Vertiefung: Woher stammen die Zahlen?</strong></summary>
+
+- [S8050 von MCC (PDF)](https://mccsemi.com/pdf/products/S8050(TO-92)-V1.pdf): Reihenfolge E, B, C, höchstens 500 mA, Verstärkung 85 bis 300 bei 50 mA.
+- [PN2222 von onsemi (PDF)](https://www.onsemi.com/pdf/datasheet/pn2222t-d.pdf): Reihenfolge E, B, C, höchstens 600 mA.
+- [P2N2222A von onsemi (PDF)](https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf): Reihenfolge C, B, E.
+
+Andere Hersteller können abweichen. Deshalb zählt immer das Datenblatt zu deinem Aufdruck und deine eigene Messung.
+</details>
