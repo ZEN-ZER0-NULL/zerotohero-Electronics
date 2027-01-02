@@ -3,15 +3,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zen-zer0-null.github.io/zerotohero-Electronics/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-cba6f7?style=for-the-badge&labelColor=1a1a1a" alt="Zum Kurs"></a>
+  <a href="https://zen-zer0-null.github.io/zerotohero-Electronics/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
+</p>
+
+<p align="center">
+  <a href="#road-to-buddy"><b>Road to Buddy</b></a> ·
+  <a href="#lehrplan"><b>Lehrplan</b></a> ·
+  <a href="#was-du-brauchst"><b>Was du brauchst</b></a> ·
+  <a href="#mitmachen"><b>Mitmachen</b></a> ·
+  <a href="#lizenz"><b>Lizenz</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml"><img src="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml/badge.svg" alt="Veröffentlichung"></a>
-  <img src="https://img.shields.io/badge/spielbar-Part_0_bis_2-a6e3a1?labelColor=2a2a2a" alt="Spielbar: Part 0 bis 2">
-  <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-cba6f7?labelColor=2a2a2a" alt="Kostenlos, ohne Anmeldung">
-  <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-a0a0a0?labelColor=2a2a2a" alt="Inhalte: CC BY-SA 4.0">
-  <img src="https://img.shields.io/badge/Code-MIT-a0a0a0?labelColor=2a2a2a" alt="Code: MIT">
+  <img src="https://img.shields.io/badge/spielbar-Part_0_bis_2-6fdcb0?labelColor=0e0e0e" alt="Spielbar: Part 0 bis 2">
+  <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-a070d0?labelColor=0e0e0e" alt="Kostenlos, ohne Anmeldung">
+  <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-6a5d82?labelColor=0e0e0e" alt="Inhalte: CC BY-SA 4.0">
+  <img src="https://img.shields.io/badge/Code-MIT-6a5d82?labelColor=0e0e0e" alt="Code: MIT">
 </p>
 
 <p align="center">
@@ -91,7 +99,12 @@ Am meisten hilft gerade:
 
 Die Idee, die Ziele und die Entscheidungen kommen von einem Menschen. Texte, Übungen und Firmware schreibt die KI, ein Mensch prüft sie und gibt sie frei. Auch so können Fehler drinstecken. Wenn dir etwas falsch vorkommt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/issues). Hinweise mit Quelle helfen am meisten.
 
-## DISCLAIMER
+## Produktempfehlungen
+
+**Kurz gesagt:** Keine Werbung, keine Provisionen, keine Verpflichtungen – lediglich persönliche Empfehlungen, die euch Zeit bei der Auswahl und Beschaffung geeigneter Hardware ersparen sollen.
+
+<details>
+<summary><strong>Vollständiger Hinweis</strong></summary>
 
 Die in diesem Projekt genannten Produkte und Hardware-Komponenten sowie die dazugehörigen Kauflinks dienen ausschließlich als Empfehlungen und Orientierungshilfe.
 
@@ -105,7 +118,7 @@ Die Verlinkungen sollen euch außerdem die teilweise zeitaufwendige Suche nach g
 
 Die genannten Produkte stellen somit keine zwingende Kaufvorgabe dar, sondern lediglich eine praktische Empfehlung.
 
-**Kurz gesagt:** Keine Werbung, keine Provisionen, keine Verpflichtungen – lediglich persönliche Empfehlungen, die euch Zeit bei der Auswahl und Beschaffung geeigneter Hardware ersparen sollen.
+</details>
 
 ## Für Entwickler
 
@@ -141,3 +154,9 @@ Repository forken, unter **Settings → Pages** als Quelle **GitHub Actions** w�
 | Inhalte (Missionen, Texte, Zeichnungen) | [CC BY-SA 4.0](LICENSE-INHALTE.md): teilen und bearbeiten erlaubt, mit Quellenangabe und unter derselben Lizenz |
 | Code | [MIT](LICENSE) |
 | Schrift | Atkinson Hyperlegible, SIL Open Font License |
+
+---
+
+<p align="center">
+  <sub>Ein Projekt von <a href="https://github.com/ZEN-ZER0-NULL"><b>ZEN-ZER0-NULL</b></a> · Wissen sollte kein Privileg sein.</sub>
+</p>
