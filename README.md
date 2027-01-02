@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zen-zer0-null.github.io/zerotohero-Electronics/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
+  <a href="https://zen-zer0-null.github.io/zerotohero-electronics/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml"><img src="https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/actions/workflows/deploy.yml/badge.svg" alt="Veröffentlichung"></a>
+  <a href="https://github.com/ZEN-ZER0-NULL/zerotohero-electronics/actions/workflows/deploy.yml"><img src="https://github.com/ZEN-ZER0-NULL/zerotohero-electronics/actions/workflows/deploy.yml/badge.svg" alt="Veröffentlichung"></a>
   <img src="https://img.shields.io/badge/spielbar-Part_0_bis_2-6fdcb0?labelColor=0e0e0e" alt="Spielbar: Part 0 bis 2">
   <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-a070d0?labelColor=0e0e0e" alt="Kostenlos, ohne Anmeldung">
   <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-6a5d82?labelColor=0e0e0e" alt="Inhalte: CC BY-SA 4.0">
@@ -97,7 +97,7 @@ Am meisten hilft gerade:
 - **Kennzeichnung:** Werte, die nicht aus einem Datenblatt oder einer Messung stammen, sind im Kurs als vorläufig oder als Richtwert markiert.
 - **Lernpsychologie:** Der Aufbau der Missionen (kurze Schritte, Merksätze, Fragen direkt nach jeder Erklärung, Spickzettel, wenig Ablenkung) folgt der Forschung zu Arbeitsgedächtnis, Segmentierung und ADHS. Wo es keine direkte Studie zu einem Elektronikkurs gibt, ist das eine begründete Übertragung, kein Nachweis.
 
-Die Idee, die Ziele und die Entscheidungen kommen von einem Menschen. Texte, Übungen und Firmware schreibt die KI, ein Mensch prüft sie und gibt sie frei. Auch so können Fehler drinstecken. Wenn dir etwas falsch vorkommt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/zerotohero-Electronics/issues). Hinweise mit Quelle helfen am meisten.
+Die Idee, die Ziele und die Entscheidungen kommen von einem Menschen. Texte, Übungen und Firmware schreibt die KI, ein Mensch prüft sie und gibt sie frei. Auch so können Fehler drinstecken. Wenn dir etwas falsch vorkommt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/zerotohero-electronics/issues). Hinweise mit Quelle helfen am meisten.
 
 ## Produktempfehlungen
 
